@@ -1,0 +1,59 @@
+# Gemini Configuration - Ignore sensitive and temporary files
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Telemetry data
+telemetry/telemetry.json
+
+# Checkpoints (state persistence)
+.agent/workflows/checkpoints/*
+!.agent/workflows/checkpoints/.gitkeep
+
+# Memory cache
+context/memory/*
+!context/memory/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.DS_Store
+
+# Antigravity Data
+antigravity/browser_recordings/
+antigravity/brain/
+antigravity/conversations/
+antigravity/code_tracker/
+antigravity/implicit/
+antigravity-browser-profile/
+nghtcode_dashboard/
+codex.tar.gz
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node modules (if using hooks)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

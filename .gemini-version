@@ -1,0 +1,5 @@
+v3.0.0
+last_updated: 2026-02-04
+gemini_cli_version: 1.5.2
+breaking_changes: MCP servers integration, Telegram-specific context, skills system
+features: settings.json, validation schemas, error handling workflows, lifecycle hooks

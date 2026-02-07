@@ -1,0 +1,147 @@
+{
+    "version": "1.0",
+    "description": "B2B domain ontology for СИЗ (Personal Protective Equipment) categories and brands",
+    "categories": {
+        "head_protection": {
+            "name": "Защита головы",
+            "subcategories": [
+                "helmets",
+                "caps",
+                "bump_caps"
+            ],
+            "brands": [
+                "3M",
+                "Honeywell",
+                "MSA",
+                "Uvex"
+            ]
+        },
+        "eye_protection": {
+            "name": "Защита глаз",
+            "subcategories": [
+                "goggles",
+                "glasses",
+                "face_shields"
+            ],
+            "brands": [
+                "3M",
+                "Uvex",
+                "Bolle",
+                "Pyramex"
+            ]
+        },
+        "respiratory_protection": {
+            "name": "Защита органов дыхания",
+            "subcategories": [
+                "masks",
+                "respirators",
+                "filters"
+            ],
+            "brands": [
+                "3M",
+                "Honeywell",
+                "Dräger",
+                "MSA"
+            ]
+        },
+        "hand_protection": {
+            "name": "Защита рук",
+            "subcategories": [
+                "gloves_chemical",
+                "gloves_cut_resistant",
+                "gloves_thermal"
+            ],
+            "brands": [
+                "Ansell",
+                "Honeywell",
+                "Kimberly-Clark",
+                "Showa"
+            ]
+        },
+        "hearing_protection": {
+            "name": "Защита слуха",
+            "subcategories": [
+                "earplugs",
+                "earmuffs"
+            ],
+            "brands": [
+                "3M",
+                "Honeywell",
+                "Moldex",
+                "Howard Leight"
+            ]
+        },
+        "fall_protection": {
+            "name": "Защита от падения",
+            "subcategories": [
+                "harnesses",
+                "lanyards",
+                "anchors"
+            ],
+            "brands": [
+                "3M",
+                "MSA",
+                "Honeywell",
+                "Petzl"
+            ]
+        },
+        "protective_clothing": {
+            "name": "Защитная одежда",
+            "subcategories": [
+                "coveralls",
+                "vests",
+                "jackets",
+                "pants"
+            ],
+            "brands": [
+                "DuPont",
+                "3M",
+                "Honeywell",
+                "Lakeland"
+            ]
+        },
+        "foot_protection": {
+            "name": "Защита ног",
+            "subcategories": [
+                "safety_boots",
+                "safety_shoes",
+                "toe_caps"
+            ],
+            "brands": [
+                "Timberland PRO",
+                "Caterpillar",
+                "Red Wing",
+                "Dr. Martens"
+            ]
+        }
+    },
+    "compliance_standards": {
+        "russia": [
+            "ГОСТ 12.4.011-89",
+            "ГОСТ Р 12.4.246-2008"
+        ],
+        "europe": [
+            "EN 166",
+            "EN 388",
+            "EN 397"
+        ],
+        "usa": [
+            "ANSI Z87.1",
+            "ASTM F2413"
+        ]
+    },
+    "common_terms": {
+        "ru": {
+            "PPE": "СИЗ",
+            "safety": "безопасность",
+            "protection": "защита",
+            "certified": "сертифицированный"
+        },
+        "en": {
+            "СИЗ": "PPE",
+            "безопасность": "safety",
+            "защита": "protection",
+            "сертифицированный": "certified"
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "MCP Tool Definitions (Global)",
+    "description": "Global JSON schemas for validating responses from MCP servers. Project-specific schemas should be defined in project directories.",
+    "definitions": {}
+}

@@ -1,0 +1,275 @@
+{
+  "mcpServers": {
+    "render": {
+      "transport": "sse",
+      "url": "https://mcp.render.com/sse",
+      "headers": {
+        "Authorization": "Bearer rnd_srjSJAwHxONncibH4RQUv0WqC9fi"
+      }
+    },
+    "cloudrun": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@google-cloud/cloud-run-mcp"
+      ],
+      "env": {},
+      "disabled": true
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "env": {
+        "CONTEXT7_API_KEY": "ctx7sk-0ce4fd51-3c1c-417c-b666-184dea1cf6e6"
+      }
+    },
+    "magic-ui": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "magicui-mcp@latest"
+      ]
+    },
+    "magic-21st": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@21st-dev/magic@latest"
+      ],
+      "env": {
+        "API_KEY": "70657ded7686dd207e26423093c6b2ffd47e6c41e802c1cd9998fc951f0b10bd"
+      },
+      "disabledTools": []
+    },
+    "deepseek": {
+      "command": "node",
+      "args": [
+        "/Volumes/Macintosh HD - Data/IDE/Windsurf/deepseek-mcp/dist/index.js",
+        "--api-key",
+        "sk-4516ab733c38476982896b697c289841"
+      ],
+      "env": {},
+      "disabled": true
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Volumes/Macintosh HD - Data/IDE/Windsurf"
+      ],
+      "env": {}
+    },
+    "gemini": {
+      "command": "node",
+      "args": [
+        "/Volumes/Macintosh HD - Data/IDE/Windsurf/gemini-mcp/dist/index.js",
+        "--api-key",
+        "AIzaSyCjFT_S5UUuL-pPrWn73zeCZQv8wOYy3A0"
+      ],
+      "env": {},
+      "disabled": true
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-git"
+      ],
+      "env": {}
+    },
+    "github-mcp-server": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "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"
+      }
+    },
+    "mcp-playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "env": {
+        "PLAYWRIGHT_BROWSERS_PATH": "0"
+      },
+      "disabled": false
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "env": {}
+    },
+    "supabase-mcp-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--access-token",
+        "sbp_a19dbff28764973c81fee0af645fcaf467297c5a"
+      ],
+      "disabledTools": [
+        "search_docs",
+        "list_organizations",
+        "get_organization",
+        "list_projects",
+        "get_project",
+        "get_cost",
+        "confirm_cost",
+        "create_project",
+        "pause_project",
+        "restore_project",
+        "list_tables",
+        "list_extensions",
+        "list_migrations",
+        "apply_migration",
+        "execute_sql",
+        "get_logs",
+        "get_advisors",
+        "get_project_url",
+        "get_publishable_keys",
+        "generate_typescript_types",
+        "list_edge_functions",
+        "get_edge_function",
+        "deploy_edge_function",
+        "create_branch",
+        "list_branches",
+        "delete_branch",
+        "merge_branch",
+        "reset_branch",
+        "rebase_branch"
+      ],
+      "env": {}
+    },
+    "ton-api": {
+      "command": "node",
+      "args": [
+        "/Volumes/Macintosh HD - Data/IDE/Windsurf/ton-api-mcp/bin/ton-api-mcp-server.js",
+        "--api-key",
+        "AE65XYOBFLB76BAAAAABVXU6N7NXRCKL7H5DCBR2RYJISJFI5VPM6J6GUQASGLO7ZUOV3CA",
+        "--modules",
+        "blockchain"
+      ],
+      "env": {},
+      "disabled": false
+    },
+    "vercel": {
+      "url": "https://mcp.vercel.com",
+      "disabledTools": [
+        "search_vercel_documentation",
+        "deploy_to_vercel",
+        "list_projects",
+        "get_project",
+        "list_deployments",
+        "get_deployment",
+        "get_deployment_build_logs",
+        "get_access_to_vercel_url",
+        "web_fetch_vercel_url",
+        "list_teams",
+        "check_domain_availability_and_price"
+      ]
+    },
+    "vision-mcp": {
+      "url": "https://api.z.ai/api/mcp/vision/mcp",
+      "type": "streamableHttp",
+      "headers": {
+        "Authorization": "Bearer 757c2b8a6b4c4747a42ca1df8868caa5.2lAR53YpvlxipLFv"
+      }
+    },
+    "web-reader": {
+      "url": "https://api.z.ai/api/mcp/web_reader/mcp",
+      "type": "streamableHttp",
+      "headers": {
+        "Authorization": "Bearer 757c2b8a6b4c4747a42ca1df8868caa5.2lAR53YpvlxipLFv"
+      }
+    },
+    "web-search-prime": {
+      "serverUrl": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+      "headers": {
+        "Authorization": "Bearer 757c2b8a6b4c4747a42ca1df8868caa5.2lAR53YpvlxipLFv"
+      }
+    },
+    "zread": {
+      "serverUrl": "https://api.z.ai/api/mcp/zread/mcp",
+      "headers": {
+        "Authorization": "757c2b8a6b4c4747a42ca1df8868caa5.2lAR53YpvlxipLFv"
+      }
+    },
+    "GitKraken": {
+      "command": "/Users/user/Library/Application Support/Windsurf/User/globalStorage/eamodio.gitlens/gk",
+      "args": [
+        "mcp",
+        "--host=windsurf",
+        "--source=gitlens",
+        "--scheme=windsurf"
+      ],
+      "type": "stdio",
+      "env": {},
+      "disabled": true
+    },
+    "unrealMCP": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/user/Documents/Cline/MCP/unreal-5-mcp/Python",
+        "run",
+        "unreal_mcp_server.py"
+      ],
+      "env": {},
+      "disabled": true
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "disabled": true
+    },
+    "hyperbrowser": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "hyperbrowser-mcp@latest"
+      ],
+      "disabled": true
+    },
+    "perplexity-research": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/perplexity-mcp@latest"
+      ],
+      "env": {
+        "PERPLEXITY_API_KEY": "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"
+      }
+    }
+  },
+  "ui_rules": {
+    "dynamic_ui": {
+      "prompts": [
+        "Создай анимированный компонент с Framer Motion: hover scale + spring",
+        "Сделай glassmorphism карточку с backdrop-blur и gradient border",
+        "Построй scroll-triggered анимацию с variants и staggerChildren",
+        "React Three Fiber: 3D модель продукта с orbit controls и lighting"
+      ],
+      "stack": "React 19 + Vite + Tailwind 4 + Framer Motion 12 + @react-three/fiber"
+    }
+  },
+  "raw_stdio": true,
+  "auto_restart": true,
+  "protocol_version": "0.1.0"
+}

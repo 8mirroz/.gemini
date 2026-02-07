@@ -1,0 +1,8 @@
+google-genai>=1.0.0
+google-generativeai
+httpx[socks]>=0.25.0
+python-dotenv>=1.0.0
+pyyaml>=6.0.0
+pytest>=8.0.0
+pysocks>=1.7.1
+socksio>=1.0.0
