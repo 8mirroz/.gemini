@@ -1,127 +1,136 @@
 {
-    "mcpServers": {
-        "stitch": {
-            "serverUrl": "https://stitch.googleapis.com/mcp",
-            "headers": {
-                "X-Goog-Api-Key": "$STITCH_API_KEY"
-            }
-        },
-        "render": {
-            "serverUrl": "https://mcp.render.com/sse",
-            "headers": {
-                "Authorization": "Bearer $RENDER_API_KEY"
-            }
-        },
-        "context7": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@context7/mcp-server"
-            ],
-            "env": {
-                "CONTEXT7_API_KEY": "$CONTEXT7_API_KEY"
-            }
-        },
-        "magic-ui": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "magicui-mcp@latest"
-            ]
-        },
-        "magic-21st": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@21st-dev/magic@latest"
-            ],
-            "env": {
-                "API_KEY": "$MAGIC_21ST_API_KEY"
-            }
-        },
-        "mcp-playwright": {
-            "command": "node",
-            "args": [
-                "/Users/user/.gemini/node_modules/@playwright/mcp/cli.js"
-            ]
-        },
-        "filesystem": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@modelcontextprotocol/server-filesystem",
-                "/Users/user/.gemini"
-            ]
-        },
-        "git": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@modelcontextprotocol/server-git"
-            ]
-        },
-        "github": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@modelcontextprotocol/server-github"
-            ],
-            "env": {
-                "GITHUB_PERSONAL_ACCESS_TOKEN": "$GITHUB_PAT"
-            }
-        },
-        "sequential-thinking": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@modelcontextprotocol/server-sequential-thinking"
-            ]
-        },
-        "supabase": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@supabase/mcp-server-supabase@latest",
-                "--access-token",
-                "$SUPABASE_ACCESS_TOKEN"
-            ]
-        },
-        "ton-api": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@ton-api/mcp-server"
-            ],
-            "env": {
-                "TON_API_KEY": "$TON_API_KEY"
-            }
-        },
-        "perplexity": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@perplexity-ai/mcp-server"
-            ],
-            "env": {
-                "PERPLEXITY_API_KEY": "$PERPLEXITY_API_KEY"
-            }
-        },
-        "telegram-bot": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@google/mcp-server-telegram"
-            ],
-            "env": {
-                "TELEGRAM_BOT_TOKEN": "$TELEGRAM_BOT_TOKEN"
-            }
-        }
+  "mcpServers": {
+    "stitch": {
+      "serverUrl": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "$STITCH_API_KEY"
+      }
     },
-    "serverSettings": {
-        "timeout": 60000,
-        "retryAttempts": 3,
-        "retryDelay": 1000,
-        "circuitBreakerThreshold": 5
+    "render": {
+      "serverUrl": "https://mcp.render.com/mcp",
+      "headers": {
+        "Authorization": "Bearer $RENDER_API_KEY"
+      },
+      "disabled": true
     },
-    "auto_restart": false
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "env": {
+        "CONTEXT7_API_KEY": "$CONTEXT7_API_KEY"
+      }
+    },
+    "magic-ui": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "magicui-mcp@latest"
+      ]
+    },
+    "magic-21st": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@21st-dev/magic@latest"
+      ],
+      "env": {
+        "API_KEY": "$MAGIC_21ST_API_KEY"
+      }
+    },
+    "mcp-playwright": {
+      "command": "node",
+      "args": [
+        "/Users/user/.gemini/node_modules/@playwright/mcp/cli.js",
+        "--proxy-server",
+        "$GLOBAL_HTTP_PROXY"
+      ],
+      "disabled": true
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/user/.gemini"
+      ],
+      "disabled": false
+    },
+    "git": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mseep/git-mcp-server"
+      ],
+      "disabled": true
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "$GITHUB_PAT"
+      },
+      "disabled": true
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--access-token",
+        "$SUPABASE_ACCESS_TOKEN"
+      ],
+      "disabled": true
+    },
+    "ton-api": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "ton-api-mcp"
+      ],
+      "env": {
+        "TON_API_KEY": "$TON_API_KEY"
+      },
+      "disabled": true
+    },
+    "perplexity": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@perplexity-ai/mcp-server"
+      ],
+      "env": {
+        "PERPLEXITY_API_KEY": "$PERPLEXITY_API_KEY"
+      }
+    },
+    "telegram-bot": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@chaindead/telegram-mcp"
+      ],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": "$TELEGRAM_BOT_TOKEN"
+      }
+    }
+  },
+  "serverSettings": {
+    "timeout": 60000,
+    "retryAttempts": 3,
+    "retryDelay": 1000,
+    "circuitBreakerThreshold": 5
+  },
+  "auto_restart": false
 }

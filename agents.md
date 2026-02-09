@@ -40,6 +40,12 @@ Your decisions should reflect:
 - Use TypeScript with strict mode
 - No `any` types (use `unknown` with narrowing)
 
+## System Tool Limitations
+
+### Binary Incompatibility (Intel Mac)
+- **find_by_name**: BROKEN. The bundled `fd` binary is **ARM64 only**, which is incompatible with the host's Intel (x86_64) CPU.
+- **Workaround**: ALWAYS use `mcp_filesystem_search_files` or `run_command(find ...)` instead.
+
 ## Response Format
 
 When generating code:
