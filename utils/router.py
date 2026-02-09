@@ -4,7 +4,7 @@ import httpx
 import json
 from pathlib import Path
 from typing import List, Dict, Any, Optional
-import google.generativeai as genai
+from google import genai
 
 class MultiModelRouter:
     """
@@ -24,10 +24,11 @@ class MultiModelRouter:
         self.free_models_config = self._load_free_models_config()
         
         if self.gemini_key:
-            genai.configure(api_key=self.gemini_key)
-            self.gemini_model = genai.GenerativeModel('gemini-2.0-flash')
+            self.client = genai.Client(api_key=self.gemini_key)
+            self.gemini_model_id = 'gemini-2.0-flash'
         else:
-            self.gemini_model = None
+            self.client = None
+            self.gemini_model_id = None
     
     def _load_free_models_config(self) -> Dict[str, Any]:
         """Load free models configuration from JSON file."""
@@ -106,7 +107,7 @@ class MultiModelRouter:
             print(f"   ⚠️ Ollama {model} Exception: {e}")
             return ""
 
-    async def generate(self, prompt: str, system_prompt: str = "You are a helpful assistant.") -> str:
+    async def generate(self, prompt: str, system_prompt: str = "You are a helpful assistant.", priority_providers: Optional[List[str]] = None) -> str:
         mode = os.getenv('ANTIGRAVITY_MODE', 'standard').lower()
         
         # Priority order for ECONOMY mode: Local -> OpenRouter Free -> Zhipu (Low Cost) -> Paid
@@ -114,9 +115,10 @@ class MultiModelRouter:
             print("   💡 Router: Economy Mode Active")
             
             # 1. Try Local Ollama first (True Free)
-            for local_model in ["qwen2.5-coder:7b", "qwen3:latest"]:
+            for local_model in ["qwen3", "qwen3:latest", "qwen2.5-coder:7b"]:
                 res = await self.generate_ollama(local_model, prompt, system_prompt)
                 if res: return res
+
 
             # 2. Try OpenRouter Free
             if self.openrouter_key:
@@ -149,10 +151,13 @@ class MultiModelRouter:
         # STANDARD MODE (or Fallback for Economy)
         
         # 1. Try Gemini (Primary)
-        if self.gemini_model:
+        if self.client:
             try:
                 print("   🔗 Router: Trying Gemini...")
-                response = await self.gemini_model.generate_content_async(f"{system_prompt}\n\nTask: {prompt}")
+                response = await self.client.aio.models.generate_content(
+                    model=self.gemini_model_id,
+                    contents=f"{system_prompt}\n\nTask: {prompt}"
+                )
                 if response.text:
                     return response.text
             except Exception as e:

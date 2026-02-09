@@ -108,8 +108,32 @@ async def cmd_skills(args):
         print(f"🔹 {s['name']}: {s['description']}")
     print("-" * 30)
 
+async def cmd_config(args):
+    """Manage Antigravity settings in .env"""
+    env_vars = {
+        'mode': 'ANTIGRAVITY_MODE',
+        'eco': 'ANTIGRAVITY_ECO_MODE'
+    }
+    
+    if args.action == 'set':
+        var_name = env_vars.get(args.key)
+        if not var_name:
+            print(f"❌ Unknown setting: {args.key}. Available: mode, eco")
+            return
+        
+        # Update .env file
+        from dotenv import set_key
+        set_key(env_path, var_name, args.value)
+        print(f"✅ Setting {var_name} to {args.value}")
+        
+    elif args.action == 'show':
+        print("\n⚙️  Current Configuration:")
+        print(f"🔹 Mode: {os.getenv('ANTIGRAVITY_MODE', 'standard')}")
+        print(f"🔹 Eco Level: {os.getenv('ANTIGRAVITY_ECO_MODE', 'eco1')}")
+        print(f"🔹 Local Model: {os.getenv('LOCAL_MODEL_NAME', 'qwen2.5-coder:7b')}")
+
 async def cmd_info(args):
-    print(f"🚀 Antigravity Codex CLI")
+    print(f"🚀 Antigravity Codez CLI")
     print(f"Version: 1.0.0-deepmind-alpha")
     print(f"Current Mode: {os.getenv('ANTIGRAVITY_MODE', 'standard').upper()}")
     print(f"Base Path: {os.path.dirname(os.path.dirname(os.path.abspath(__file__)))}")
@@ -160,6 +184,17 @@ def main():
     # Info
     p_info = subparsers.add_parser('info')
     p_info.set_defaults(func=cmd_info)
+    
+    # Config
+    p_config = subparsers.add_parser('config')
+    conf_subs = p_config.add_subparsers(dest='action', required=True)
+    
+    p_set = conf_subs.add_parser('set')
+    p_set.add_argument('key', choices=['mode', 'eco'])
+    p_set.add_argument('value')
+    
+    p_show = conf_subs.add_parser('show')
+    p_config.set_defaults(func=cmd_config)
     
     args, unknown = parser.parse_known_args()
     

@@ -31,5 +31,5 @@ Optimize token usage and enhance design capabilities by offloading specialized t
 | Self-Healing | Ralph Loop | OpenCode |
 
 ## 🛠️ Commands
-- `codex gen --mode=designer "..."` -> Routes to Kimi.
-- `codex gen --mode=agentic "..."` -> Routes to OpenCode.
+- `codez gen --mode=designer "..."` -> Routes to Kimi.
+- `codez gen --mode=agentic "..."` -> Routes to OpenCode.

@@ -1,5 +1,5 @@
 """
-Skill Manager for Antigravity Codex CLI
+Skill Manager for Antigravity Codez CLI
 """
 
 import os

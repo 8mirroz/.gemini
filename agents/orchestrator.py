@@ -197,8 +197,18 @@ class Orchestrator:
         skills_info = self.skill_manager.get_system_prompt_extension()
         plan_prompt = f"Create a simple plan for: {task}. {skills_info}\n\n{project_context}\n\nReturn JSON with 'steps' and 'needs_research'."
         
-        # Use Router for planning to avoid 429
-        plan_text = await self.router.generate(plan_prompt, system_prompt="You are a senior planner. Return ONLY JSON.")
+        # Determine planning providers based on eco mode
+        eco_level = os.getenv('ANTIGRAVITY_ECO_MODE', 'eco1')
+        priority = None
+        
+        # Smart Classification: Skip paid models if task is trivial
+        is_trivial = len(task) < 50 and any(k in task.lower() for k in ['fix', 'typo', 'rename', 'delete', 'clean'])
+        
+        if eco_level == 'eco1' and os.getenv('ANTIGRAVITY_MODE') == 'economy' and not is_trivial:
+            # Eco1: Force Paid models for complex planning
+            priority = ['gemini', 'openai']
+        
+        plan_text = await self.router.generate(plan_prompt, system_prompt="You are a senior planner. Return ONLY JSON.", priority_providers=priority)
         try:
             # Basic cleaning if models return markdown
             plan_json = plan_text.replace("```json", "").replace("```", "").strip()
@@ -217,8 +227,14 @@ class Orchestrator:
         # Swarm Context for specialized platforms
         platform_specialization = self._get_platform_specialization(platform)
         
+        eco_level = os.getenv('ANTIGRAVITY_ECO_MODE', 'eco1')
+        
         # Explain/Consilium/Swarm logic
-        if mode == 'ui' or (mode is None and any(kw in task.lower() for kw in ['ui', 'interface', 'button', 'form', 'page', 'component'])):
+        if eco_level == 'eco3' and os.getenv('ANTIGRAVITY_MODE') == 'economy':
+            # In ECO3, we bypass specialized remote agents and use Local via Router
+            print("   🏠 ECO3: Using Local Model for generation...")
+            code = await self.router.generate(f"Task: {task}\nPlatform: {platform}", system_prompt="You are a senior AI engineer. Output code only.")
+        elif mode == 'ui' or (mode is None and any(kw in task.lower() for kw in ['ui', 'interface', 'button', 'form', 'page', 'component'])):
             code = await self.kimi.design_ui(f"{task}{platform_specialization}", fallback_model=self.codegen)
         elif mode == 'consilium' or (mode is None and 'refactor' in task.lower()):
             code = await self.consilium.deliberate(f"{task}{platform_specialization}", context=context)

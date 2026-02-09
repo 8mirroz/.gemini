@@ -53,6 +53,28 @@ const server = net.createServer((clientSocket) => {
                 }
             }
 
+            const BYPASS_LIST = ['localhost', '127.0.0.1'];
+            const shouldBypass = BYPASS_LIST.some(domain => targetHost === domain || targetHost.endsWith('.' + domain));
+
+            if (shouldBypass) {
+                console.log(`Bypassing SOCKS for local connection: ${targetHost}:${targetPort}`);
+                const localSocket = net.createConnection(targetPort, targetHost, () => {
+                    if (method === 'CONNECT') {
+                        clientSocket.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+                    }
+                    if (remainingBytes && remainingBytes.length > 0) {
+                        localSocket.write(remainingBytes);
+                    }
+                    clientSocket.pipe(localSocket);
+                    localSocket.pipe(clientSocket);
+                });
+                localSocket.on('error', (err) => {
+                    console.error(`Local Connection Error (${targetHost}:${targetPort}):`, err.message);
+                    clientSocket.destroy();
+                });
+                return;
+            }
+
             console.log(`Connection: ${method} ${targetHost}:${targetPort}`);
             connectSocks(clientSocket, targetHost, targetPort, remainingBytes, method === 'CONNECT');
         }
@@ -166,7 +188,7 @@ function connectSocks(clientSocket, targetHost, targetPort, initialData, isConne
                 clientSocket.resume();
             }
         } catch (err) {
-            console.error('SOCKS Handshake Error:', err.message);
+            console.error(`SOCKS Handshake Error (${targetHost}:${targetPort}):`, err.message);
             clientSocket.destroy();
             socksSocket.destroy();
         }

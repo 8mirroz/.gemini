@@ -66,16 +66,16 @@ OpenCode предоставляет бесплатный доступ к Kimi K2
 
 ```bash
 # Coding задачи → Qwen3 Coder 480B, Pony Alpha
-codex generate "create a REST API with FastAPI"
+codez generate "create a REST API with FastAPI"
 
 # Reasoning задачи → DeepSeek R1, Step 3.5 Flash
-codex generate "solve this complex algorithm problem"
+codez generate "solve this complex algorithm problem"
 
 # Agentic задачи → NVIDIA Nemotron, GLM 4.5 Air
-codex generate "create an autonomous agent for data extraction"
+codez generate "create an autonomous agent for data extraction"
 
 # Creative задачи → Trinity Large, Hermes 3
-codex generate "write a creative story about AI"
+codez generate "write a creative story about AI"
 ```
 
 ### Ручной Выбор Модели

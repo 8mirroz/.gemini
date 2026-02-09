@@ -124,6 +124,22 @@
       "env": {
         "TELEGRAM_BOT_TOKEN": "$TELEGRAM_BOT_TOKEN"
       }
+    },
+    "firecrawl-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp"
+      ],
+      "env": {
+        "FIRECRAWL_API_KEY": "fc-161d3fb123744f67b3e26c24a8bdcca2"
+      }
+    },
+    "antigravity-core": {
+      "command": "python3",
+      "args": [
+        "/Users/user/.gemini/antigravity/toolkit/mcp_server.py"
+      ]
     }
   },
   "serverSettings": {

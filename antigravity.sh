@@ -1,5 +1,5 @@
 #!/bin/bash
-# Antigravity Codex CLI Launcher with Proxy & Venv Support
+# Antigravity Codez CLI Launcher with Proxy & Venv Support
 
 ANTIGRAVITY_DIR="/Users/user/.gemini"
 VENV_DIR="$ANTIGRAVITY_DIR/.venv"
@@ -8,13 +8,16 @@ TOOLKIT_DIR="$ANTIGRAVITY_DIR"
 REQ_FILE="$ANTIGRAVITY_DIR/requirements.txt"
 
 # 1. Locate System Python for Venv creation
-if command -v python3.12 &>/dev/null; then
+if command -v python3.14 &>/dev/null; then
+    SYS_PYTHON=python3.14
+elif command -v python3.12 &>/dev/null; then
     SYS_PYTHON=python3.12
 elif command -v python3.11 &>/dev/null; then
     SYS_PYTHON=python3.11
 else
     SYS_PYTHON=python3
 fi
+
 
 # 2. Setup Venv Logic
 if [ "$1" == "setup" ]; then

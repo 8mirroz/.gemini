@@ -12,13 +12,13 @@ NO GUESSWORK.
 
 ---
 
-## Tooling: Codex CLI (MANDATORY)
-For all code generation and complex tasks, use the `codex` command.
-`codex` integrates the Ralph Loop, Skill System, and Multi-Agent Consilium automatically.
+## Tooling: Codez CLI (MANDATORY)
+For all code generation and complex tasks, use the `codez` command.
+`codez` integrates the Ralph Loop, Skill System, and Multi-Agent Consilium automatically.
 
 Usage:
-- `/codex generate "task"`
-- `/codex fix "file"`
+- `/codez generate "task"`
+- `/codez fix "file"`
 
 ---
 

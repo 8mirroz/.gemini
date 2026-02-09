@@ -1,4 +1,4 @@
-#!/Users/user/.gemini/antigravity/.venv/bin/python3.12
+#!/Users/user/.gemini/.venv/bin/python3.14
 import sys
 from rsa.cli import encrypt
 if __name__ == '__main__':

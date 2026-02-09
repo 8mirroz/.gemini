@@ -1,7 +1,8 @@
 # UI/UX Skill Orchestrator
 
 ## Purpose
-Automatically select and orchestrate UI/UX skills based on task context.
+Automatically select and orchestr- **UI/UX Pro Max**: Продвинутый генератор дизайн-систем (`~/.gemini/skills/ui-ux-pro-max`). Используйте `/ui-ux-pro-max` для создания комплексных систем.
+- **Magic UI / 21st.dev**: Библиотеки компонентов (через MCP).
 
 ## Scope
 Web, Mobile, SaaS, Platforms, Design systems, Visual style replication.
