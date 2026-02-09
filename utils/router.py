@@ -1,6 +1,8 @@
 import os
 import asyncio
 import httpx
+import json
+from pathlib import Path
 from typing import List, Dict, Any, Optional
 import google.generativeai as genai
 
@@ -18,13 +20,134 @@ class MultiModelRouter:
         self.opencode_key = os.getenv('OPENCODE_API_KEY')
         self.stats = {'gemini': 0, 'openrouter': 0, 'zhipu': 0, 'openai': 0, 'opencode': 0}
         
+        # Load free models configuration
+        self.free_models_config = self._load_free_models_config()
+        
         if self.gemini_key:
             genai.configure(api_key=self.gemini_key)
             self.gemini_model = genai.GenerativeModel('gemini-2.0-flash')
         else:
             self.gemini_model = None
+    
+    def _load_free_models_config(self) -> Dict[str, Any]:
+        """Load free models configuration from JSON file."""
+        config_path = Path(__file__).parent.parent / 'config' / 'free_models.json'
+        try:
+            if config_path.exists():
+                with open(config_path, 'r') as f:
+                    return json.load(f)
+        except Exception as e:
+            print(f"   ⚠️ Failed to load free_models.json: {e}")
+        
+        # Fallback to minimal config
+        return {
+            "openrouter": {
+                "coding": ["qwen/qwen3-coder-480b-a35b:free"],
+                "reasoning": ["deepseek/deepseek-r1-0528:free"],
+                "general": ["meta-llama/llama-3.3-70b-instruct:free"]
+            }
+        }
+    
+    def _get_models_for_task(self, prompt: str) -> List[str]:
+        """Select appropriate free models based on task type."""
+        prompt_lower = prompt.lower()
+        openrouter_models = self.free_models_config.get('openrouter', {})
+        
+        # Determine task type from prompt
+        if any(kw in prompt_lower for kw in ['code', 'function', 'class', 'debug', 'refactor', 'implement']):
+            return openrouter_models.get('coding', [])
+        elif any(kw in prompt_lower for kw in ['reason', 'solve', 'analyze', 'think', 'complex']):
+            return openrouter_models.get('reasoning', [])
+        elif any(kw in prompt_lower for kw in ['agent', 'autonomous', 'agentic', 'workflow']):
+            return openrouter_models.get('agentic', [])
+        elif any(kw in prompt_lower for kw in ['creative', 'story', 'roleplay', 'write']):
+            return openrouter_models.get('creative', [])
+        else:
+            return openrouter_models.get('general', [])
+
+
+    async def generate_ollama(self, model: str, prompt: str, system_prompt: str = "You are a helpful assistant.") -> str:
+        """
+        Generate content using local Ollama instance.
+        Args:
+            model: Model name (e.g., 'qwen2.5-coder:7b')
+            prompt: User prompt
+            system_prompt: System instruction
+        Returns:
+            Generated text content
+        """
+        try:
+            print(f"   🏠 Router: Trying Local Ollama ({model})...")
+            # Explicitly disable proxy for localhost using mounts or trust_env=False
+            async with httpx.AsyncClient(timeout=120.0, trust_env=False) as client:
+                response = await client.post(
+                    "http://localhost:11434/api/chat",
+                    json={
+                        "model": model,
+                        "messages": [
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": prompt}
+                        ],
+                        "stream": False,
+                        "options": {
+                            "temperature": 0.7,
+                            "num_ctx": 4096
+                        }
+                    }
+                )
+                
+                if response.status_code == 200:
+                    return response.json()['message']['content']
+                else:
+                    print(f"   ⚠️ Ollama {model} failed: {response.status_code} - {response.text}")
+                    return ""
+                    
+        except Exception as e:
+            print(f"   ⚠️ Ollama {model} Exception: {e}")
+            return ""
 
     async def generate(self, prompt: str, system_prompt: str = "You are a helpful assistant.") -> str:
+        mode = os.getenv('ANTIGRAVITY_MODE', 'standard').lower()
+        
+        # Priority order for ECONOMY mode: Local -> OpenRouter Free -> Zhipu (Low Cost) -> Paid
+        if mode == 'economy':
+            print("   💡 Router: Economy Mode Active")
+            
+            # 1. Try Local Ollama first (True Free)
+            for local_model in ["qwen2.5-coder:7b", "qwen3:latest"]:
+                res = await self.generate_ollama(local_model, prompt, system_prompt)
+                if res: return res
+
+            # 2. Try OpenRouter Free
+            if self.openrouter_key:
+                free_models = self._get_models_for_task(prompt)
+                if not free_models:
+                    all_categories = self.free_models_config.get('openrouter', {}).values()
+                    free_models = [model for category in all_categories for model in category][:5]
+                
+                for model_name in free_models:
+                    try:
+                        print(f"   🔗 Router (Economy): Trying OpenRouter ({model_name})...")
+                        async with httpx.AsyncClient(timeout=30.0) as client:
+                            response = await client.post(
+                                "https://openrouter.ai/api/v1/chat/completions",
+                                headers={"Authorization": f"Bearer {self.openrouter_key}"},
+                                json={
+                                    "model": model_name,
+                                    "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": prompt}]
+                                }
+                            )
+                            if response.status_code == 200:
+                                return response.json()['choices'][0]['message']['content']
+                    except: continue
+
+            # 3. Try Zhipu (Near free/Low cost)
+            if self.zhipu_key:
+                 res = await self._generate_zhipu(prompt, system_prompt)
+                 if res: return res
+
+        # STANDARD MODE (or Fallback for Economy)
+        
         # 1. Try Gemini (Primary)
         if self.gemini_model:
             try:
@@ -85,20 +208,19 @@ class MultiModelRouter:
                 self.stats['opencode'] += 1
                 print(f"   ⚠️ OpenCode Exception: {e}")
 
-        # 3. Try OpenRouter (Fallback 2) - FREE MODELS for Swarm
+        # 3. Try OpenRouter (Fallback 2) - FREE MODELS (Dynamic from config)
         if self.openrouter_key:
-            # Priority order: Most capable free models first
-            free_models = [
-                "deepseek/deepseek-v3:free",      # 73% SWE-Bench, MIT license
-                "qwen/qwen3-coder-32b:free",      # 65.7% LiveCodeBench
-                "qwen/qwen-2.5-coder-32b-instruct:free",
-                "google/gemini-2.0-flash-exp:free",
-                "mistralai/codestral-latest:free"
-            ]
+            # Get task-specific models from config
+            free_models = self._get_models_for_task(prompt)
+            
+            # Fallback to all available models if task-specific list is empty
+            if not free_models:
+                all_categories = self.free_models_config.get('openrouter', {}).values()
+                free_models = [model for category in all_categories for model in category][:10]
             for model_name in free_models:
                 try:
                     print(f"   🔗 Router: Trying OpenRouter ({model_name})...")
-                    async with httpx.AsyncClient() as client:
+                    async with httpx.AsyncClient(timeout=30.0) as client:
                         response = await client.post(
                             "https://openrouter.ai/api/v1/chat/completions",
                             headers={"Authorization": f"Bearer {self.openrouter_key}"},
@@ -119,30 +241,10 @@ class MultiModelRouter:
                     self.stats['openrouter'] += 1
                     print(f"   ⚠️ OpenRouter {model_name} Exception: {e}")
 
-        # 3. Try Zhipu (Fallback 2)
+        # 3. Try Zhipu (Fallback 3)
         if self.zhipu_key:
-            try:
-                print("   🔗 Router: Trying Zhipu (GLM-4-Flash)...")
-                async with httpx.AsyncClient() as client:
-                    response = await client.post(
-                        "https://open.bigmodel.cn/api/paas/v4/chat/completions",
-                        headers={"Authorization": f"Bearer {self.zhipu_key}"},
-                        json={
-                            "model": "glm-4.7-flash",  # Upgraded from glm-4-flash (better agentic coding)
-                            "messages": [
-                                {"role": "system", "content": system_prompt},
-                                {"role": "user", "content": prompt}
-                            ]
-                        },
-                        timeout=30.0
-                    )
-                    if response.status_code == 200:
-                        return response.json()['choices'][0]['message']['content']
-                    else:
-                        print(f"   ⚠️ Zhipu failed: {response.status_code}")
-            except Exception as e:
-                self.stats['zhipu'] += 1
-                print(f"   ⚠️ Zhipu Router Exception: {e}")
+            res = await self._generate_zhipu(prompt, system_prompt)
+            if res: return res
 
         # 4. Final Fallback: OpenAI GPT-4o-mini
         if self.openai_key:
@@ -170,3 +272,21 @@ class MultiModelRouter:
                  print(f"   ⚠️ OpenAI Exception: {e}")
 
         return "Error: All models in the router failed or keys are missing. Check your API balances."
+
+    async def _generate_zhipu(self, prompt: str, system_prompt: str) -> str:
+        """Helper to call Zhipu."""
+        try:
+            print("   🔗 Router: Trying Zhipu (GLM-4-Flash)...")
+            async with httpx.AsyncClient(timeout=30.0) as client:
+                response = await client.post(
+                    "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+                    headers={"Authorization": f"Bearer {self.zhipu_key}"},
+                    json={
+                        "model": "glm-4.7-flash",
+                        "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": prompt}]
+                    }
+                )
+                if response.status_code == 200:
+                    return response.json()['choices'][0]['message']['content']
+        except: pass
+        return ""

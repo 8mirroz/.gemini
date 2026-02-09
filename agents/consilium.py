@@ -9,14 +9,27 @@ class ConsiliumAgent:
         self.orch = orchestrator
 
     async def deliberate(self, task: str, context: Optional[Dict] = None) -> str:
-        print("   🤝 Consilium: Agents are deliberating...")
+        print("   🤝 Consilium: Agents are deliberating (Swarm Mode)...")
         
-        # Parallel execution using Router
+        # Parallel execution using Router (Cloud + Local Swarm)
         tasks = [
+            # 1. Gemini Architect (Cloud - Primary)
             self.orch.router.generate(f"Solve: {task}. Output code only.", 
                                       system_prompt="You are a senior Gemini Architect."),
+            
+            # 2. GLM-4 Auditor (Cloud - Secondary)
             self.orch.router.generate(f"Solve: {task}. Output code only.", 
                                       system_prompt="You are a meticulous GLM-4 Auditor. Aim for SOLID principles."),
+                                      
+            # 3. Qwen Coder (Local Swarm - Implementation)
+            self.orch.router.generate_ollama(model="qwen2.5-coder:7b", 
+                                             prompt=f"Implement this task in Python: {task}", 
+                                             system_prompt="You are an expert Python developer. Write clean, efficient code."),
+                                             
+            # 4. Qwen Critic (Local Swarm - Analysis)
+            self.orch.router.generate_ollama(model="qwen3:latest", 
+                                             prompt=f"Analyze this task and suggest edge cases/improvements: {task}", 
+                                             system_prompt="You are a critical thinker. Be concise.")
         ]
         
         # Add Kimi for UI tasks

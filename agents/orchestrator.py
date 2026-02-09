@@ -212,7 +212,7 @@ class Orchestrator:
         
         # Determine generation mode and platform context
         mode = context.get('mode') if context else None
-        platform = context.get('platform', 'web')
+        platform = context.get('platform', 'web') if context else 'web'
         
         # Swarm Context for specialized platforms
         platform_specialization = self._get_platform_specialization(platform)

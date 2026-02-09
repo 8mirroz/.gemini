@@ -119,6 +119,24 @@ MODELS_REGISTRY: Dict[str, Dict[str, Any]] = {
             "features": ["privacy", "offline"],
             "use_cases": ["sensitive_data", "offline_dev", "air_gapped"]
         },
+        "qwen2.5-coder-7b": {
+            "provider": "ollama",
+            "model_id": "qwen2.5-coder:7b",
+            "pricing": {"input": 0, "output": 0},
+            "context": 32_768,
+            "rpm": 999,
+            "features": ["coding", "fast", "local"],
+            "use_cases": ["code_generation", "refactoring", "local_development"]
+        },
+        "qwen3-7b": {
+            "provider": "ollama",
+            "model_id": "qwen3:latest",
+            "pricing": {"input": 0, "output": 0},
+            "context": 32_768,
+            "rpm": 999,
+            "features": ["reasoning", "general", "local"],
+            "use_cases": ["reasoning", "critique", "planning"]
+        },
         "qwen2.5-14b": {
             "provider": "ollama",
             "pricing": {"input": 0, "output": 0},

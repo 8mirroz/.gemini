@@ -35,6 +35,12 @@ async def cmd_generate(args):
         print(f"   Ralph Mode: {ralph_mode}")
     
     tracker = TokenTracker()
+    
+    # Handle Economy Mode
+    if getattr(args, 'economy', False):
+        os.environ['ANTIGRAVITY_MODE'] = 'economy'
+        print("   💡 Economy Mode Enabled")
+
     orchestrator = Orchestrator(enable_minimal_loop=(ralph_mode is None), tracker=tracker)
     
     context = {'mode': gen_mode} if gen_mode else None
@@ -103,8 +109,9 @@ async def cmd_skills(args):
     print("-" * 30)
 
 async def cmd_info(args):
-    print("\n🚀 Antigravity Codex CLI")
+    print(f"🚀 Antigravity Codex CLI")
     print(f"Version: 1.0.0-deepmind-alpha")
+    print(f"Current Mode: {os.getenv('ANTIGRAVITY_MODE', 'standard').upper()}")
     print(f"Base Path: {os.path.dirname(os.path.dirname(os.path.abspath(__file__)))}")
     print(f"Global Rules: /Users/user/.gemini/rules")
     print(f"Skills Dir: /Users/user/.gemini/skills")
@@ -129,6 +136,7 @@ def main():
     p_gen.add_argument('--mode', choices=['ui', 'agentic', 'consilium', 'swarm', 'auto'], default=None,
                        help='Generation mode: ui (Kimi), agentic (OpenCode), consilium (Board of Agents), swarm (Deep Reasoning), auto (keyword-based)')
     p_gen.add_argument('--with-loop', nargs='?', const='standard', help='Enable Ralph Loop')
+    p_gen.add_argument('--economy', action='store_true', help='Economy Mode: Prioritize local and free models')
     p_gen.set_defaults(func=cmd_generate)
     
     # Test
