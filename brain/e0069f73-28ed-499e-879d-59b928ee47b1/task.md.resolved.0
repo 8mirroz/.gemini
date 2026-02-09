@@ -1,0 +1,13 @@
+# Workflow Analysis and Guide
+
+- [ ] Analyze all workflow files in `.agent/workflows` <!-- id: 0 -->
+- [ ] Create a user-friendly guide explaining each workflow <!-- id: 1 -->
+    - [ ] Explain /ai-studio-integration <!-- id: 2 -->
+    - [ ] Explain /deploy-and-audit <!-- id: 3 -->
+    - [ ] Explain /design-system <!-- id: 4 -->
+    - [ ] Explain /error-handling <!-- id: 5 -->
+    - [ ] Explain /model-router <!-- id: 6 -->
+    - [ ] Explain /perplexity-creative <!-- id: 7 -->
+    - [ ] Explain /product-lifecycle <!-- id: 8 -->
+    - [ ] Explain /research-and-validate <!-- id: 9 -->
+- [ ] Present the guide to the user <!-- id: 10 -->

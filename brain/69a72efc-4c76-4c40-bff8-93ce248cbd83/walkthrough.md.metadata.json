@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Implemented advanced configuration logic and layout v4.1. The \"Add to Cart\" button is now red. Density and Color rows are unified into a single efficient row. Logo application is decoupled from uploads with a guided placement flow. Bulk discounts are correctly applied to all printing additions.",
+  "updatedAt": "2026-01-27T21:46:40.587386Z",
+  "version": "6"
+}

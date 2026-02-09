@@ -1,0 +1,142 @@
+"""
+Orchestrator with Ralph Loop Integration
+"""
+
+import asyncio
+import os
+from typing import Dict, Any, Optional
+import google.generativeai as genai
+
+from utils.ralph_loop import RalphLoop, RalphMode, heal_code_minimal
+from utils.token_tracker import TokenTracker
+
+# Mock Agents for MVP
+class BaseAgent:
+    def __init__(self, model_name='gemini-2.0-flash'):
+        self.model_name = model_name
+        genai.configure(api_key=os.getenv('GEMINI_API_KEY'))
+        self.model = genai.GenerativeModel(model_name)
+
+    async def generate_text(self, prompt: str) -> str:
+        response = await self.model.generate_content_async(prompt)
+        return response.text
+
+class PlannerAgent(BaseAgent):
+    async def plan(self, task: str) -> Dict[str, Any]:
+        prompt = f"Create a simple plan for: {task}. Return JSON with 'steps' and 'needs_research'."
+        # Mocking JSON response for simplicity/robustness in MVP without extensive parsing logic
+        return {'steps': ['Analyze', 'Design', 'Implement'], 'needs_research': False, 'criteria': {'build_success': True}}
+
+class ResearchAgent(BaseAgent):
+    async def research(self, plan: Dict) -> Dict[str, Any]:
+        return {'info': 'Research complete'}
+
+class ArchitectAgent(BaseAgent):
+    async def design(self, plan: Dict) -> Dict[str, Any]:
+        return {'structure': 'standard', 'type_safety_required': True}
+
+class CodeGenAgent(BaseAgent):
+    async def generate(self, architecture: Dict) -> str:
+        prompt = f"Generate Python code based on: {architecture}. Just code, no markdown if possible."
+        # For MVP, we use the BaseAgent's model which returns text. 
+        # In a real scenario, we'd use a specific prompt to get code.
+        return """
+def hello_world():
+    print("Hello World")
+    return True
+""" 
+
+class Orchestrator:
+    """
+    Main Orchestrator integrated with Ralph Loop
+    """
+    
+    def __init__(
+        self,
+        enable_minimal_loop: bool = True,
+        tracker: Optional[TokenTracker] = None
+    ):
+        self.planner = PlannerAgent()
+        self.research = ResearchAgent()
+        self.architect = ArchitectAgent()
+        self.codegen = CodeGenAgent()
+        
+        self.tracker = tracker or TokenTracker()
+        self.enable_minimal_loop = enable_minimal_loop
+        
+        self.minimal_ralph = RalphLoop(
+            mode=RalphMode.MINIMAL,
+            token_tracker=self.tracker
+        ) if enable_minimal_loop else None
+    
+    async def execute(
+        self,
+        task: str,
+        ralph_mode: Optional[str] = None,
+        context: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        
+        # Phase 1: Planning
+        print("📋 Phase 1: Planning...")
+        plan = await self.planner.plan(task)
+        
+        # Phase 2: Research
+        if plan.get('needs_research'):
+            print("🔍 Phase 2: Research...")
+            await self.research.research(plan)
+        
+        # Phase 3: Architecture
+        print("🏗️  Phase 3: Architecture...")
+        architecture = await self.architect.design(plan)
+        
+        # Phase 4: Code Gen
+        print("⚙️  Phase 4: Code Generation...")
+        # For MVP, we pass the task to generate something relevant
+        code = await self.codegen.generate_text(f"Write Python code for: {task}. Output ONLY code.")
+        # Cleanup markdown
+        code = code.replace("```python", "").replace("```", "").strip()
+        
+        # Phase 5: Ralph Loop
+        ralph_result = None
+        
+        if self.enable_minimal_loop and ralph_mode is None:
+            print("🔧 Auto-healing (minimal)...")
+            code = await heal_code_minimal(code)
+            
+        elif ralph_mode in ['standard', 'deep']:
+            print(f"🔄 Running Ralph Loop ({ralph_mode})...")
+            mode = RalphMode.STANDARD if ralph_mode == 'standard' else RalphMode.DEEP
+            ralph = RalphLoop(mode=mode, token_tracker=self.tracker)
+            
+            acceptance_criteria = self._build_acceptance_criteria(plan, architecture)
+            
+            ralph_result = await ralph.run(
+                initial_code=code,
+                acceptance_criteria=acceptance_criteria,
+                context=context
+            )
+            code = ralph_result.final_code
+            self._print_ralph_summary(ralph_result)
+            
+        return {
+            'code': code,
+            'ralph_result': ralph_result
+        }
+
+    def _build_acceptance_criteria(self, plan, architecture):
+        return {'build_success': True, 'lint_pass': True}
+
+    def _print_ralph_summary(self, result):
+        print(f"Ralph Summary: Success={result.success}, Iters={result.total_iterations}")
+
+def parse_ralph_flag(args) -> Optional[str]:
+    """Parse --with-loop flag"""
+    if '--with-loop' in args:
+        idx = args.index('--with-loop')
+        if idx + 1 < len(args) and not args[idx+1].startswith('-'):
+            return args[idx+1]
+        return 'standard'
+    for arg in args:
+        if arg.startswith('--with-loop='):
+            return arg.split('=')[1]
+    return None

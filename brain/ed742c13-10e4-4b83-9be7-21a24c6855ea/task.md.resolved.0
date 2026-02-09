@@ -1,0 +1,16 @@
+# Tasks
+
+- [ ] Initial project analysis and setup [x]
+- [/] Creating implementation plan [/]
+- [ ] Fixing missing assets
+  - [ ] Create `index.css`
+- [ ] Refining localization
+  - [ ] Fix language codes in [App.tsx](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/Conf/copy-of-safety-vest-configurator---pro/App.tsx)
+  - [ ] Translate hardcoded labels (optional/low priority)
+- [ ] Improving Vest Preview
+  - [ ] Remove unused constants in [VestPreview.tsx](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/Conf/copy-of-safety-vest-configurator---pro/components/VestPreview.tsx)
+  - [ ] Fine-tune logo positioning
+- [ ] Verifying changes
+  - [ ] Test all configurator options
+  - [ ] Verify logo uploads
+  - [ ] Check price calculations

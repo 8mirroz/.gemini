@@ -1,0 +1,826 @@
+/Users/user/.gemini/.agent/workflows/ai-studio-integration.md:
+---
+description: AI Studio integration for token monitoring and cost optimization
+---
+
+# AI Studio Integration Workflow
+
+## Overview
+This workflow integrates Google AI Studio for efficient token usage monitoring and cost optimization with your Google AI Pro subscription.
+
+## Prerequisites
+- Google AI Pro subscription active
+- Gemini MCP server configured
+- Access to aistudio.google.com
+
+---
+
+## Token Monitoring
+
+### Via AI Studio Dashboard
+1. Open https://aistudio.google.com
+2. Navigate to Usage & Billing
+3. Monitor daily/weekly token consumption
+
+### Via Gemini API
+Query remaining context capacity programmatically:
+```javascript
+const response = await gemini.countTokens({
+  contents: [{ parts: [{ text: "Your prompt here" }] }]
+});
+console.log(`Token count: ${response.totalTokens}`);
+```
+
+---
+
+## Cost Optimization Mode
+
+### Automatic Model Selection
+When cost optimization is enabled:
+
+// turbo
+1. Use Gemini Flash for tasks < 1000 tokens
+2. Use Gemini Pro for complex reasoning > 1000 tokens
+3. Use Gemini Flash for code completion tasks (DeepSeek fallback)
+
+### Prompt Compression
+// turbo
+1. Summarize long documents before analysis
+2. Use JSON output format instead of natural language
+3. Batch related queries into single requests
+
+---
+
+## DeepSeek Router Setup
+
+### Status: Paused
+DeepSeek is currently disabled due to API instability.
+All code completion tasks are temporarily routed to **Gemini Flash**.
+
+---
+
+## Monitoring Commands
+
+// turbo
+```bash
+# Check Gemini API usage
+curl -H "Authorization: Bearer $GEMINI_API_KEY" \
+  https://generativelanguage.googleapis.com/v1beta/models
+
+# Verify MCP connections
+/mcp status
+```
+
+---
+
+## Best Practices
+
+1. **Batch Requests**: Combine related queries
+2. **Cache Results**: Store repeated lookups
+3. **Compress Prompts**: Remove filler words
+4. **Use Flash First**: Default to faster model
+5. **Monitor Weekly**: Review usage in AI Studio
+
+
+---
+/Users/user/.gemini/.agent/workflows/deploy-and-audit.md:
+---
+description: Automated deployment to Render with manual Jules security audit
+---
+
+# Deploy and Audit Workflow
+
+## Purpose
+Deploy production code securely and perform an expert AI audit.
+
+---
+
+## Steps
+
+### 1. Deployment (Render)
+// turbo
+1. Verify Build: `npm run build`.
+2. Call Render MCP:
+   ```bash
+   # Create or update service on Render
+   /render create_web_service --repo [URL] --api_key $RENDER_API_KEY
+   ```
+3. Monitor Status: Wait for `Live` status.
+
+### 2. Security Audit (Jules)
+// turbo
+1. **Identify Critical Modules**: Payment handlers, Auth logic, Webhooks.
+2. **Call Jules API**:
+   ```bash
+   # Perform expert audit (Manual Mode)
+   curl -X POST https://jules.google.com/audit \
+     -H "Authorization: Bearer $JULES_API_KEY" \
+     -d '{"path": "src/api/payments.py"}'
+   ```
+3. **Review Findings**: Present Jules' suggestions to the user.
+
+**Default Proxy Config:**
+Use `--proxy socks5://Dh3lUxDFdK4T4Xo:ST80I3aHBQQQM6i@92.113.219.120:56149` for all Jules API requests to ensure US region access.
+
+### 4. Verification
+Final check of the live environment.
+
+---
+
+## Best Practices
+- Never auto-merge Jules' fixes in critical modules without human review.
+- Always check Render's environment variables before deployment.
+- Use `Render Blueprint` (render.yaml) for infrastructure-as-code.
+
+---
+
+## Infrastructure
+- **Hosting**: [Render](https://render.com/)
+- **Audit**: [Jules](https://jules.google.com/)
+
+
+---
+/Users/user/.gemini/.agent/workflows/design-system.md:
+---
+description: Adaptive design system generation using Stitch and fallbacks
+---
+
+# Design System Workflow
+
+## Purpose
+Generate a premium, multi-platform design system with automatic fallback logic.
+
+---
+
+## Steps
+
+// turbo
+1. **Initialize Stitch**: Request design tokens from [Google Stitch](https://stitch.withgoogle.com/) using `product_type` and `style`.
+2. **Check Quota**: Monitor Stitch API usage.
+   - If quota < 80%: Switch source to **21st.dev** (magic-21st MCP).
+3. **Aggregate Inspiration**: Browse [Pinterest](https://pin.it/74iZlRbLb) for visual trends.
+4. **Generate Tailwind Config**:
+   - Extract colors (HSL).
+   - Define typography scales.
+   - Set radii and shadow effects (Glassmorphism preset).
+5. **Component Selection**:
+   - Fetch animated components from **MagicUI**.
+   - Fetch layouts from **21st.dev**.
+
+---
+
+## Implementation (Design System API)
+```python
+from design.adaptive_system import AdaptiveDesignSystem
+
+ds = AdaptiveDesignSystem()
+output = await ds.generate(
+    product_type="ecommerce_mini_app",
+    style="glassmorphism",
+    platforms=["web"]
+)
+```
+
+---
+
+## Models Used
+- **Design Logic**: `gemini-2.0-flash`
+- **Complex UI Props**: `gpt-5.2`
+
+
+---
+/Users/user/.gemini/.agent/workflows/error-handling.md:
+---
+description: Error handling, retry strategies, and recovery patterns for robust agent operations
+---
+
+# Error Handling & Recovery
+
+## Overview
+Comprehensive error handling framework with retry strategies, circuit breakers, and checkpointing for long-running processes.
+
+---
+
+## 1. Retry Strategy
+
+### Exponential Backoff
+
+```javascript
+async function retryWithBackoff(fn, maxRetries = 3) {
+  const delays = [1000, 2000, 4000, 8000]; // 1s, 2s, 4s, 8s
+  
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await fn();
+    } catch (error) {
+      if (attempt === maxRetries) throw error;
+      
+      const delay = delays[attempt];
+      console.warn(`Attempt ${attempt + 1} failed, retrying in ${delay}ms...`);
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+  }
+}
+
+// Usage
+const data = await retryWithBackoff(() => fetch('/api/products'));
+```
+
+### Python Implementation
+
+```python
+import asyncio
+from functools import wraps
+
+def retry_with_backoff(max_retries=3):
+    def decorator(func):
+        @wraps(func)
+        async def wrapper(*args, **kwargs):
+            delays = [1, 2, 4, 8]  # seconds
+            
+            for attempt in range(max_retries + 1):
+                try:
+                    return await func(*args, **kwargs)
+                except Exception as e:
+                    if attempt == max_retries:
+                        raise
+                    
+                    delay = delays[attempt]
+                    print(f"Attempt {attempt + 1} failed: {e}. Retrying in {delay}s...")
+                    await asyncio.sleep(delay)
+        
+        return wrapper
+    return decorator
+
+# Usage
+@retry_with_backoff(max_retries=3)
+async def fetch_data():
+    async with aiohttp.ClientSession() as session:
+        async with session.get('/api/products') as resp:
+            return await resp.json()
+```
+
+---
+
+## 2. Circuit Breaker Pattern
+
+### Prevent Cascading Failures
+
+```typescript
+class CircuitBreaker {
+  private failureCount = 0;
+  private lastFailureTime?: number;
+  private state: 'CLOSED' | 'OPEN' | 'HALF_OPEN' = 'CLOSED';
+  
+  constructor(
+    private threshold = 5,
+    private timeout = 60000 // 60s
+  ) {}
+  
+  async execute<T>(fn: () => Promise<T>): Promise<T> {
+    if (this.state === 'OPEN') {
+      if (Date.now() - this.lastFailureTime! > this.timeout) {
+        this.state = 'HALF_OPEN';
+      } else {
+        throw new Error('Circuit breaker is OPEN');
+      }
+    }
+    
+    try {
+      const result = await fn();
+      this.onSuccess();
+      return result;
+    } catch (error) {
+      this.onFailure();
+      throw error;
+    }
+  }
+  
+  private onSuccess() {
+    this.failureCount = 0;
+    this.state = 'CLOSED';
+  }
+  
+  private onFailure() {
+    this.failureCount++;
+    this.lastFailureTime = Date.now();
+    
+    if (this.failureCount >= this.threshold) {
+      this.state = 'OPEN';
+      console.error('Circuit breaker opened due to excessive failures');
+    }
+  }
+}
+
+// Usage
+const breaker = new CircuitBreaker(5, 60000);
+const data = await breaker.execute(() => fetchFromMCP());
+```
+
+---
+
+## 3. Checkpoint Pattern
+
+### Save State for Long-Running Processes
+
+```javascript
+// .agent/workflows/checkpoints/state.json
+const CHECKPOINT_DIR = '.agent/workflows/checkpoints';
+
+async function saveCheckpoint(state) {
+  const checkpoint = {
+    timestamp: Date.now(),
+    workflow: state.workflowName,
+    step: state.currentStep,
+    data: state.data,
+    nextAction: state.nextAction
+  };
+  
+  await fs.writeFile(
+    `${CHECKPOINT_DIR}/${state.workflowName}.json`,
+    JSON.stringify(checkpoint, null, 2)
+  );
+}
+
+async function loadCheckpoint(workflowName) {
+  try {
+    const data = await fs.readFile(`${CHECKPOINT_DIR}/${workflowName}.json`, 'utf-8');
+    return JSON.parse(data);
+  } catch {
+    return null;
+  }
+}
+
+// Usage in long workflow
+async function processLargeBatch(items) {
+  const checkpoint = await loadCheckpoint('batch-processing');
+  const startIndex = checkpoint?.step || 0;
+  
+  for (let i = startIndex; i < items.length; i++) {
+    await processItem(items[i]);
+    
+    // Save checkpoint every 10 items
+    if (i % 10 === 0) {
+      await saveCheckpoint({
+        workflowName: 'batch-processing',
+        currentStep: i,
+        data: { processed: i, total: items.length },
+        nextAction: 'process_batch'
+      });
+    }
+  }
+}
+```
+
+---
+
+## 4. Error Categories & Responses
+
+### Rate Limit Errors
+
+```python
+from aiogram import Router
+from aiogram.exceptions import TelegramRetryAfter
+
+router = Router()
+
+@router.message()
+async def handle_with_rate_limit(message):
+    try:
+        await message.answer("Processing...")
+    except TelegramRetryAfter as e:
+        # Wait and retry
+        await asyncio.sleep(e.retry_after)
+        await message.answer("Processing...")
+```
+
+### Invalid JSON Responses
+
+```typescript
+async function parseWithValidation<T>(
+  response: Response,
+  schema: ZodSchema<T>
+): Promise<T> {
+  try {
+    const json = await response.json();
+    return schema.parse(json); // Zod validation
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      console.error('Invalid JSON response');
+    } else {
+      console.error('Schema validation failed:', error);
+    }
+    throw new Error('Invalid API response');
+  }
+}
+```
+
+### Context Overflow
+
+```javascript
+// When prompt exceeds token limit
+async function handleContextOverflow(prompt) {
+  const tokenCount = await countTokens(prompt);
+  
+  if (tokenCount > 32000) { // Gemini Pro limit
+    // Strategy 1: Summarize
+    const summary = await summarizeText(prompt);
+    return generateWithPrompt(summary);
+  }
+  
+  // Strategy 2: Chunk processing
+  const chunks = splitIntoChunks(prompt, 8000);
+  const results = [];
+  
+  for (const chunk of chunks) {
+    const result = await generateWithPrompt(chunk);
+    results.push(result);
+  }
+  
+  return mergeResults(results);
+}
+```
+
+### API Timeout
+
+```typescript
+async function fetchWithTimeout(url: string, timeout = 10000) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeout);
+  
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    clearTimeout(timeoutId);
+    return response;
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      // Fallback to alternative model
+      return fetchFromFallbackModel(url);
+    }
+    throw error;
+  }
+}
+```
+
+---
+
+## 5. Model Fallback Chain
+
+### Gemini Flash → Pro → Claude
+
+```typescript
+const MODEL_CHAIN = [
+  { name: 'gemini-2.0-flash-exp', timeout: 5000 },
+  { name: 'gemini-2.5-pro', timeout: 10000 },
+  { name: 'claude-4.5-sonnet', timeout: 15000 }
+];
+
+async function generateWithFallback(prompt: string) {
+  for (const model of MODEL_CHAIN) {
+    try {
+      console.log(`Trying ${model.name}...`);
+      return await generateContent(prompt, model.name, model.timeout);
+    } catch (error) {
+      console.warn(`${model.name} failed:`, error.message);
+    }
+  }
+  
+  throw new Error('All models failed');
+}
+```
+
+---
+
+## 6. Global Error Handler
+
+### Aiogram Middleware
+
+```python
+from aiogram import BaseMiddleware
+from typing import Callable, Dict, Any, Awaitable
+
+class ErrorHandlingMiddleware(BaseMiddleware):
+    async def __call__(
+        self,
+        handler: Callable[[Message, Dict[str, Any]], Awaitable[Any]],
+        event: Message,
+        data: Dict[str, Any]
+    ) -> Any:
+        try:
+            return await handler(event, data)
+        except TelegramRetryAfter as e:
+            await asyncio.sleep(e.retry_after)
+            return await handler(event, data)
+        except Exception as e:
+            logging.error(f"Unhandled error: {e}", exc_info=True)
+            await event.answer("❌ Произошла ошибка. Попробуйте позже.")
+```
+
+---
+
+## 7. Monitoring & Alerts
+
+### Log Errors to Telemetry
+
+```javascript
+import fs from 'fs/promises';
+
+async function logError(error, context) {
+  const telemetry = {
+    timestamp: Date.now(),
+    error: {
+      message: error.message,
+      stack: error.stack,
+      type: error.constructor.name
+    },
+    context: context,
+    retryAttempt: context.attempt || 0
+  };
+  
+  // Append to telemetry file
+  const logPath = 'telemetry/errors.jsonl';
+  await fs.appendFile(logPath, JSON.stringify(telemetry) + '\n');
+  
+  // Alert if critical
+  if (context.severity === 'critical') {
+    await sendTelegramAlert(error.message);
+  }
+}
+```
+
+---
+
+## Error Response Matrix
+
+| Error Type | Action | Fallback | Notify User |
+|------------|--------|----------|-------------|
+| Rate Limit | Wait + Retry | None | No (transparent) |
+| Invalid JSON | Schema validation | Retry with different format | No |
+| Context Overflow | Summarize/chunk | Shorter prompt | Yes (if chunking fails) |
+| API Timeout | Fallback model | Manual retry button | Yes |
+| Auth Failure | Re-validate initData | Force logout | Yes |
+| Payment Error | Retry payment | Contact support | Yes |
+| Network Error | Exponential backoff (3x) | Offline mode | Yes (after retries) |
+
+---
+
+## Testing Error Scenarios
+
+```typescript
+describe('Error Handling', () => {
+  it('should retry on rate limit', async () => {
+    const mockFetch = vi.fn()
+      .mockRejectedValueOnce(new RateLimitError())
+      .mockResolvedValueOnce({ data: 'success' });
+    
+    const result = await retryWithBackoff(mockFetch);
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(result).toEqual({ data: 'success' });
+  });
+  
+  it('should open circuit after threshold', async () => {
+    const breaker = new CircuitBreaker(3, 60000);
+    const failingFn = () => Promise.reject(new Error('API down'));
+    
+    // Trigger failures
+    for (let i = 0; i < 3; i++) {
+      await expect(breaker.execute(failingFn)).rejects.toThrow();
+    }
+    
+    // Circuit should be open
+    await expect(breaker.execute(failingFn)).rejects.toThrow('Circuit breaker is OPEN');
+  });
+});
+```
+
+---
+
+## Best Practices
+
+1. **Always log errors** with full context
+2. **Set reasonable timeouts** (API: 10s, LLM: 30s)
+3. **Limit retry attempts** to 3 maximum
+4. **Use circuit breakers** for external services
+5. **Checkpoint** every 10-20 operations in batch processes
+6. **Monitor** error rates in telemetry
+7. **Test failure scenarios** in CI/CD
+8. **Provide fallbacks** for critical paths
+
+---
+
+## References
+
+- [Exponential Backoff Algorithm](https://en.wikipedia.org/wiki/Exponential_backoff)
+- [Circuit Breaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html)
+- [Aiogram Error Handling](https://docs.aiogram.dev/en/latest/dispatcher/errors.html)
+
+
+---
+/Users/user/.gemini/.agent/workflows/model-router.md:
+---
+description: Route tasks to optimal model for cost efficiency
+---
+
+# Model Router Workflow
+
+## Purpose
+Automatically select the most cost-effective model based on task complexity.
+
+---
+
+## Routing Rules
+
+### Gemini Flash (Default - Cheapest)
+Use for:
+- Simple edits and fixes
+- Code formatting
+- Quick Q&A
+- Syntax corrections
+- File operations
+- **Code completion (Temporary DeepSeek replacement)**
+
+### Gemini Pro & GPT-5.2 (Complex Tasks)
+Use for:
+- Multi-step reasoning
+- Architecture decisions
+- Complex debugging
+- Long-context analysis (> 32k tokens)
+- **GPT-5.2:** Final production logic and complex planning
+
+### Perplexity (Research & Search)
+Use for:
+- Latest documentation lookup
+- Competitive analysis
+- **Sonar Pro:** Verifying API versions and real-time tech stack info
+
+### DeepSeek (Fallback)
+*Use for efficient coding tasks via OpenRouter.*
+
+### Context7 (Documentation)
+Use for:
+- Library docs lookup
+- API reference queries
+- Framework patterns
+
+---
+
+## Implementation
+
+// turbo
+1. Analyze incoming task complexity
+2. Check if real-time search is needed (route to Perplexity)
+3. Route to appropriate model:
+   - tokens < 2000 + simple: Flash
+   - Research/Docs: Perplexity/Context7
+   - High complexity: Pro/GPT-5.2
+
+---
+
+## Cost Comparison
+
+| Model | Cost/1M tokens | Speed |
+|-------|----------------|-------|
+| Flash | ~$0.075 | Fast |
+| Sonar Pro | ~$1.00 | Search-speed |
+| Pro | ~$1.25 | Medium |
+| GPT-5.2 | ~$1.75 | Reasoning |
+
+---
+
+## Savings Estimate
+
+With proper routing:
+- 80% of tasks → Flash/Research (cost-efficient)
+- 20% of tasks → Pro/GPT-5.2 (quality focused)
+
+**Expected savings: High**
+
+
+---
+/Users/user/.gemini/.agent/workflows/perplexity-creative.md:
+---
+description: Directly delegate creative, research, or coding tasks to Perplexity Sonar Pro
+---
+
+# Perplexity Creative Workflow
+
+## Purpose
+Use Perplexity Sonar Pro to generate high-quality, research-backed content, code, or analysis based on real-time internet data.
+
+---
+
+## Steps
+
+// turbo
+1. **Define the Mission**: Clearly state what Perplexity needs to "Write" or "Create" (e.g., a technical blog post, a new API client, a market report).
+2. **Context Injection**: Provide any local project context (file names, current tech stack) to ground the search.
+3. **Execution**: Call Perplexity Sonar Pro with the instruction:
+   - *"Based on the latest data from 2026, [Create/Write/Generate] ..."*
+4. **Validation**: Review the output for citations and accuracy.
+5. **Integration**: Place the generated content into the target file or use it as a basis for further development.
+
+---
+
+## Example Commands
+- "Use Perplexity to write a comprehensive README for our new Design System."
+- "Ask Perplexity to create a modern Python script for automated SEO auditing based on 2026 best practices."
+- "Write a technical analysis of competitor TMA apps using Perplexity."
+
+---
+
+## Model Used
+- **Primary**: `sonar-pro` (Perplexity)
+
+
+---
+/Users/user/.gemini/.agent/workflows/product-lifecycle.md:
+---
+description: Full lifecycle development flow using CrewAI Orchestration
+---
+
+# Product Lifecycle Workflow
+
+## Purpose
+End-to-end orchestration of product development from analysis to deployment.
+
+---
+
+## 6-Phase Lifecycle
+
+### 1. Phase: Analyze
+- **Model**: `gpt-5.2`
+- **Output**: Detailed requirements doc.
+
+### 2. Phase: Research
+- **Model**: `sonar-pro` (Perplexity)
+- **Tool**: `/research-and-validate`
+- **Output**: Technology stack validation.
+
+### 3. Phase: Design
+- **Model**: `gemini-2.0-flash`
+- **Tool**: `/design-system`
+- **Output**: Figma-like spec + Tailwind config.
+
+### 4. Phase: Code
+- **Model**: `qwen3-coder-480b` / `deepseek-v3.2`
+- **Skill**: `fullstack/ui-design`, `telegram/mini-apps`
+- **Output**: Full-stack codebase.
+
+### 5. Phase: Test
+- **Tool**: `mcp-playwright`
+- **Skill**: `fullstack/testing`
+- **Output**: Green test report.
+
+### 6. Phase: Deploy
+- **Tool**: `/deploy-and-audit`
+- **Output**: Live URL on Render/Vercel.
+
+---
+
+## Execution
+// turbo
+```python
+from agents.system import ProductDevelopmentFlow
+flow = ProductDevelopmentFlow()
+result = await flow.kickoff("Create an e-commerce Mini App for a flower shop")
+```
+
+
+---
+/Users/user/.gemini/.agent/workflows/research-and-validate.md:
+---
+description: Research and validate libraries/APIs using Perplexity Sonar Pro
+---
+
+# Research and Validate Workflow
+
+## Purpose
+Ensure that the code is built using the latest stable versions of libraries and APIs, avoiding outdated patterns.
+
+---
+
+## Steps
+
+// turbo
+1. **Identify Key Dependencies**: List libraries or APIs mentioned in the request (e.g., aiogram, tailwindcss, shopify).
+2. **Search via Perplexity**:
+   ```
+   "What is the latest stable version of [Library] and what are the major breaking changes in 2026?"
+   "Provide a working code example for [Feature] using the latest [Library] version."
+   ```
+3. **Compare with Knowledge Base**: Check if existing KIs or local skills are outdated compared to search results.
+4. **Update Context**: Use search results to inform the coding phase.
+
+---
+
+## Best Practices
+- Always check documentation for "2026" or "Latest" keywords.
+- Verify `deprecated` warnings.
+- Search for "modern alternatives" if a library hasn't been updated recently.
+
+---
+
+## Models Used
+- **Primary**: `sonar-pro` (Perplexity)
+- **Fallback**: `gemini-2.0-pro` (with search enabled)
+

@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Initial project setup walkthrough documenting the creation of the Telegram Mini App e-commerce platform foundation. Covers backend NestJS API with TypeORM entities, auth module with Telegram validation, frontend React application with Telegram SDK integration, and bot setup with aiogram. Includes project structure, configuration files, and next steps for development phases.",
+  "updatedAt": "2026-01-28T18:47:24.562665Z"
+}

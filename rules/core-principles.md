@@ -12,6 +12,16 @@ NO GUESSWORK.
 
 ---
 
+## Tooling: Codex CLI (MANDATORY)
+For all code generation and complex tasks, use the `codex` command.
+`codex` integrates the Ralph Loop, Skill System, and Multi-Agent Consilium automatically.
+
+Usage:
+- `/codex generate "task"`
+- `/codex fix "file"`
+
+---
+
 ## Context7 Entry Phase (MANDATORY)
 
 Before ANY implementation, agent MUST:

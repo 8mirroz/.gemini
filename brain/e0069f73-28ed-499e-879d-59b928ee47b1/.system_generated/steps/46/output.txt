@@ -1,0 +1,73 @@
+# System Workflow Guide
+
+High-level manual for using the automated workflows in your Antigravity system.
+
+## ⚡️ Quick Reference
+
+| Workflow | Command | Best For |
+| :--- | :--- | :--- |
+| **Product Lifecycle** | `/product-lifecycle` | 🏗️ Building a new feature/app from scratch (Analysis → Deploy) |
+| **Research & Validate** | `/research-and-validate` | 📚 Checking libraries & compatibility before coding |
+| **Design System** | `/design-system` | 🎨 Generating UI themes, tokens, and Tailwind configs |
+| **Deploy & Audit** | `/deploy-and-audit` | 🚀 Deploying to Render + Jules Security Audit |
+| **Perplexity Creative** | `/perplexity-creative` | ✍️ Writing docs, blogs, or complex research reports |
+| **AI Studio Integration** | `/ai-studio-integration` | 💰 Monitoring token usage and optimization |
+| **Model Router** | `/model-router` | 🧠 *Auto-runs* to select the best AI model for the task |
+
+---
+
+## 📘 Detailed Workflow Usage
+
+### 1. 🏗️ Product Lifecycle (`/product-lifecycle`)
+**The "One-Click" Development Factory.**
+- **What it does:** Orchestrates the entire software development life cycle (SDLC). It chains other workflows together: Requirements → Research → Design → Code → Test → Deploy.
+- **When to use:** When you have a new idea (e.g., "Build a flower shop mini-app") and want the agents to handle the whole process interactively.
+- **How to use:** Trigger it and provide your high-level goal.
+
+### 2. 📚 Research & Validate (`/research-and-validate`)
+**The "Tech Stack Checker".**
+- **What it does:** Queries Perplexity (Sonar Pro) to ensure your chosen libraries are not deprecated and are compatible with each other.
+- **When to use:** *Before* you ask for code.
+- **Example:** "I want to use `aiogram` 3.x with `SQLAlchemy`. Run research validation to check for conflicts."
+
+### 3. 🎨 Design System (`/design-system`)
+**The "UI Designer".**
+- **What it does:** Creates a consistent design language. It generates a `tailwind.config.js` and CSS variables based on a style description (e.g., "Glassmorphism", "Material V3").
+- **When to use:** When starting a frontend project or if the current UI looks inconsistent.
+- **Inputs:** It looks at your `style` preference and platform (Web/Telegram).
+
+### 4. 🚀 Deploy & Audit (`/deploy-and-audit`)
+**The "Release Manager".**
+- **What it does:**
+    1. Runs a production build (`npm run build`).
+    2. Deploys to **Render**.
+    3. Triggers **Jules** (Google's security agent) to scan critical files for vulnerabilities.
+- **When to use:** When your feature is complete and tested locally.
+- **Prerequisites:** `RENDER_API_KEY` and `JULES_API_KEY` in your `.env`.
+
+### 5. ✍️ Perplexity Creative (`/perplexity-creative`)
+**The "Content Specialist".**
+- **What it does:** Uses the `sonar-pro` model to write high-quality, researched text. It creates content based on *real-time* internet data, not just training data.
+- **When to use:**
+    - Writing READMEs or Documentation.
+    - Market analysis or competitor research.
+    - Writing technical blog posts.
+
+### 6. 💰 AI Studio Integration (`/ai-studio-integration`)
+**The "Accountant".**
+- **What it does:** Connects to Google AI Studio to track your token usage and help you stay within free tier or budget limits.
+- **When to use:** If you suspect you are hitting rate limits or want to check your quota usage.
+
+### 7. 🧠 Model Router & Error Handling (Background)
+**The "System Core".**
+- **Model Router:** Automatically decides if a task needs a "Smart" model (Gemini Pro/GPT-5) or a "Fast" model (Gemini Flash) to save cost and time.
+- **Error Handling:** Automatically retries failed requests and manages API instability.
+- **Usage:** *Passive*. You don't need to trigger these; they are always running to keep the system robust.
+
+---
+
+## 💡 Best Practices
+
+1. **Research First:** Always run `/research-and-validate` before starting a complex coding task. It saves time on debugging outdated libraries later.
+2. **Design Second:** Use `/design-system` before generating frontend code so the AI knows which CSS classes to use.
+3. **Task Mode:** When running a long workflow like `/product-lifecycle`, stay in **Agentic Mode** (don't interrupt frequently) to let the agents work.

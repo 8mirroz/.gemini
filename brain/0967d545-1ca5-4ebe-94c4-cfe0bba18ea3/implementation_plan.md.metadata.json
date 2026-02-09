@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Detailed plan to fix system performance issues including moving large browser recordings and disabling redundant MCP servers.",
+  "updatedAt": "2026-02-07T22:57:41.819008Z",
+  "version": "2"
+}

@@ -1,0 +1,60 @@
+# MCP Infrastructure & Skills System Implementation (REVISED)
+
+Этот план разделяет внедрение на два уровня:
+1. **Global (`~/.gemini/`)**: Общие системные улучшения, не зависящие от проекта.
+2. **Project (`/TGapp/.agent/`)**: Специфика Telegram Mini App, schemas, skills и настройки проекта.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Separation of Concerns:**
+> - **Global:** [settings.json](file:///Users/user/.gemini/settings.json), security basics, error handling, generic MCPs.
+> - **Project:** Telegram rules, validation schemas for e-com, bot skills, initData validation logic.
+
+## Proposed Changes
+
+### 1. Global Configuration (`~/.gemini/`)
+
+#### [MODIFY] [settings.json](file:///Users/user/.gemini/settings.json)
+- Remove `telegram` specific section.
+- Keep `modelConfigs`, `security` (generic), `hooks`, `telemetry`.
+
+#### [KEEP] [.gemini-version] & [CHANGELOG.md]
+- Versioning for the global system.
+
+#### [MODIFY] [mcp-servers.json](file:///Users/user/.gemini/mcp-servers.json)
+- Keep generic servers: `filesystem`, `git`, `sequentialThinking`, `playwright`, `context7`.
+- Move specific servers (TON, Telegram Bot) to project config or keep global if intended for all projects (User decision: "telegram development do only for the project folder" -> Move specifics).
+
+#### [MODIFY] [rules/security-rules.md](file:///Users/user/.gemini/rules/security-rules.md)
+- Keep generic patterns (Secrets management, SQL Injection, XSS).
+- Move `initData` validation and specific Payment Security to project rules.
+
+---
+
+### 2. Project Configuration (`/TGapp/.agent/`)
+
+#### [NEW] [.agent/config.json](file:///Volumes/Macintosh HD - Data/IDE/TGapp/.agent/config.json)
+- Telegram-specific settings (performance targets, feature flags).
+
+#### [NEW] [.agent/rules/telegram-specific.md](file:///Volumes/Macintosh HD - Data/IDE/TGapp/.agent/rules/telegram-specific.md)
+- Moved from global. SDK integration, UI patterns.
+
+#### [NEW] [.agent/schemas/mcp-tool-schemas.json](file:///Volumes/Macintosh HD - Data/IDE/TGapp/.agent/schemas/mcp-tool-schemas.json)
+- Validation schemas for Cart, Product, Checkout, initData.
+
+#### [NEW] [.agent/skills/](file:///Volumes/Macintosh HD - Data/IDE/TGapp/.agent/skills/)
+- `telegram-bot_SKILL.md`
+- `payment-integration_SKILL.md`
+
+---
+
+## Roadmap: Visual Intelligence
+
+### Pinterest Integration (Future)
+- **Goal:** Style matching based on visual references.
+- **Mechanism:**
+  1. Access user's Pinterest boards via API/Browser.
+  2. Extract color palettes, layout patterns, and typography.
+  3. Generate `design-system.css` or `theme.js` based on "vibes".
+  4. Auto-select UI components that match the aesthetic.

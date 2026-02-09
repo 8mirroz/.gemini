@@ -1,0 +1,165 @@
+# Глобальная Интеграция Antigravity System
+
+## Найденные Ресурсы
+
+### Скиллы (7 штук из IDE)
+| Скилл | Назначение | Применение |
+|-------|-----------|------------|
+| `ui-design` | Telegram theme sync, glassmorphism | AdaptiveDesignSystem |
+| `e-commerce` | Catalog, Cart, Checkout | ProductDevelopmentFlow |
+| `visual-intelligence` | Pinterest extraction | AdaptiveDesignSystem |
+| `automation-platform` | Multi-agent architecture | agents/system.py |
+| `payment-integration` | Stars + TON Connect | Payment flows |
+| `testing-debugging` | TMA testing, ngrok, mocks | Verification phase |
+| `telegram-bot` | aiogram patterns | Bot development |
+
+### Новые API ключи
+| Сервис | Статус | Использование |
+|--------|--------|---------------|
+| **Stitch** | `AQ.Ab8RN6LYWKg5BOe...` | Дизайн-система (primary) |
+| **Render** | `rnd_srjSJAwH...` | Авто-деплой backend |
+| **Context7** | `ctx7sk-0ce4fd51...` | Документация lookup |
+| **OpenAI** | `sk-proj-AlCe1K9...` | GPT-5.2 для planning |
+| **Jules** | `AQ.Ab8RN6Ip_8YO...` | AI code review (PR fixes) |
+| **Google AI Studio** | `AIzaSyAoFgzhZ...` | Gemini API |
+
+---
+
+## Предлагаемые Изменения
+
+### 1. MCP Серверы
+
+#### [NEW] Render MCP (авто-деплой)
+Добавить в [mcp_config.json](file:///Users/user/.gemini/antigravity/mcp_config.json):
+```json
+"render": {
+  "transport": "sse",
+  "url": "https://mcp.render.com/sse",
+  "headers": {
+    "Authorization": "Bearer ${RENDER_API_KEY}"
+  }
+}
+```
+
+#### [MODIFY] Context7 (с API ключом)
+```json
+"context7": {
+  "command": "npx",
+  "args": ["-y", "@context7/mcp-server"],
+  "env": {
+    "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+  }
+}
+```
+
+### 2. Model Registry
+
+#### [MODIFY] [models.py](file:///Users/user/.gemini/config/models.py)
+Добавить модели:
+```python
+"premium": {
+    "gpt-5.2": {
+        "provider": "openai",
+        "pricing": {"input": 1.75, "output": 14.00},
+        "env_key": "OPENAI_API_KEY"
+    }
+}
+```
+
+### 3. Дизайн Система
+
+#### [MODIFY] [adaptive_system.py](file:///Users/user/.gemini/design/adaptive_system.py)
+- Интегрировать Stitch API (primary)
+- Fallback на MagicUI + 21st.dev при исчерпании лимитов
+
+### 4. Глобальные Скиллы
+
+#### [NEW] `~/.gemini/skills/`
+Консолидировать 7 скиллов из IDE в глобальную директорию:
+```
+skills/
+├── fullstack/
+│   ├── ui-design.md
+│   ├── e-commerce.md
+│   └── testing.md
+├── telegram/
+│   ├── bot-development.md
+│   ├── mini-apps.md
+│   └── payments.md
+└── multi-agent/
+    ├── automation-platform.md
+    └── visual-intelligence.md
+```
+
+### 5. Environment Variables
+
+#### [MODIFY] [.env](file:///Users/user/.gemini/.env)
+```env
+# === DESIGN ===
+STITCH_API_KEY=AQ.Ab8RN6LYWKg5BOeZ_KWleH8g6Zm-KgLx3uorIj8U81cPgMK7OA
+
+# === HOSTING ===
+RENDER_API_KEY=rnd_srjSJAwHxONncibH4RQUv0WqC9fi
+
+# === DOCUMENTATION ===
+CONTEXT7_API_KEY=ctx7sk-0ce4fd51-3c1c-417c-b666-184dea1cf6e6
+
+# === AI MODELS ===
+OPENAI_API_KEY=sk-proj-AlCe1K9TsXi4ZggFyFz8MrnNNuzx...
+GEMINI_API_KEY=AIzaSyAoFgzhZt7Gx0xgthJQWtLpf9F2IAoqBgg
+
+# === AUTOMATION ===
+JULES_API_KEY=AQ.Ab8RN6Ip_8YO45E0Uq_84SVphd5jNkfFIVlbZVMGsASfMvpj0w
+```
+
+---
+
+## Алгоритм Маршрутизации Сервисов
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    USER REQUEST                         │
+└───────────────────────┬─────────────────────────────────┘
+                        ▼
+┌─────────────────────────────────────────────────────────┐
+│              SmartModelRouter.select_model()            │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐  │
+│  │ Task Type?  │→ │ Complexity? │→ │ Budget Check    │  │
+│  └─────────────┘  └─────────────┘  └─────────────────┘  │
+└───────────────────────┬─────────────────────────────────┘
+                        ▼
+    ┌───────────────────┼───────────────────┐
+    │                   │                   │
+    ▼                   ▼                   ▼
+┌────────┐        ┌──────────┐        ┌──────────┐
+│ Design │        │ Coding   │        │ Deploy   │
+│ Task   │        │ Task     │        │ Task     │
+└────┬───┘        └────┬─────┘        └────┬─────┘
+     │                 │                   │
+     ▼                 ▼                   ▼
+┌────────────┐   ┌───────────┐        ┌─────────┐
+│ Stitch API │   │ Qwen3     │        │ Render  │
+│ (primary)  │   │ (FREE)    │        │ MCP     │
+├────────────┤   ├───────────┤        └─────────┘
+│ 21st.dev   │   │ DeepSeek  │
+│ (fallback) │   │ (fallback)│
+└────────────┘   └───────────┘
+```
+
+---
+
+## Проверка
+
+1. Все MCP серверы инициализируются без ошибок
+2. Stitch API возвращает дизайн-токены
+3. Render MCP создает/обновляет сервисы
+4. Скиллы загружаются и применяются
+
+---
+
+## User Review Required
+
+> [!IMPORTANT]
+> Требуется решение по следующим вопросам:
+> 1. **Jules:** Использовать для автоматического PR review или оставить ручной режим?
+> 2. **Stitch лимиты:** Какой fallback порог срабатывания? (50%, 80%, 100%)

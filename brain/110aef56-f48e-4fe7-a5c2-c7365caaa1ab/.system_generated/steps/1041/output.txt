@@ -1,0 +1,101 @@
+````diff
+Index: /Users/user/.gemini/antigravity/brain/110aef56-f48e-4fe7-a5c2-c7365caaa1ab/model_efficiency_report.md
+===================================================================
+--- /Users/user/.gemini/antigravity/brain/110aef56-f48e-4fe7-a5c2-c7365caaa1ab/model_efficiency_report.md	original
++++ /Users/user/.gemini/antigravity/brain/110aef56-f48e-4fe7-a5c2-c7365caaa1ab/model_efficiency_report.md	modified
+@@ -3,20 +3,85 @@
+ **Источники**: LLM-Stats, OpenRouter, Perplexity Sonar Pro, WaveSpeed AI
+ 
+ ---
+ 
+-## 📊 Текущая Конфигурация Системы
++## 📊 Текущая Конфигурация Системы (Обновлено)
+ 
+-| Модель | Роль в Antigravity | Провайдер |
+-|--------|-------------------|-----------|
+-| Gemini 2.0 Flash | Primary (Planning, CodeGen) | Google AI |
+-| Kimi 2.5 | Fallback 1 (Free Tier via OpenCode) | Moonshot AI |
+-| GLM-4-Flash | Fallback 2 (Swarm Mode) | Zhipu AI |
+-| Qwen 2.5 Coder 32B | OpenRouter Fallback | Alibaba (via OpenRouter) |
+-| GPT-4o-mini | Final Fallback | OpenAI |
++| Модель | Роль в Antigravity | Провайдер | Стоимость |
++|--------|-------------------|-----------|----------|
++| Gemini 2.0 Flash | Primary (Planning, CodeGen) | Google AI | $0.10/MTok |
++| Kimi K2.5 | Fallback 1 | OpenCode | **БЕСПЛАТНО** |
++| DeepSeek V3 | Swarm Pool | OpenRouter | **БЕСПЛАТНО** |
++| Qwen3-Coder-32B | Swarm Pool | OpenRouter | **БЕСПЛАТНО** |
++| GLM-4.7-Flash | Swarm Pool | Zhipu AI | ~$0.05 |
++| Codestral | Swarm Pool | OpenRouter | **БЕСПЛАТНО** |
++| Claude Sonnet/Opus 4.5 | Deep/Consilium | Anthropic | Платный |
++| GPT-4o-mini | Final Fallback | OpenAI | $0.15/MTok |
+ 
+ ---
+ 
++## 🐝 Технология Swarm (Рой)
++
++**Swarm Mode** — это архитектура, где несколько LLM-агентов работают параллельно над одной задачей.
++
++### Как это работает:
++1.  **Orchestrator** разбивает задачу на подзадачи
++2.  **Router** распределяет подзадачи между **бесплатными моделями**:
++    - DeepSeek V3 (73% SWE-Bench) — сложная логика
++    - Qwen3-Coder-32B (65.7% LiveCodeBench) — генерация кода
++    - Codestral (Mistral) — быстрые правки
++    - GLM-4.7-Flash — агентные задачи
++3.  **Результаты агрегируются** и проверяются Primary моделью
++
++### Экономика Swarm:
++| Сценарий | Старая схема | Со Swarm |
++|----------|--------------|----------|
++| 100 задач кодогенерации | ~$5-10 (GPT-4) | **$0** (free tier) |
++| Параллельный рефакторинг | Невозможно | 5x быстрее |
++
++---
++
++## 🧠 Режимы Consilium и Deep
++
++### Consilium Mode (Совет)
++**Логика:** Несколько моделей "голосуют" за лучшее решение.
++- **Участники:** Gemini + Kimi + GLM (или Claude Opus)
++- **Применение:** Архитектурные решения, выбор технологий, код-ревью
++- **Как использовать:**
++```bash
++./antigravity.sh consilium "Спроектируй схему БД для e-commerce"
++```
++
++### Deep Mode (Глубокий анализ)
++**Логика:** Одна мощная модель (Claude Opus 4.5) анализирует задачу с максимальным контекстом.
++- **Участники:** Claude Opus 4.5 (80.9% SWE-Bench)
++- **Применение:** Отладка сложных багов, security audit, архитектура
++- **Как использовать:**
++```bash
++./antigravity.sh deep "Найди все SQL injection уязвимости в проекте"
++```
++
++### Автоматический режим (Ralph Loop)
++**Логика:** Система сама выбирает режим на основе сложности задачи.
++- Простые задачи → Swarm (бесплатно)
++- Средние → Primary + Fallback
++- Сложные → Consilium или Deep
++
++---
++
++## 🆓 Дополнительные Бесплатные Модели (OpenCode/OpenRouter)
++
++| Модель | Статус | Как добавить |
++|--------|--------|-------------|
++| DeepSeek V3 | ✅ Добавлено | OpenRouter :free |
++| Qwen3-Coder-Next | 🔜 Доступно | OpenRouter/OpenCode |
++| Codestral | ✅ Добавлено | OpenRouter :free |
++| GLM-4.7-Flash | ✅ Добавлено | Zhipu API |
++| MiniMax M2.1 | ⚡ Временно бесплатно | OpenCode |
++| Grok Code Fast 1 | ⚡ Временно бесплатно | OpenCode |
++
++---
++
+ ## 🏆 Бенчмарки Февраля 2026 (SWE-Bench Verified)
+ 
+ | Модель | SWE-Bench | HumanEval | Latency | Цена (Input/Output MTok) |
+ |--------|-----------|-----------|---------|--------------------------|
+````
+

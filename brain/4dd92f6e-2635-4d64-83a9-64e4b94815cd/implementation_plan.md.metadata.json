@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Production-ready architecture and implementation plan for Telegram Mini App e-commerce platform. Covers tech stack (React/TypeScript, NestJS, PostgreSQL, aiogram), database schema, API design, frontend component architecture, bot integration, payment flows, data scraping strategy, security considerations, and deployment infrastructure. Includes detailed file structure, data models, and verification plan.",
+  "updatedAt": "2026-01-28T18:21:50.811140Z"
+}

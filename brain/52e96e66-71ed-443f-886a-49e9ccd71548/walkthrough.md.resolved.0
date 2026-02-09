@@ -1,0 +1,55 @@
+# Design System Improvements Walkthrough
+
+I have enhanced the Antigravity design development system by integrating modern UI libraries and automating the adaptation of premium components.
+
+## Changes Made
+
+### 1. UI Library Registry
+- Created [libraries.md](file:///Users/user/.gemini/antigravity/toolkit/utils/design/libraries.md) which categorizes and links to premium resources like **Magic UI**, **shadcn/ui**, **Float UI**, and more.
+
+### 2. Visual Intelligence Update
+- Updated [visual_intelligence.md](file:///Users/user/.gemini/skills/design/visual_intelligence.md) to provide clear guidelines on leveraging these libraries during the design phase.
+
+### 3. Design Acceleration Workflow
+- Created [design-acceleration.md](file:///Users/user/.agent/workflows/design-acceleration.md) to orchestrate the process from aesthetic extraction to token-adapted code generation.
+
+## Verification: Prototype Component
+
+Below is a prototype of a **Premium Dark Hero Section** generated using the new workflow. It uses **Magic UI** concepts (animations, typography) and **Stitch tokens** for consistent styling.
+
+```jsx
+import React from 'react';
+
+const HeroSection = () => {
+  return (
+    <section className="relative overflow-hidden bg-[var(--ds-sys-color-surface)] py-24 sm:py-32">
+      {/* Background Animation (Magic UI inspired) */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(45rem_50rem_at_top,var(--ds-sys-color-primary-container),var(--ds-sys-color-surface))] opacity-20" />
+      
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h1 className="text-4xl font-bold tracking-tight text-[var(--ds-sys-color-on-surface)] sm:text-6xl animate-fade-in">
+            Accelerate Your Design with <span className="text-[var(--ds-sys-color-primary)]">Antigravity</span>
+          </h1>
+          <p className="mt-6 text-lg leading-8 text-[var(--ds-sys-color-on-surface-variant)]">
+            Leverage premium components from Magic UI, shadcn, and more, perfectly adapted to your brand via Stitch tokens.
+          </p>
+          <div className="mt-10 flex items-center justify-center gap-x-6">
+            <button className="rounded-full bg-[var(--ds-sys-color-primary)] px-6 py-3 text-sm font-semibold text-[var(--ds-sys-color-on-primary)] shadow-sm hover:bg-[var(--ds-sys-color-primary-fixed-dim)] transition-all">
+              Get Started
+            </button>
+            <a href="#" className="text-sm font-semibold leading-6 text-[var(--ds-sys-color-on-surface)]">
+              Learn more <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HeroSection;
+```
+
+## Next Steps
+- Use the `/design-acceleration` workflow for future UI tasks to ensure consistency and speed.

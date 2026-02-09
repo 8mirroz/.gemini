@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "System architecture diagram showing the complete Telegram Mini App infrastructure including frontend (React/Vite), backend (NestJS), bot (aiogram), scraper, database, and external integrations. Illustrates data flow between components, Telegram API integration, payment providers, and deployment architecture.",
+  "updatedAt": "2026-01-28T18:23:05.375274Z"
+}

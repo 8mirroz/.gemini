@@ -1,0 +1,14 @@
+# Task: Design System V2 Unification
+
+- [ ] **Phase 1: Research & Discovery**
+    - [ ] Research Google Stitch MCP setup and capabilities [/]
+    - [ ] Investigate Pinterest profile integration methods [ ]
+    - [ ] Analyze current Orchestrator design logic for extension points [ ]
+- [ ] **Phase 2: Planning & Architecture**
+    - [ ] Create `implementation_plan.md` for Design System V2 [ ]
+    - [ ] Design the "Visual Intelligence" bridge for Pinterest -> Codex [ ]
+    - [ ] Define new `design.*` skills for Codex [ ]
+- [ ] **Phase 3: Prototype & Verification**
+    - [ ] Update `mcp-servers.json` with Stitch [ ]
+    - [ ] Integrate Stitch and Pinterest context into [Orchestrator](file:///Users/user/.gemini/antigravity/toolkit/agents/orchestrator.py#242-515) [ ]
+    - [ ] Verify unified workflow with a test UI challenge [ ]

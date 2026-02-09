@@ -1,0 +1,32 @@
+# Implementation Plan - UI/UX Overhaul
+
+Improve the UI/UX of the Safety Vest Configurator by increasing readability, implementing responsive design, and optimizing the layout for a single-screen experience.
+
+## Proposed Changes
+
+### [Core Styles]
+- #### [MODIFY] [index.css](file:///Volumes/Macintosh HD - Data/IDE/Conf/copy-of-safety-vest-configurator---pro/index.css)
+  - Define a more robust design system with improved typography tokens.
+  - Add utility classes for scrollable containers.
+
+### [Application Layout & UX]
+- #### [MODIFY] [App.tsx](file:///Volumes/Macintosh HD - Data/IDE/Conf/copy-of-safety-vest-configurator---pro/App.tsx)
+  - **Typography**: Replace extremely small fonts (7px-9px) with clear, readable sizes (`text-xs`, `text-sm`, `text-base`).
+  - **Layout**: 
+    - Implement a split-screen layout for desktop: Preview on the left, Configurator on the right.
+    - Make the Configurator panel scrollable (`overflow-y-auto`) while keeping the overall page fixed.
+    - Implement responsive breakpoints for mobile (stacked layout).
+  - **Controls**: Increase button sizes and padding for better click/touch targets.
+  - **Information Hierarchy**: Improve grouping and spacing of configuration sections.
+
+### [Components]
+- #### [MODIFY] [VestPreview.tsx](file:///Volumes/Macintosh HD - Data/IDE/Conf/copy-of-safety-vest-configurator---pro/components/VestPreview.tsx)
+  - Ensure the preview scales correctly within the new responsive layout.
+
+## Verification Plan
+
+### Manual Verification
+1. **Desktop View**: Verify that everything fits on one screen without page scrolling (configurator panel should scroll independently).
+2. **Readability**: Ensure all text is easily readable without zooming.
+3. **Responsive Design**: Test on various viewport widths (mobile, tablet, desktop).
+4. **Interaction**: Verify that buttons and controls are easy to interact with on both desktop and mobile.

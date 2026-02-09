@@ -1,0 +1,51 @@
+# Глобальная Система Workflow Antigravity (MDv001 3.0)
+
+## Цель
+Создать набор стандартизированных высокоэффективных workflow, которые объединяют новые инструменты (Stitch, Render, Perplexity, GPT-5.2) в единый цикл разработки.
+
+---
+
+## Предлагаемые Workflow
+
+### 1. `research-and-validate` (Исследование и проверка)
+**Инструмент:** Perplexity (Sonar Pro)
+**Суть:** Запуск «живого» поиска перед написанием кода для проверки актуальности библиотек и API (особенно для Telegram Bot API и CSS фреймворков).
+
+### 2. `design-system` (Адаптивная дизайн-система)
+**Инструменты:** Stitch (primary), 21st.dev, MagicUI, Pinterest.
+**Суть:** Генерация дизайн-токенов через Stitch с автоматическим переключением на альтернативы при достижении лимита 80%.
+
+### 3. `product-lifecycle` (Полный цикл разработки)
+**Инструмент:** ProductDevelopmentFlow (CrewAI Orchestration).
+**Суть:** 6-фазный процесс (Analyze → Research → Design → Code → Test → Deploy) с использованием оптимальных моделей для каждой фазы.
+
+### 4. `deploy-and-audit` (Деплой и безопасность)
+**Инструменты:** Render MCP, Jules (Manual Audit).
+**Суть:** Автоматический деплой на Render и ручной вызов Jules для финального аудита критических модулей.
+
+---
+
+## Proposed Changes
+
+### [MODIFY] [model-router.md](file:///Users/user/.gemini/.agent/workflows/model-router.md)
+Обновить правила маршрутизации, добавив GPT-5.2 (Tier 3) и Sonar Pro (Research).
+
+### [NEW] research-and-validate.md
+### [NEW] design-system.md
+### [NEW] product-lifecycle.md
+### [NEW] deploy-and-audit.md
+
+---
+
+## План Реализации
+
+1. Обновить существующий [model-router.md](file:///Users/user/.gemini/.agent/workflows/model-router.md).
+2. Создать 4 новых файла в `~/.gemini/.agent/workflows/`.
+3. Проверить их доступность через `/` команды.
+
+---
+
+## User Review Required
+
+> [!NOTE]
+> Все workflow используют **// turbo** аннотацию для автоматизации рутинных команд роутера и деплоя.

@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Implementation plan for Design System V2 Unification. Unifies Kimi, Magic-UI, Codex, Google Stitch, and Pinterest into a single design algorithm and orchestrator workflow. Adds Visual Intelligence bridge for Pinterest ingestion.",
+  "updatedAt": "2026-02-08T19:39:25.384202Z"
+}

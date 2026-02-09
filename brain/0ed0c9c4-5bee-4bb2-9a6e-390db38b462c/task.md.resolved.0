@@ -1,0 +1,44 @@
+# Task: MCP Infrastructure & Skills System Setup
+
+## Phase 1: Core Configuration Files
+- [ ] Create `settings.json` with model configs, security settings, and hooks
+- [ ] Add `.gemini-version` for version tracking
+- [ ] Create `CHANGELOG.md` to track configuration changes
+- [ ] Set up `mcp/servers.json` for MCP integrations
+
+## Phase 2: Rules & Validation
+- [ ] Create `rules/validation-schemas.md` for structured output validation
+- [ ] Add `rules/security-rules.md` with API key management
+- [ ] Create `rules/telegram-specific.md` for TMA development guidelines
+- [ ] Add README.md to rules directory
+
+## Phase 3: Workflows & Error Handling
+- [ ] Create `.agent/workflows/error-handling.md` with retry strategies
+- [ ] Add [.agent/workflows/telegram-miniapp-wf.md](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/.agent/workflows/telegram-miniapp-wf.md) (multi-agent workflow)
+- [ ] Set up `.agent/workflows/checkpoints/` directory for state persistence
+- [ ] Create lifecycle hooks in `.agent/hooks/`
+
+## Phase 4: Context Files
+- [ ] Create `context/project-context.md` for TG e-com project
+- [ ] Add `context/code-conventions.md` with TypeScript/Python standards
+- [ ] Create `context/telegram-domain.md` with TMA terminology
+- [ ] Set up `context/memory/` for persistent context
+
+## Phase 5: MCP Servers Setup
+- [ ] Configure aiogram/Telegram Bot MCP server
+- [ ] Set up Context7 for documentation lookup
+- [ ] Configure Playwright for browser testing
+- [ ] Add TON blockchain integration
+- [ ] Set up filesystem and git integrations
+
+## Phase 6: Skills System
+- [ ] Create `ui-design_SKILL.md` for Telegram Mini App UI
+- [ ] Add `telegram-bot_SKILL.md` for aiogram patterns
+- [ ] Create `payment-integration_SKILL.md` for Telegram Stars/TON
+- [ ] Add `e-commerce_SKILL.md` for catalog/cart/checkout flows
+
+## Phase 7: Extensions & Telemetry
+- [ ] Create `extensions/` directory structure
+- [ ] Set up `telemetry/telemetry.json` for monitoring
+- [ ] Configure allowed environment variables
+- [ ] Update `.gitignore` for sensitive files

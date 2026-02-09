@@ -1,0 +1,33 @@
+# Improving the Adaptive Design System
+
+This plan aims to transform the current [AdaptiveDesignSystem](file:///Users/user/.gemini/design/adaptive_system.py#52-340) from a prototype with hardcoded values into a fully functional orchestrator that leverages real MCP tools and supports modern platforms.
+
+## Proposed Changes
+
+### Design Toolkit
+#### [MODIFY] [adaptive_system.py](file:///Users/user/.gemini/design/adaptive_system.py)
+- **Implement [_fetch_21st_components](file:///Users/user/.gemini/design/adaptive_system.py#156-164)**: Use the `magic-21st` MCP tools (`21st_magic_component_inspiration`) to fetch live components.
+- **Implement [_fetch_magicui_components](file:///Users/user/.gemini/design/adaptive_system.py#165-173)**: Use the `magic-ui` MCP tools (`getAllComponents`) to fetch live components.
+- **Implement [_fetch_stitch_components](file:///Users/user/.gemini/design/adaptive_system.py#147-155)**: (Placeholder/Simulation) Improve the mock data to include more Material 3.0 tokens if the API is not directly accessible.
+- **Add Platform Support**:
+  - **Apple Vision Pro**: Add `spatial-glass` preset and depth tokens.
+  - **Blockchain**: Add specialized color palettes for transaction states (Success/Fail/Pending) and support for TON-related UI.
+  - **IoT**: Add high-contrast, low-resolution presets for small OLED/LCD screens.
+- **Enhanced Design Tokens**: Add new styles like "Bento Grid", "Neo-Brutalism", and "Claymorphism".
+- **Dynamic Logo Integration**: Add a method to suggest/fetch logos using `logo_search`.
+
+### Workflows
+#### [MODIFY] [design-system.md](file:///Users/user/.gemini/.agent/workflows/design-system.md)
+- Update the workflow steps to reflect the new platform support and specialized assets.
+- Add a step for "AI-Driven Feedback" using Gemini Pro to critique and refine the generated design tokens.
+
+### Verification Plan
+#### Automated Tests
+- Create a new test script `/Users/user/.gemini/design/test_adaptive_system.py` to verify:
+  - Token generation for different styles.
+  - Platform adaptation logic for Web, Mobile, and Vision Pro.
+  - Mock integration with MCP tool results.
+
+#### Manual Verification
+- Generate a sample design for a "Telegram Crypto Wallet" with "Glassmorphism" style and verify the output [DesignOutput](file:///Users/user/.gemini/design/adaptive_system.py#42-50) matches expectations.
+- Review the generated `tailwind.config.ts` for correctness.

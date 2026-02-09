@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Обновленный walkthrough. Отражает изменения: DeepSeek отключен, добавлен Fallback на Gemini Flash, введена проверка системного времени.",
+  "updatedAt": "2026-02-03T16:09:45.370157Z",
+  "version": "1"
+}

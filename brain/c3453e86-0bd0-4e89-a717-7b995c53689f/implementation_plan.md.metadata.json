@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Implementation plan for bootstrapping the NERSS Telegram Mini App project. Includes bot structure with aiogram 3.x and frontend with Vite/React.",
+  "updatedAt": "2026-02-05T09:10:53.130661Z"
+}

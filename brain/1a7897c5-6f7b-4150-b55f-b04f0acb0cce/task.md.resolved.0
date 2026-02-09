@@ -1,0 +1,20 @@
+# Task List
+
+## Frontend
+- [x] Fix JSX runtime error (dependency installation)
+- [/] Explore existing frontend pages
+- [ ] Implement Product filtering
+- [ ] Setup Zustant for Cart state
+
+## Backend
+- [ ] Project initialization
+- [ ] Entity definitions
+- [ ] Auth implementation
+
+## Bot
+- [ ] Basic aiogram setup
+- [ ] WebApp button implementation
+
+## Others
+- [ ] Scraper development
+- [ ] Deployment configuration

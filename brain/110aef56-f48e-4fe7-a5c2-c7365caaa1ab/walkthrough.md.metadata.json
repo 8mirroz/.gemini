@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Comprehensive walkthrough for AntiQ v1.1 integration covering all three phases: Context Builder (RAG indexing with 68K+ files), Auditor Agent (security & quality scans), and Task-to-Plan workflow (spec validation). Includes test results, integration details, and release notes.",
+  "updatedAt": "2026-02-07T15:07:18.025928Z",
+  "version": "5"
+}

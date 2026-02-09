@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "Shared types configured. Scraper analysis in progress. Next: Implement Backend API endpoints for the scraper and finalize data mapping.",
+  "updatedAt": "2026-01-28T20:25:59.032644Z",
+  "version": "9"
+}

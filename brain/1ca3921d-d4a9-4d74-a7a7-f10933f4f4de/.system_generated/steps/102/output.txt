@@ -1,0 +1,110 @@
+### Skill Bundles Configuration (YAML)
+
+Source: https://context7.com/sickn33/antigravity-awesome-skills/llms.txt
+
+This YAML configuration defines curated skill bundles for various developer roles, such as Essentials, Web Development, Security Engineering, and AI/Agent Development. Each bundle lists specific skills relevant to that role, providing a structured approach to onboarding and skill acquisition. This format is used to organize and reference skills within the Antigravity Awesome Skills project.
+
+```yaml
+# Essentials (everyone should start here)
+essentials:
+  - concise-planning      # Always start with a plan
+  - lint-and-validate     # Keep code clean automatically
+  - git-pushing           # Safe commit workflows
+  - systematic-debugging  # Debug like a pro
+
+# Web Development
+web_wizard:
+  - frontend-design       # UI guidelines and aesthetics
+  - react-best-practices  # React & Next.js optimization
+  - tailwind-patterns     # Tailwind CSS v4 styling
+  - nextjs-best-practices # App Router patterns
+
+# Security Engineering
+security_engineer:
+  - ethical-hacking-methodology   # Pentest methodology
+  - burp-suite-testing            # Web vulnerability scanning
+  - api-security-best-practices   # Secure API design
+  - linux-privilege-escalation    # Linux security assessment
+
+# AI/Agent Development
+agent_architect:
+  - langgraph             # Stateful agent workflows
+  - mcp-builder           # Create MCP tools
+  - prompt-engineering    # LLM communication
+  - rag-engineer          # RAG system design
+
+# Usage: Install repo, then reference skills by bundle
+# "Use the Web Wizard skills to review my React app"
+# "Apply Security Engineer practices to audit this API"
+
+```
+
+--------------------------------
+
+### MCP Server Configuration for Linear
+
+Source: https://github.com/sickn33/antigravity-awesome-skills/blob/main/skills/linear-claude-skill/SKILL.md
+
+Configuration snippet for setting up the official Linear MCP server. It specifies the command to run, arguments, and environment variables, including the LINEAR_API_KEY.
+
+```json
+{
+  "mcpServers": {
+    "linear": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://mcp.linear.app/sse"],
+      "env": { "LINEAR_API_KEY": "your_api_key" }
+    }
+  }
+}
+```
+
+--------------------------------
+
+### Server Naming Conventions
+
+Source: https://github.com/sickn33/antigravity-awesome-skills/blob/main/skills/mcp-builder/reference/mcp_best_practices.md
+
+Standardized naming patterns for MCP servers based on the service they integrate with. Python uses snake_case, while Node/TypeScript uses kebab-case. Names should be general, descriptive, and avoid version numbers.
+
+```python
+# Python server naming convention
+service_name = "slack"
+server_name = f"{service_name}_mcp"  # e.g., slack_mcp
+```
+
+```typescript
+// Node.js/TypeScript server naming convention
+const serviceName = "slack";
+const serverName = `${serviceName}-mcp-server`; // e.g., slack-mcp-server
+```
+
+--------------------------------
+
+### Setup and Configuration for Linear API Key
+
+Source: https://github.com/sickn33/antigravity-awesome-skills/blob/main/skills/linear-claude-skill/SKILL.md
+
+This snippet outlines the steps for setting up a new project to use the Linear API key. It includes creating a `.env.schema` file with sensitive annotations, adding the API key to a `.env` file (which should not be committed), and configuring MCP servers to use the environment variable.
+
+```bash
+# @type=string(startsWith=lin_api_) @required @sensitive
+LINEAR_API_KEY=
+
+```
+
+```json
+{
+  "mcpServers": {
+    "linear": {
+      "env": { "LINEAR_API_KEY": "${LINEAR_API_KEY}" }
+    }
+  }
+}
+```
+
+### .NET Backend Development Patterns
+
+Source: https://github.com/sickn33/antigravity-awesome-skills/blob/main/skills/dotnet-backend-patterns/SKILL.md
+
+Master C#/.NET patterns for building production-grade APIs, MCP servers, and enterprise backends with modern best practices (2024/2025). This skill is useful when developing new .NET Web APIs or MCP servers, reviewing C# code for quality and performance, designing service architectures with dependency injection, implementing caching strategies with Redis, writing unit and integration tests, optimizing database access with EF Core or Dapper, configuring applications with the IOptions pattern, and handling errors and implementing resilience patterns.

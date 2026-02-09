@@ -1,0 +1,58 @@
+# Walkthrough: Unified Multi-Agent Integration (Kimi, OpenCode & Zhipu AI)
+
+## ✅ Что сделано
+
+### 1. Архитектура Агентов ([orchestrator.py](file:///Users/user/.gemini/antigravity/toolkit/agents/orchestrator.py))
+- **KimiAgent**: Оптимизирован для UI/UX дизайна.
+- **OpenCodeAgent**: Оптимизирован для агентских задач и сложного кодинга.
+- **ZhipuAgent [NEW]**: Интегрирован GLM-4 для глубоких рассуждений (Deep Reasoning).
+- **ConsiliumAgent [NEW]**: Реализована система консенсуса (Board of Agents).
+
+### 2. Новые режимы CLI ([main.py](file:///Users/user/.gemini/antigravity/toolkit/cli/main.py))
+Теперь доступны следующие флаги:
+- `--mode=ui`: Приоритет Kimi (UI/Design).
+- `--mode=agentic`: Приоритет OpenCode (Automation).
+- `--mode=consilium`: Режим "Совета" (Gemini + Kimi + Zhipu) для критического кода.
+- `--mode=swarm`: Режим "Роя" под управлением Zhipu GLM-4.
+- `--mode=auto`: Интеллектуальная маршрутизация по ключевым словам.
+
+---
+
+## 🧪 Результаты тестирования
+
+| Модуль | Статус | Результат теста |
+|-----|--------|--------|
+| **Kimi** | ✅ | CLI запускается, ошибки детектируются, fallback работает. |
+| **OpenCode** | ✅ | Команды проходят, таймауты настроены. |
+| **Zhipu AI** | ✅ | Связь установлена (GLM-4 API отвечает), ключ валиден. |
+| **Proxy** | ✅ | SOCKS5 поддержка добавлена в `httpx`. |
+
+> [!IMPORTANT]
+> **Текущие блокировки:**
+> - **Zhipu AI**: Ошибка 429 (Недостаточно баланса на ключе). Ключ рабочий, но требует пополнения.
+> - **Gemini**: Периодическое исчерпание квоты 429 (Rate Limit).
+
+---
+
+## ⚙️ Настройка и Конфигурация
+
+### 1. Zhipu AI (z ai)
+Ключ добавлен в [.env](file:///Users/user/.gemini/.env). Оптимальные паттерны использования описаны в:
+[consilium.md](file:///Users/user/.gemini/rules/agentic/consilium.md)
+
+### 2. Рекомендованные варианты для задач:
+- **Refactor**: Режим `--mode=consilium`. Gemini пишет, Zhipu проверяет.
+- **Debug**: Режим `--mode=swarm`. Zhipu анализирует логи и строит гипотезы.
+- **UI**: Режим `--mode=ui`. Kimi k2.5 + Ralph Loop для полировки CSS.
+
+---
+
+## 🚀 Как запустить
+
+```bash
+# Тест Консилиума (совет агентов)
+./antigravity.sh gen --mode=consilium "refactor main.py to use SOLID"
+
+# Тест Swarm (глубокий анализ)
+./antigravity.sh gen --mode=swarm "debug memory leak in task manager"
+```

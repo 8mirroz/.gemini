@@ -1,0 +1,277 @@
+# 🚀 План Апгрейда Antigravity System до MDv001 3.0
+
+**Дата анализа:** 6 февраля 2026, 09:14 EST  
+**Текущая версия:** Antigravity + базовые MCP серверы  
+**Целевая версия:** MDv001 3.0 Production-Ready Multi-Agent System
+
+---
+
+## 📊 Сравнительный Анализ
+
+| Компонент | Текущая Система | MDv001 3.0 | Приоритет |
+|-----------|-----------------|------------|-----------|
+| **AI Models** | Gemini Flash/Pro | 20+ моделей (Google, OpenRouter, Anthropic, OpenAI, Local) | 🔴 High |
+| **Model Routing** | Простой (задача → модель в правилах) | Smart Router с LiteLLM + fallbacks + circuit breakers | 🔴 High |
+| **Agent Orchestration** | Manual ([multi-agent.md](file:///Users/user/.gemini/rules/multi-agent.md) паттерны) | CrewAI Flows (event-driven, parallel execution) | 🔴 High |
+| **Design System** | `magic-ui`, `magic-21st` MCP | Adaptive (4 sources: Stitch, 21st.dev, MagicUI, Pinterest) | 🟡 Medium |
+| **Cost Tracking** | Нет | Real-time dashboard + per-product metrics | 🟡 Medium |
+| **Auto-Deploy** | Manual Vercel MCP | Auto-deploy Vercel + Railway | 🟡 Medium |
+| **Auto-Updates** | Нет | Weekly model/pricing updates | 🟢 Low |
+| **Security** | Базовые правила | Multi-layer (validation, scanning, rate limiting) | 🟡 Medium |
+
+---
+
+## 🎯 Предлагаемый План Апгрейда
+
+### Phase 1: Фундамент (Высокий приоритет) — 2-4 часа
+
+> [!IMPORTANT]
+> Эти компоненты составляют ядро системы и должны быть реализованы в первую очередь.
+
+---
+
+#### [NEW] [models.py](file:///Users/user/.gemini/config/models.py)
+
+**Model Registry** — централизованный реестр 20+ AI моделей с ценами, лимитами и use cases.
+
+```python
+MODELS_REGISTRY = {
+    "free": {
+        "gemini-2.0-flash": {...},  # Already have
+        "qwen3-coder-480b": {...},   # NEW: FREE via OpenRouter
+        "deepseek-v3-base": {...},   # NEW: FREE via OpenRouter
+        # ... more free models
+    },
+    "low_cost": {
+        "gemini-2.0-pro": {...},     # Already have
+        "deepseek-v3.2": {...},      # NEW: $0.25/$0.38 per 1M
+    },
+    "premium": {
+        "claude-opus-4": {...},      # NEW: Critical tasks only
+        "gpt-5.2": {...},            # NEW: Complex reasoning
+    }
+}
+```
+
+---
+
+#### [NEW] [router.py](file:///Users/user/.gemini/agents/router.py)
+
+**SmartModelRouter** — интеллектуальный выбор модели:
+- Анализ типа задачи (coding/planning/design/research)
+- Учёт бюджета и complexity
+- Circuit breaker для отслеживания здоровья провайдеров
+- Automatic fallback при ошибках
+
+---
+
+#### [MODIFY] [GEMINI.md](file:///Users/user/.gemini/GEMINI.md)
+
+Обновить Model Router таблицу:
+
+```diff
+### Model Router
+| Task | Model |
+|------|-------|
+- | Quick edits | Gemini Flash |
+- | Complex reasoning | Gemini Pro |
+- | Code completion | Gemini Flash |
++ | Quick edits | Gemini Flash → Qwen3-Coder (fallback) |
++ | Complex reasoning | Gemini Pro → Claude Opus (premium) |
++ | Code completion | Qwen3-Coder-480b (FREE) → DeepSeek-v3.2 |
++ | Design | Gemini Flash → 21st.dev + MagicUI |
++ | Research | Xiaomi-MiMo-v2-Flash (256K context) |
+| Documentation | Context7 |
+```
+
+---
+
+#### [MODIFY] [token-optimization.md](file:///Users/user/.gemini/rules/token-optimization.md)
+
+Добавить новую модель routing логику и интеграцию с LiteLLM.
+
+---
+
+### Phase 2: Multi-Agent Orchestration — 2-3 часа
+
+---
+
+#### [NEW] [system.py](file:///Users/user/.gemini/agents/system.py)
+
+**ProductDevelopmentFlow** на базе CrewAI Flows:
+- `@start()` → `analyze_request`: Plan & classify
+- `@listen("analyze_request")` → `research_phase`: Tech + Design research
+- `@listen("research_phase")` → `design_phase`: Adaptive design generation
+- `@listen("design_phase")` → `code_generation_phase`: Multi-agent parallel code gen
+- `@listen("code_generation_phase")` → `testing_phase`: Generate & run tests
+- `@listen("testing_phase")` → `deployment_phase`: Auto-deploy
+
+---
+
+#### [MODIFY] [multi-agent.md](file:///Users/user/.gemini/rules/multi-agent.md)
+
+Обновить с CrewAI Flows event-driven паттернами:
+
+```diff
++ ## CrewAI Flows Integration
++ 
++ ### Event-Driven Workflow
++ - Use `@start()` for entry points
++ - Use `@listen(event)` for event handlers
++ - Parallel execution where possible (Process.parallel)
++ - Sequential for dependent tasks (Process.sequential)
+```
+
+---
+
+### Phase 3: Adaptive Design System — 1-2 часа
+
+---
+
+#### [NEW] [adaptive_system.py](file:///Users/user/.gemini/design/adaptive_system.py)
+
+**AdaptiveDesignSystem** — агрегация из 4 источников:
+1. **Google Stitch** — Material Design 3.0 компоненты
+2. **21st.dev** — Community components (уже есть MCP `magic-21st`)
+3. **MagicUI** — Animated components (уже есть MCP `magic-ui`)
+4. **Pinterest** — Visual inspiration (нужен новый интерфейс)
+
+Генерация:
+- Design tokens (colors, typography, spacing)
+- Tailwind config из tokens
+- Platform-specific adaptations (web/mobile)
+
+---
+
+#### [MODIFY] [mcp_config.json](file:///Users/user/.gemini/antigravity/mcp_config.json)
+
+Опциональные улучшения MCP серверов:
+- Добавить Pinterest API wrapper
+- Включить `vercel` MCP для auto-deploy
+
+---
+
+### Phase 4: Infrastructure & Monitoring — 1-2 часа
+
+---
+
+#### [NEW] [cost_dashboard.py](file:///Users/user/.gemini/monitoring/cost_dashboard.py)
+
+**CostOptimizer** — real-time cost tracking:
+- Per-request cost recording
+- Per-product total cost
+- Model usage statistics
+- Cost optimization recommendations
+
+---
+
+#### [NEW] [.env.template](file:///Users/user/.gemini/.env.template)
+
+Шаблон environment variables для всех API ключей:
+
+```env
+# === AI Models ===
+GEMINI_API_KEY=xxx
+OPENROUTER_API_KEY=xxx     # NEW: For free models
+ANTHROPIC_API_KEY=optional  # NEW: For Claude
+OPENAI_API_KEY=optional     # NEW: For GPT-5.2
+
+# === Database ===
+SUPABASE_URL=xxx
+SUPABASE_KEY=xxx
+
+# === Hosting ===
+VERCEL_TOKEN=xxx
+RAILWAY_TOKEN=optional
+```
+
+---
+
+## 🗂️ Итоговая Структура
+
+```
+.gemini/
+├── GEMINI.md (MODIFIED)
+├── rules/
+│   ├── token-optimization.md (MODIFIED)
+│   ├── multi-agent.md (MODIFIED)
+│   └── ... (existing)
+├── config/
+│   └── models.py (NEW) — Model Registry
+├── agents/
+│   ├── router.py (NEW) — Smart Model Router
+│   └── system.py (NEW) — CrewAI ProductDevelopmentFlow
+├── design/
+│   └── adaptive_system.py (NEW) — Adaptive Design System
+├── monitoring/
+│   └── cost_dashboard.py (NEW) — Cost Tracking
+├── antigravity/
+│   └── mcp_config.json (MODIFIED)
+└── .env.template (NEW)
+```
+
+---
+
+## User Review Required
+
+> [!WARNING]
+> **Критические решения требующие согласования:**
+
+### 1. Scope апгрейда
+- **Полный апгрейд** (все 4 фазы) — 6-10 часов работы
+- **Минимальный апгрейд** (Phase 1 только) — 2-4 часа
+
+### 2. API ключи
+MDv001 требует дополнительные API ключи:
+- **OpenRouter** (бесплатные модели: Qwen3-Coder, DeepSeek, Xiaomi)
+- **Anthropic** (опционально, для Claude Opus на критических задачах)
+
+У вас есть эти ключи или нужно получить?
+
+### 3. CrewAI vs Manual Orchestration
+- **CrewAI Flows** — production-ready, event-driven (рекомендуется)
+- **Manual patterns** — оставить текущие правила в [multi-agent.md](file:///Users/user/.gemini/rules/multi-agent.md)
+
+### 4. Приоритет внедрения
+1. 🔴 **Must Have:** Model Registry + Smart Router
+2. 🟡 **Should Have:** Cost Tracking + Adaptive Design
+3. 🟢 **Nice to Have:** Auto-Deploy + Auto-Updates
+
+---
+
+## Verification Plan
+
+### Automated Tests
+Тесты будут созданы после разработки:
+```bash
+# Test model selection
+python -m pytest tests/test_router.py -v
+
+# Test cost tracking
+python -m pytest tests/test_cost_dashboard.py -v
+```
+
+### Manual Verification
+1. **Model Router Test:**
+   - Запросить выбор модели для `task_type="coding", complexity="simple"`
+   - Проверить что выбрана free модель (Qwen3-Coder)
+   
+2. **Cost Tracking Test:**
+   - Выполнить 3-5 запросов
+   - Проверить cost dashboard report
+
+3. **Fallback Test:**
+   - Симулировать ошибку провайдера
+   - Проверить automatic fallback на резервную модель
+
+---
+
+## Следующие Шаги
+
+После вашего одобрения я:
+1. Создам структуру директорий (`config/`, `agents/`, `design/`, `monitoring/`)
+2. Реализую выбранные фазы
+3. Обновлю существующие правила
+4. Протестирую интеграцию
+
+**Какой scope апгрейда предпочтителен?**

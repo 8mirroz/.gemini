@@ -1,0 +1,52 @@
+````diff
+Index: /Users/user/.gemini/antigravity/brain/15f0c18d-2bc4-4980-a124-c7f1bcdef75e/walkthrough.md
+===================================================================
+--- /Users/user/.gemini/antigravity/brain/15f0c18d-2bc4-4980-a124-c7f1bcdef75e/walkthrough.md	original
++++ /Users/user/.gemini/antigravity/brain/15f0c18d-2bc4-4980-a124-c7f1bcdef75e/walkthrough.md	modified
+@@ -100,12 +100,41 @@
+ - **Global Proxy:** В систему внедрен SOCKS5 прокси (US, New York). Все запросы к OpenAI, Jules и другим API теперь автоматически маскируются под США.
+ - **OpenAI Update:** Установлен новый ключ. Тесты подтвердили успешный обход блокировки 403 (региональный бан снят), текущий статус — `insufficient_quota` (требуется пополнение баланса).
+ - **Jules Connectivity:** Полностью восстановлена. Команда `curl` из под прокси возвращает статус 200 OK.
+ - **Smart Router:** Класс `SmartModelRouter` в `router.py` теперь автоматически подгружает прокси из окружения для всех внутренних вызовов.
+-Система Antigravity расширена до **12 высокоэффективных скиллов** (6 добавлено/обновлено сегодня) и **6 глобальных воркфлоу**. Все изменения соответствуют стандартам плотности (файлы < 150 строк) и архитектурным паттернам 2026 года.
+ 
+-```
+-┌─────────────────────────────────────────┐
++---
++
++### 11. Cursor.directory Hybrid Integration (Best Practices 2026)
++
++Интегрировали лучшие практики из **Cursor.directory** (50+ rule sets) в нашу систему с умной загрузкой:
++
++#### Новые файлы:
++1. **`rules/meta-prompt.md`**: Self-Evaluation и Trajectory Analyzer — AI теперь проверяет качество своих ответов перед отправкой, отслеживает логику решений и исправляет ошибки на лету.
++
++2. **Stack-Specific Rules** (автозагрузка по контексту):
++   - [`typescript-nextjs.md`](file:///Users/user/.gemini/rules/stacks/typescript-nextjs.md): Next.js 15 + App Router + RSC
++   - [`python-fastapi.md`](file:///Users/user/.gemini/rules/stacks/python-fastapi.md): FastAPI + async + Pydantic v2
++   - [`react-native.md`](file:///Users/user/.gemini/rules/stacks/react-native.md): Expo + Reanimated + Telegram WebApp
++
++#### Обновления:
++- **`core-principles.md`**: Добавлен Dynamic Rule Loading — система автоматически определяет стек (Next.js, Python, React Native) и загружает только релевантные правила.
++- **`engineering-standards.md`**: 
++  - Code Naming Conventions (`isLoading`, `hasError`, избегание вложенности > 2)
++  - Performance-First Checklist (lazy loading, оптимизация рендеров, кеширование)
++
++#### Философия интеграции:
++**Гибридный подход**: Сохранили SOLID и классы (наша база), добавили функциональное программирование где логично (Cursor.directory). Токены растут на ~35%, но загрузка динамическая — при работе с Telegram используются только TMA-правила, при Next.js — только TypeScript-правила.
++
++#### Результат:
++- ✅ Fullstack-готовность (TypeScript, Python, React Native)
++- ✅ Сохранена специализация на Telegram Mini Apps
++- ✅ Best Practices 2026 (App Router, async Python, Reanimated 3)
++- ✅ Token efficiency через умную загрузку
++
++---
++
++## Итог интеграции MDv001 3.0 + Cursor.directory
+ │           USER REQUEST                  │
+ └────────────────┬────────────────────────┘
+                  ▼
+ ┌─────────────────────────────────────────┐
+````
+

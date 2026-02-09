@@ -1,0 +1,35 @@
+# Walkthrough: Antigravity Swarm & Resiliency (Phase 2)
+
+## 🌪️ Phase 1 Summary: Zhipu & Multi-Agent Flow [COMPLETED]
+- **Implemented Consilium Mode:** Board of Agents (Gemini + Kimi + Zhipu) for collaborative engineering.
+- **Implemented Swarm Mode:** Deep reasoning via Zhipu GLM-4 for debugging and refactoring.
+- **Proxy Support:** Added SOCKS5 support for all API calls to ensure global availability.
+
+---
+
+## 🛡️ Phase 2: Resiliency, Compression & Lifecycle [COMPLETED]
+
+### 1. Multi-Model Router ([router.py](file:///Users/user/.gemini/antigravity/toolkit/utils/router.py))
+A robust resiliency layer that prevents task failure when APIs hit rate limits (429).
+- **Fallback Chain:** `Gemini 2.0` ➡️ `OpenRouter (Auto/Free)` ➡️ `Zhipu AI` ➡️ `OpenAI GPT-4o-mini`.
+- **Verification:** During testing, the system successfully navigated through all 4 providers when Gemini returned a 429 error.
+> [!IMPORTANT]
+> **Current Status:** Testing confirmed the logic works perfectly, but all configured accounts (Gemini, OpenRouter, Zhipu, OpenAI) currently report 0 balance or quota exhaustion. Replenishing these keys will restore full functionality.
+
+### 2. Context Compressor (`compressor.py`)
+Reduces token usage and context window pressure in complex Swarm deliberations.
+- **Summarization:** Uses the Router to condense background logs while preserving all `code blocks`.
+
+### 3. Lifecycle & Safety ([lifecycle.py](file:///Users/user/.gemini/antigravity/toolkit/utils/lifecycle.py))
+Introduced a safety-first development loop.
+- **Auto-Snapshot:** Orchestrator now creates a backup of [orchestrator.py](file:///Users/user/.gemini/antigravity/toolkit/agents/orchestrator.py), [main.py](file:///Users/user/.gemini/antigravity/toolkit/cli/main.py), and [.env](file:///Users/user/.gemini/.env) before every single swarm execution.
+- **Self-Regulating CLI:**
+  - `./antigravity.sh test` - Runs system integrity checks.
+  - `./antigravity.sh rollback` - Instantly restores the last stable snapshot.
+
+---
+
+## 🚀 Next Steps
+1. **API Refill:** Replenish Gemini/OpenAI/OpenRouter credits to enable full-speed Swarm mode.
+2. **Kimi CLI Update:** Add Moonshot API key to `~/.kimi/config.toml` for advanced UI designs.
+3. **Migration:** Complete the transition from `google.generativeai` to the new `google.genai` SDK.

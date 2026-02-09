@@ -1,0 +1,29 @@
+# System Cleanup & Optimization (Phase 2)
+
+This plan covers the final steps to clean up the `.gemini` directory after the initial large move and system reboot.
+
+## Progress Check
+- [x] Moved `PRPLX`, `drive-download`, `codex.tar.gz`, `nghtcode_dashboard` to `/Volumes/Macintosh HD - Data/IDE/gemini_clutter`.
+- [x] Removed `aromatas` traces.
+- [x] Organized `design` folder into `antigravity/`.
+
+## Proposed Changes
+
+### Final Cleanup
+- **Move `antigravity-browser-profile`**: This folder contains ~500MB of browser data. Move it to the clutter archive or a dedicated data directory if not actively needed.
+- **Relocate `node_modules`**: Check if `node_modules` in root is absolutely necessary for global tools. If not, archive or delete.
+- **Git Housekeeping**:
+  - Run `git gc --prune=now` to shrink the `.git` folder further.
+  - Verify `.gitignore` covers all remaining data folders.
+
+### System Verification
+- **Functional Check**: Ensure `AdaptiveDesignSystem` and key workflows still work from their new locations.
+- **Configuration Check**: Verify `mcp-servers.json` and environmental variables are intact.
+
+## Verification Plan
+### Automated Tests
+- Run `python3 /Users/user/.gemini/antigravity/design/test_adaptive_system.py` (updated path).
+- Check `git count-objects -v` to see repo size.
+
+### Manual Verification
+- Ask the user to verify if the IDE feels more responsive.

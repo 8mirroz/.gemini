@@ -1,0 +1,32 @@
+# Task: Comprehensive Website Analysis of optoviktools.ru
+
+- [/] Planning and Initial Research <!-- id: 0 -->
+    - [x] Create task.md <!-- id: 1 -->
+    - [ ] Explore Main Page and Header/Footer <!-- id: 2 -->
+    - [ ] Analyze Catalog and Category Pages <!-- id: 3 -->
+    - [ ] Analyze Product Card Page <!-- id: 4 -->
+- [ ] Interface and Responsiveness Testing <!-- id: 5 -->
+    - [ ] Desktop layout check <!-- id: 6 -->
+    - [ ] Mobile layout check <!-- id: 7 -->
+    - [ ] Search functionality (desktop/mobile) <!-- id: 8 -->
+    - [ ] Navigation and Menus <!-- id: 9 -->
+- [ ] User Scenario: Order Flow <!-- id: 10 -->
+    - [ ] Add to Cart flow <!-- id: 11 -->
+    - [ ] Cart management <!-- id: 12 -->
+    - [ ] Checkout step-by-step (contact, delivery, payment) <!-- id: 13 -->
+    - [ ] Form validation testing <!-- id: 14 -->
+- [ ] Functional and Security Testing <!-- id: 15 -->
+    - [ ] Broken links and buttons <!-- id: 16 -->
+    - [ ] HTTPS and Privacy Policy check <!-- id: 17 -->
+    - [ ] Form security and data leaks <!-- id: 18 -->
+    - [ ] Performance/Loading observations <!-- id: 19 -->
+- [ ] UX and Conversion Analysis <!-- id: 20 -->
+    - [ ] Catalog structure and hierarchy <!-- id: 21 -->
+    - [ ] Trust factors and friction points <!-- id: 22 -->
+    - [ ] Identifying drop-off points <!-- id: 23 -->
+- [ ] Final Reporting <!-- id: 24 -->
+    - [ ] Executive summary <!-- id: 25 -->
+    - [ ] User Journey Map <!-- id: 26 -->
+    - [ ] Problem/Recommendation Table <!-- id: 27 -->
+    - [ ] Critical Errors list <!-- id: 28 -->
+    - [ ] Conversion improvement suggestions <!-- id: 29 -->

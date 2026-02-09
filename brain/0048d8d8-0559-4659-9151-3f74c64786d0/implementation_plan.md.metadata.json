@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "План оптимизации Google Antigravity rules и token costs. Включает модуляризацию правил (max 100 строк/файл), three-tier system, интеграцию с AI Studio, DeepSeek router для дешевых задач, и стратегии экономии токенов (~50-70%). Рекомендации по security hardening через env vars.",
+  "updatedAt": "2026-02-03T15:58:42.815864Z"
+}

@@ -1,0 +1,78 @@
+# Task: AntiQ v1.1 — Context-Driven Swarm Integration
+
+## Current Phase: PLANNING
+
+---
+
+## Previous Phases ✅
+
+### Phase 1: Planning (Resiliency) ✅
+- [x] Integrate User Feedback (Compression, Routing, Rollback)
+- [x] Update Implementation Plan
+
+### Phase 2: Execution (Resiliency) ✅
+- [x] Implement Multi-Model Router (Gemini/OpenCode/OpenRouter/OpenAI)
+- [x] Implement Context Compressor (Summary Engine)
+- [x] Integrate Kimi 2.5 via OpenCode (Free Tier)
+- [x] Resilient Ralph Loop (Integrated Router into Self-Healing)
+- [x] Update Orchestrator with Auto-Regulating Logic
+- [x] Create Test & Rollback scripts
+
+### Phase 3: Optimization (Model Efficiency) ✅
+- [x] Research February 2026 benchmarks
+- [x] Add DeepSeek V3, Qwen3-Coder-32B, Codestral to Swarm (FREE)
+- [x] Upgrade GLM-4-Flash → GLM-4.7-Flash
+- [x] Research Conductor & Swarm best practices
+- [ ] Claude Sonnet 5 (waiting for API purchase)
+
+---
+
+## AntiQ v1.1 Implementation
+
+### Phase 4: Context Builder Integration (3-5 days) ✅
+- [x] Research RAG and Context Builder patterns
+- [x] Create [/toolkit/agents/context_builder.py](file:///Users/user/.gemini/antigravity/toolkit/agents/context_builder.py)
+  - [x] Implement [scan_project()](file:///Users/user/.gemini/antigravity/toolkit/agents/context_builder.py#106-165) — recursive repo indexing
+  - [x] Implement `build_index()` — JSON metadata creation
+  - [x] Implement [retrieve_context()](file:///Users/user/.gemini/antigravity/toolkit/agents/context_builder.py#166-227) — keyword-based search (MVP)
+- [x] Create `/knowledge/` directory with B2B ontologies
+- [x] Integrate Context Builder into `orchestrator` Phase 0.5 (RAG)
+- [x] Integration test for RAG retrieval
+
+### Phase 5: Auditor Agent Integration (2-3 days)
+- [x] Research Auditor pattern verification (Planner-Solver-Critic)
+- [ ] Create `/toolkit/agents/auditor.py`
+  - [ ] Implement `audit_code(code, spec)` — spec validation
+  - [ ] Implement `security_scan()` — unsafe pattern detection
+  - [ ] Implement `verify_tests()` — coverage check (>80%)
+- [ ] Add `Phase 4.5: Audit` to Orchestrator
+- [ ] Create audit trail logger (`/logs/audit_trail.jsonl`)
+- [ ] Integration with Ralph Loop (Deep Mode)
+
+### Phase 6: Task-to-Plan Workflow (2 days)
+- [ ] Create `/specs/` directory structure
+- [ ] Implement spec validation in [orchestrator.py](file:///Users/user/.gemini/antigravity/toolkit/agents/orchestrator.py)
+- [ ] Create spec templates:
+  - [ ] API integration template
+  - [ ] Feature implementation template
+  - [ ] Refactoring template
+- [ ] Add user prompts for missing specs
+- [ ] Update CLI to support `--spec` flag
+
+### Phase 7: System Integration & Testing (3 days)
+- [ ] End-to-end test: Context Builder → Code Gen → Auditor
+- [ ] Stress test: 1000+ file repository indexing
+- [ ] Verify minimal impact on [router.py](file:///Users/user/.gemini/antigravity/toolkit/utils/router.py) and [ralph_loop.py](file:///Users/user/.gemini/antigravity/toolkit/utils/ralph_loop.py)
+- [ ] Update [walkthrough.md](file:///Users/user/.gemini/antigravity/brain/110aef56-f48e-4fe7-a5c2-c7365caaa1ab/walkthrough.md) with AntiQ v1.1 features
+- [ ] Create release notes artifact
+
+---
+
+## Progress Tracker
+
+**Total Tasks**: 24  
+**Completed**: 3 (Research phases)  
+**In Progress**: 0  
+**Blocked**: 1 (Claude Sonnet 5 API key)
+
+**Estimated Completion**: 7-10 days from approval

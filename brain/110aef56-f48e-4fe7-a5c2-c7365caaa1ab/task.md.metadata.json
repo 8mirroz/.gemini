@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "Updated task tracking for AntiQ v1.1 integration with four phases: Context Builder, Auditor Agent, Task-to-Plan Workflow, and System Integration.",
+  "updatedAt": "2026-02-07T14:44:18.386066Z",
+  "version": "1"
+}

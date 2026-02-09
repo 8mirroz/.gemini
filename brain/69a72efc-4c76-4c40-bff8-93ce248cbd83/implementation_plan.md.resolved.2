@@ -1,0 +1,32 @@
+# UI/UX Refinement Plan (v3 - Final Polish)
+
+Based on repeated user feedback and the provided visual example, we are conducting a final refinement pass.
+
+## Proposed Changes
+
+### 1. Separate Pill Buttons
+- **Problem**: Density and Size selections were in a "tray" (segmented control) style.
+- **Solution**: Break them into independent, pill-shaped buttons with `flex gap-2`. Each button has its own border and background.
+
+### 2. Typography & Pricing
+- **Problem**: Price is still slightly too large.
+- **Solution**: Further reduce price font size from `text-4xl` to `text-3xl`.
+
+### 3. "Add to Cart" Button
+- **Problem**: Visual design needs to match the original green version exactly.
+- **Solution**: Use `#00ff88` with black text, bold font, and large rounded corners (`28px`).
+
+### 4. Size Guide Contextual Popover
+- **Problem**: Modal is excessive.
+- **Solution**: Move the Size Guide into an inline `AnimatePresence` popover that opens right above the link.
+
+### 5. Definitive Cleanup
+- **Problem**: Stray "ш" character reported.
+- **Solution**: Complete removal of "Ширина" (Width) from all labels and the size guide table. Labels formatted as "96-100 Рост 170-176".
+
+## Verification Plan
+
+### Manual
+- Check Size Guide popover on mobile.
+- Verify price visibility.
+- Ensure layout blocks flow correctly.

@@ -1,0 +1,44 @@
+# Telegram Mini App Online Store Implementation Plan
+
+The goal is to build a full-featured online store as a Telegram Mini App for "Optoviktools".
+
+## 1. Core Components
+
+### Frontend (React + Vite + TS)
+- [x] Initial setup
+- [x] Routing setup
+- [x] Telegram SDK integration
+- [x] Basic pages (Home, Categories, Cart, etc.)
+- [/] UI Refinement (Tailwind CSS, Telegram Theme colors)
+- [ ] Product filtering and search
+- [ ] Cart management (Zustand)
+- [ ] Checkout flow
+
+### Backend (NestJS + PostgreSQL)
+- [ ] Database schema (Prisma/TypeORM)
+- [ ] Telegram Auth (initData validation)
+- [ ] Product/Category APIs
+- [ ] Order management
+- [ ] Internal API for scraper
+
+### Telegram Bot (aiogram)
+- [ ] Main menu & Mini App launch button
+- [ ] Order notifications
+- [ ] Support chat
+- [ ] Admin panel
+
+### Scraper
+- [ ] Scraping logic for optoviktools.ru
+- [ ] Data synchronization with backend
+
+## 2. Immediate Tasks
+1. Verify Frontend builds and runs without errors.
+2. Initialize Backend project.
+3. Setup Database and Migrations.
+4. Implement basic Product/Category API.
+5. Setup Telegram Bot boilerplate.
+
+## 3. Verification Plan
+- [ ] Local dev: `npm run dev` (frontend) + `npm run start:dev` (backend)
+- [ ] Telegram Mini App: Open in Telegram Desktop/Mobile using a tunnel (e.g., ngrok)
+- [ ] Test the full flow: Browse -> Cart -> Checkout.

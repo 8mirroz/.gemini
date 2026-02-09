@@ -1,0 +1,186 @@
+# TGShiva - Setup Walkthrough
+
+## Completed Work
+
+### ✅ Phase 1: Foundation
+
+#### Project Structure Created
+```
+tgshiva/
+├── .env.example      # Environment template
+├── .gitignore        # Git ignore rules
+├── README.md         # Project documentation
+├── frontend/         # (Placeholder for React Mini App)
+├── backend/          # FastAPI Backend
+│   ├── app/
+│   │   ├── main.py           # FastAPI entry point
+│   │   ├── core/
+│   │   │   ├── config.py     # Settings from .env
+│   │   │   └── database.py   # Supabase client
+│   │   ├── api/routes/
+│   │   │   ├── products.py   # Products API
+│   │   │   ├── categories.py # Categories API
+│   │   │   ├── orders.py     # Orders API
+│   │   │   ├── cart.py       # Cart API
+│   │   │   └── webhook.py    # Telegram & 1C webhooks
+│   │   ├── models/           # Pydantic schemas
+│   │   └── services/         # Business logic + mock data
+│   └── requirements.txt
+├── bot/              # Telegram Bot (aiogram 3.x)
+│   ├── main.py       # Bot entry point
+│   └── handlers/
+│       ├── start.py  # /start with Mini App button
+│       ├── catalog.py
+│       ├── orders.py
+│       └── admin.py
+├── agent/            # AI Sales Agent (future)
+│   └── requirements.txt
+├── data/
+│   └── products.json # Mock data: 10 products, 9 categories
+└── scripts/
+    └── supabase_schema.sql # Database schema
+```
+
+---
+
+### ✅ Backend API Ready
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/products` | GET | List products with filters |
+| `/api/products/{id}` | GET | Get product by ID |
+| `/api/categories` | GET | List all 9 categories |
+| `/api/cart/{telegram_id}` | GET/POST/DELETE | Cart operations |
+| `/api/orders` | GET/POST | Orders management |
+| `/api/webhook/telegram` | POST | Bot webhook |
+| `/api/webhook/crm/1c/mock` | POST | Mock 1C endpoint |
+
+---
+
+### ✅ Mock Data Created
+
+**9 Categories** (matching optoviktools.ru):
+1. Спальная группа
+2. Спецодежда  
+3. Рабочая обувь
+4. Защитная одежда
+5. Трикотажные изделия
+6. Защита рук
+7. Головные уборы
+8. СИЗ
+9. Укрывные материалы
+
+**10 Sample Products** with:
+- Names, descriptions, prices
+- SKUs and specifications
+- Stock status
+
+---
+
+### ✅ Bot Handlers Ready
+
+| Command | Description |
+|---------|-------------|
+| `/start` | Welcome message + Mini App button |
+| `/catalog` | Category selection (opens Mini App) |
+| `/orders` | User order history |
+| `/help` | Bot help text |
+| `/stats` | Admin statistics (admin only) |
+| `/admin` | Admin panel info (admin only) |
+
+---
+
+### ✅ Supabase Schema Prepared
+
+Schema script at [supabase_schema.sql](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/tgshiva/scripts/supabase_schema.sql) includes:
+- 7 tables with indexes
+- RLS security policies
+- Seed data for 9 categories
+- Update triggers
+
+---
+
+## 🔧 Next Steps (Requires Your Action)
+
+### 1. Revoke Exposed Bot Token
+
+> [!CAUTION]
+> Your bot token was exposed! Revoke it immediately.
+
+```
+1. Open Telegram → @BotFather
+2. Send /revoke
+3. Select @OptovikAppBot
+4. Get NEW token
+5. Save to tgshiva/.env (copy from .env.example)
+```
+
+---
+
+### 2. Create Supabase Project
+
+1. Go to [supabase.com](https://supabase.com)
+2. Create new project (free tier)
+3. Copy credentials to `.env`:
+   - `SUPABASE_URL` 
+   - `SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_KEY`
+4. Run schema in SQL Editor:
+   - Copy contents of [scripts/supabase_schema.sql](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/tgshiva/scripts/supabase_schema.sql)
+   - Paste in Supabase SQL Editor → Run
+
+---
+
+### 3. Configure .env File
+
+```bash
+cd /Volumes/Macintosh\ HD\ -\ Data/IDE/TGapp/tgshiva
+cp .env.example .env
+# Edit .env with your values
+```
+
+Required values:
+- [ ] `TELEGRAM_BOT_TOKEN` (new token from @BotFather)
+- [ ] `SUPABASE_URL`
+- [ ] `SUPABASE_ANON_KEY`
+- [ ] `GOOGLE_API_KEY` (for AI features)
+- [ ] `ADMIN_IDS` (your Telegram user ID)
+
+---
+
+### 4. Test Backend Locally
+
+```bash
+cd /Volumes/Macintosh\ HD\ -\ Data/IDE/TGapp/tgshiva/backend
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+Open: http://localhost:8000/docs (Swagger UI)
+
+---
+
+### 5. Test Bot Locally
+
+```bash
+cd /Volumes/Macintosh\ HD\ -\ Data/IDE/TGapp/tgshiva/bot
+python -m venv venv
+source venv/bin/activate
+pip install aiogram python-dotenv
+python main.py
+```
+
+Then open `@OptovikAppBot` in Telegram → `/start`
+
+---
+
+## Ready for Next Phase
+
+After configuration, we can proceed with:
+- [ ] Frontend Mini App (React + Vite)
+- [ ] Connect to real Supabase
+- [ ] Deploy to free tier hosting
+
+**For design discussion:** Say "дизайн" when ready!

@@ -1,0 +1,47 @@
+# Analysis and Fixes for Safety Vest Configurator
+
+The project is a React-based configurator for safety vests. It features color, density, and size selection, along with logo uploading and visual preview.
+
+## Bug and Improvements
+
+### 1. Missing Assets
+- `index.css` is referenced in [index.html](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/Conf/copy-of-safety-vest-configurator---pro/index.html) but does not exist in the project. This will be created to avoid 404 errors.
+
+### 2. Localization
+- Language codes and labels have inaccuracies (e.g., 'da' for Dagestani).
+- Some labels in the header are hardcoded in Russian, which might conflict with the language selector's purpose.
+
+### 3. Visual & UX Improvements
+- **Vest Preview**: The logo positioning logic is hardcoded and might need adjustment if the base image changes.
+- **Unused Code**: `PREMIUM_ORANGE_120` constant in [VestPreview.tsx](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/Conf/copy-of-safety-vest-configurator---pro/components/VestPreview.tsx) is unused.
+- **Price Precision**: Total price is showing `.toLocaleString('ru-RU')` which is good, but unit price after discount might need rounding for better UX.
+- **Quantity Controls**: Add a check to prevent quantity going below 1 (handled in store, but UI could reflect it).
+
+## Proposed Changes
+
+### [Styles]
+- #### [NEW] [index.css](file:///Volumes/Macintosh HD - Data/IDE/Conf/copy-of-safety-vest-configurator---pro/index.css)
+  - Create a basic CSS file to satisfy the link in [index.html](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/Conf/copy-of-safety-vest-configurator---pro/index.html).
+
+### [App Layer]
+- #### [MODIFY] [App.tsx](file:///Volumes/Macintosh HD - Data/IDE/Conf/copy-of-safety-vest-configurator---pro/App.tsx)
+  - Refine language labels.
+  - Fix any potential UI alignment issues.
+  - Implement language support for more strings in the UI.
+
+### [UI Components]
+- #### [MODIFY] [VestPreview.tsx](file:///Volumes/Macintosh HD - Data/IDE/Conf/copy-of-safety-vest-configurator---pro/components/VestPreview.tsx)
+  - Remove unused constants.
+  - Fine-tune logo positioning.
+
+## Verification Plan
+
+### Automated Tests
+- Run `npx tsc --noEmit` to ensure no type errors.
+
+### Manual Verification
+1. Run `npm run dev` and open the preview.
+2. Verify that `index.css` loads correctly.
+3. Test all configuration options: color, density, and size.
+4. Upload logos and verify their placement on both front and back views.
+5. Check price calculation and discount application.

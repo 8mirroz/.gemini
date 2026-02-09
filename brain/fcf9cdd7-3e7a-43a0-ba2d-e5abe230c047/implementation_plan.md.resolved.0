@@ -1,0 +1,35 @@
+# Fix MCP Configuration Errors
+
+The current MCP configuration for `@21st-dev/magic` uses a key name containing special characters (`@` and `/`). When the application prefixes tool names with this server name, it results in invalid tool names that violate the required naming convention (`^[a-zA-Z0-9_-]{1,64}$`).
+
+## Proposed Changes
+
+### MCP Configuration
+
+#### [MODIFY] [mcp_config.json](file:///Users/user/.gemini/antigravity/mcp_config.json)
+
+- Rename the key `@21st-dev/magic` to `magic-21st`.
+- (Optional but recommended) Move the `API_KEY` from `args` to the `env` object for better practice, though the primary goal is fixing the naming error.
+
+```diff
+-    "@21st-dev/magic": {
++    "magic-21st": {
+       "command": "npx",
+       "args": [
+         "-y",
+-        "@21st-dev/magic@latest",
+-        "API_KEY=\"70657ded7686dd207e26423093c6b2ffd47e6c41e802c1cd9998fc951f0b10bd\""
++        "@21st-dev/magic@latest"
+       ],
+-      "env": {},
++      "env": {
++        "API_KEY": "70657ded7686dd207e26423093c6b2ffd47e6c41e802c1cd9998fc951f0b10bd"
++      },
+       "disabledTools": []
+     },
+```
+
+## Verification Plan
+
+### Manual Verification
+- After applying the change, I will ask the user to restart the application or refresh the MCP servers to verify that the errors are gone and the tools for `magic-21st` (formerly `@21st-dev/magic`) are correctly loaded.

@@ -1,0 +1,120 @@
+# Оптимизация Antigravity Rules - Walkthrough
+
+## Overview
+Выполнена комплексная оптимизация системы rules и skills для Google Antigravity с целью повышения эффективности и снижения стоимости токенов.
+
+---
+
+## Что было сделано
+
+### 1. Модуляризация Rules
+
+Монолитный конфиг разбит на 6 модулей (max 100 строк каждый):
+
+| Модуль | Строки | Назначение |
+|--------|--------|------------|
+| [core-principles.md](file:///Users/user/.gemini/rules/core-principles.md) | 62 | Context7, language, planning |
+| [engineering-standards.md](file:///Users/user/.gemini/rules/engineering-standards.md) | 61 | Code quality, Three-Tier System |
+| [ui-ux-orchestrator.md](file:///Users/user/.gemini/rules/ui-ux-orchestrator.md) | 60 | Design skills orchestration |
+| [multi-agent.md](file:///Users/user/.gemini/rules/multi-agent.md) | 46 | Agent collaboration patterns |
+| [accessibility.md](file:///Users/user/.gemini/rules/accessibility.md) | 32 | WCAG 2.2 standards |
+| [token-optimization.md](file:///Users/user/.gemini/rules/token-optimization.md) | 30 | Cost reduction strategies |
+| **Total** | **291** | ✅ Под лимитом 500 строк |
+
+---
+
+### 2. Обновленный GEMINI.md
+
+[GEMINI.md](file:///Users/user/.gemini/GEMINI.md) (57 строк) теперь содержит:
+- Rules Index с ссылками на модули
+- Quick Reference таблицы (Three-Tier Actions, Model Router)
+- MCP Servers summary
+- Final Directive
+
+---
+
+### 3. Workflows для оптимизации
+
+Созданы автоматизированные workflows:
+
+- [ai-studio-integration.md](file:///Users/user/.gemini/.agent/workflows/ai-studio-integration.md) - мониторинг токенов через AI Studio
+- [model-router.md](file:///Users/user/.gemini/.agent/workflows/model-router.md) - автоматический выбор модели по стоимости
+
+---
+
+### 4. Security Hardening
+
+Создан [.env.example](file:///Users/user/.gemini/.env.example) с шаблоном для безопасного хранения:
+- GEMINI_API_KEY
+- CONTEXT7_API_KEY  
+- DEEPSEEK_API_KEY
+- SUPABASE_ACCESS_TOKEN
+- TON_API_KEY
+- GITHUB_PERSONAL_ACCESS_TOKEN
+- ZAI_BEARER_TOKEN
+
+---
+
+## Ожидаемые результаты
+
+### Token Cost Savings
+
+| Стратегия | Экономия |
+|-----------|----------|
+| Model Selection (Flash vs Pro) | ~35% |
+| DeepSeek для code completion | ~60% |
+| Prompt Compression | ~30% |
+| Batching | ~25% |
+| **Комбинированно** | **50-70%** |
+
+### Best Practices Applied
+
+- ✅ Rules под лимитом 500 строк
+- ✅ Three-Tier System (Always/Ask/Never)
+- ✅ Atomic skills (1 skill = 1 task)
+- ✅ Модульная архитектура
+- ✅ Security через env vars
+
+---
+
+## Структура файлов
+
+```
+.gemini/
+├── GEMINI.md                 (57 строк - main config)
+├── .env.example              (security template)
+├── rules/
+│   ├── core-principles.md
+│   ├── engineering-standards.md
+│   ├── ui-ux-orchestrator.md
+│   ├── multi-agent.md
+│   ├── accessibility.md
+│   └── token-optimization.md
+└── .agent/workflows/
+    ├── ai-studio-integration.md
+    └── model-router.md
+```
+
+---
+
+## Следующие шаги
+
+1. **Security Migration**: Перенести API ключи из mcp_config.json в ~/.zshrc или secrets manager
+2. **Testing**: Верифицировать работу MCP серверов с env vars
+3. **Monitoring**: Настроить регулярный мониторинг token usage в AI Studio
+4. **Iteration**: Добавлять правила по мере обнаружения повторяющихся проблем
+
+---
+
+## Команды для использования
+
+```bash
+# Использовать AI Studio workflow
+/ai-studio-integration
+
+# Использовать Model Router
+/model-router
+
+# Проверить структуру rules
+wc -l ~/.gemini/rules/*.md
+```

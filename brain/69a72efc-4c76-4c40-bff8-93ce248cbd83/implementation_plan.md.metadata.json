@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Updated implementation plan for v4.1 refinements. Includes unified config header, consolidated density/color row, decoupled printing logic, guided logo workflow, and the new red \"Add to Cart\" button.",
+  "updatedAt": "2026-01-27T21:47:04.553271Z",
+  "version": "3"
+}

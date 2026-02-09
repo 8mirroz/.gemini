@@ -1,0 +1,35 @@
+# Walkthrough: Antigravity Swarm & Resiliency (Phase 2)
+
+## 🌪️ Phase 1 Summary: Zhipu & Multi-Agent Flow [COMPLETED]
+- **Implemented Consilium Mode:** Board of Agents (Gemini + Kimi + Zhipu) for collaborative engineering.
+- **Implemented Swarm Mode:** Deep reasoning via Zhipu GLM-4 for debugging and refactoring.
+- **Proxy Support:** Added SOCKS5 support for all API calls for global availability.
+
+---
+
+## 🛡️ Phase 2: Resiliency, Compression & Lifecycle [COMPLETED]
+
+### 0. Kimi 2.5 via OpenCode (Free Tier) [NEW]
+Based on the YouTube tutorial, we've integrated a "Free Resiliency Tier" using Kimi 2.5 via OpenCode.ai.
+- **Role:** Fallback 1 (Primary fallback after Gemini).
+- **Capability:** Provides deep reasoning for code generation at zero cost.
+
+### 1. Multi-Model Router ([router.py](file:///Users/user/.gemini/antigravity/toolkit/utils/router.py))
+A robust resiliency layer that prevents task failure when APIs hit rate limits.
+- **Enhanced Chain:** `Gemini 2.0` ➡️ `OpenCode (Kimi 2.5)` ➡️ `OpenRouter (Auto/Free)` ➡️ `Zhipu AI` ➡️ `OpenAI GPT-4o-mini`.
+- **Observer:** Router tracks failure stats for each provider to optimize future routing.
+
+### 2. Context Compressor (`compressor.py`)
+Reduces token usage in complex Swarm deliberations.
+- **Summarization:** Condenses logs while protecting critical `code blocks`.
+
+### 3. Lifecycle & Safety ([lifecycle.py](file:///Users/user/.gemini/antigravity/toolkit/utils/lifecycle.py))
+- **Auto-Snapshot:** Backs up core system files before every swarm execution.
+- **CLI Commands:** `./antigravity.sh test` and `./antigravity.sh rollback` are fully operational.
+
+---
+
+## 🚀 Next Steps
+1. **API Refill:** Replenish credits for paid tiers to ensure maximum throughput.
+2. **Kimi CLI Sync:** Run `opencode auth login` manually if prompted by the system during future executions.
+3. **Migration:** Finalize transition to `google.genai` SDK.

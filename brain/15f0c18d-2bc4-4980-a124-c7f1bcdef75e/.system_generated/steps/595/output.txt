@@ -1,0 +1,128 @@
+/Users/user/.gemini/rules/README.md:
+# Rules Directory
+
+This directory contains modular rules that govern agent behavior, code quality, and security standards.
+
+## Rule Files
+
+### Core Principles
+- **[core-principles.md](./core-principles.md)** - Context7 requirements, time verification, planning mandate
+- **[engineering-standards.md](./engineering-standards.md)** - Code quality, Three-Tier System
+- **[ui-ux-orchestrator.md](./ui-ux-orchestrator.md)** - Design skills orchestration
+
+### Security & Validation
+- **[security-rules.md](./security-rules.md)** - API key management, HMAC validation, SQL injection prevention
+- **[validation-schemas.md](./validation-schemas.md)** - JSON schemas for structured outputs
+
+### Telegram Development
+- **[telegram-specific.md](./telegram-specific.md)** - TMA SDK integration, performance targets, UX patterns
+
+### Optimization
+- **[token-optimization.md](./token-optimization.md)** - Cost reduction strategies
+- **[accessibility.md](./accessibility.md)** - WCAG 2.2 standards
+
+### Collaboration
+- **[multi-agent.md](./multi-agent.md)** - Agent collaboration patterns
+
+## Usage
+
+Rules are imported in `GEMINI.md` and automatically applied to all agent operations.
+
+To add a new rule:
+1. Create `new-rule.md` in this directory
+2. Add frontmatter with description
+3. Reference in `GEMINI.md`:
+   ```markdown
+   - [new-rule.md](./rules/new-rule.md) - Brief description
+   ```
+
+## Rule Priority
+
+When rules conflict:
+1. **Security rules** override all others
+2. **Core principles** override feature-specific rules
+3. **Telegram-specific** overrides generic web development rules
+4. **User-provided rules** override system defaults
+
+
+---
+/Users/user/.gemini/rules/creation-factory.md:
+# Code Generation Factory (Labs Protocol)
+
+## 🏭 Overview
+This protocol defines how to delegate complex code generation tasks to **Perplexity "Create" (Labs)** to optimize token usage and leverage specialized code-generation models.
+
+## 🛠 Delegation Criteria
+**Delegation to Factory (Perplexity) is REQUIRED when:**
+1. **New UI Components**: Creating complex React/Tailwind components from scratch.
+2. **Boilerplate Generation**: Setting up new modules, API structures, or database schemas.
+3. **Complex Logic**: Tasks involving heavy algorithmic thinking where the main agent context is already cluttered.
+4. **Token Preservation**: Long-running generation tasks that would exceed the main orchestrator's output limits or context window.
+
+## 🤖 Multi-Agent Workflow
+1. **Orchestrator (Antigravity)**: Defines the requirements, dependencies, and styles (e.g., "React 19, Tailwind 4, Glassmorphism").
+2. **Factory (Perplexity MCP)**: Generates the code based on the strict requirements.
+3. **QA Agent (Local)**: Validates the generated code for lint errors and local compatibility.
+4. **Integration**: Orchestrator places the code in the final file structure.
+
+## 📉 Token Optimization
+- Instead of the main model generating 500 lines of CSS/React, it sends a **10-line request** to Perplexity.
+- Results are piped directly into files, minimizing the "chat" overhead.
+
+## 🛡 Quality Control
+- Every Factory output must pass a **Local Lint Check**.
+- Orchestrator must verify that Factory output follows the [Engineering Standards](./engineering-standards.md).
+
+
+---
+/Users/user/.gemini/rules/multi-agent.md:
+# Multi-Agent Orchestration (2026)
+
+## Collaboration Patterns
+
+### Sequential Orchestration
+Tasks execute in linear order. Output A → Input B.
+**Use for:** Document processing, multi-stage analysis, data pipelines.
+
+### Concurrent Orchestration
+Multiple agents run simultaneously with diverse perspectives.
+**Use for:** Risk assessment, product recommendations, consensus building.
+
+### Hierarchical Orchestration (Subagent)
+Main orchestrator delegates to specialized sub-agents.
+Sub-agents operate in isolated contexts.
+**Use for:** Complex projects requiring specialized expertise.
+
+### Asynchronous Workflows
+
+### Code Generation Factory (Labs) 
+Specialized delegation to Perplexity "Create" for high-fidelity code production. See [Creation Factory Protocol](./creation-factory.md). 
+Agents run autonomously in background.
+**Use for:** Web research, long-running code generation, content creation.
+
+---
+
+## Communication Protocol
+- Use **MCP** for tool/resource sharing
+- Use **A2A** for direct agent communication
+- Standardize message formats
+- Log all inter-agent communication
+
+---
+
+## Governance
+- Centralized Coordination
+- Policy Enforcement via governance agents
+- Lifecycle Control (init → exec → terminate)
+- Human-on-the-Loop monitoring
+- Cost Management (limits per agent/user)
+
+---
+
+## Best Practices
+1. Start simple: 2-3 agents, one workflow
+2. Clear roles: defined goal/backstory per agent
+3. Error handling: fallback agents, reflection
+4. Checkpoints: human approval for low-confidence outputs
+5. Observability: logging, tracing, metrics
+

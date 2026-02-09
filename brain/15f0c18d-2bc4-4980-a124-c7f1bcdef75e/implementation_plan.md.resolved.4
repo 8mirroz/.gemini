@@ -1,0 +1,29 @@
+# Global Proxy Integration Plan
+
+## Goal
+Configure the Antigravity system to use a US-based SOCKS5 proxy for all external API requests (OpenAI, Google Jules, Stitch, etc.) to ensure reliable access and bypass regional restrictions.
+
+## Proposed Changes
+
+### 1. Environment Configuration
+- [MODIFY] [.env](file:///Users/user/.gemini/.env)
+  - Update `OPENAI_API_KEY` with the new token.
+  - Add `GLOBAL_PROXY` variable: `socks5://Dh3lUxDFdK4T4Xo:ST80I3aHBQQQM6i@92.113.219.120:56149`.
+  - Add `HTTP_PROXY` and `HTTPS_PROXY` exports for system-level tools.
+
+### 2. Model Router Logic
+- [MODIFY] [router.py](file:///Users/user/.gemini/agents/router.py) (if applicable)
+  - Update the [SmartModelRouter](file:///Users/user/.gemini/agents/router.py#102-384) or its provider clients to inject the proxy into `httpx` or `requests` sessions.
+
+### 3. Workflows Update
+- [MODIFY] All [.agent/workflows/](file:///Users/user/.gemini/.agent/workflows/)
+  - Ensure all `curl` or SDK calls within workflows utilize the global proxy setting.
+
+### 4. Verification
+- Test OpenAI connectivity through proxy.
+- Test Jules connectivity through proxy (re-verify).
+- Ensure regular search (Perplexity) still works or also uses proxy if needed.
+
+## User Review Required
+> [!IMPORTANT]
+> I will be applying the proxy to ALL API requests. If any service (like a local database or local MCP server) should NOT use the proxy, please specify.

@@ -1,0 +1,25 @@
+# Task List: UI/UX & Optimization Enhancements
+
+- [x] Analyze current UX/UI and identify bottlenecks <!-- id: 0 -->
+- [x] Create implementation plan with proposed improvements <!-- id: 1 -->
+- [x] Gather user feedback on the plan <!-- id: 2 -->
+- [x] Implement approved UI/UX changes <!-- id: 3 -->
+    - [x] Add smooth 360-turn animation for the vest <!-- id: 4 -->
+    - [x] Implement Size Guide modal <!-- id: 5 -->
+    - [x] Enhance micro-interactions (hover, selection feedback) <!-- id: 6 -->
+- [x] Implement approved optimizations <!-- id: 7 -->
+    - [x] Add Skeleton Loaders for images <!-- id: 8 -->
+    - [x] Optimize React re-renders with memoization <!-- id: 9 -->
+- [x] Integrate custom scrollbar and scroll indicators
+- [x] Standardize UI component heights (h-[52px])
+- [x] Refine typography (font-medium for white text)
+- [x] Expand quantity input for 5-digit support
+- [x] Final code verification and cleanup
+- [x] UI/UX Refinement (v4.1 - Red Button & Logic)
+    - [x] Add "Сигнальные жилеты pro серия 2026" to config panel header
+    - [x] Consolidate Density and Color into a single row
+    - [x] Change "Add to Cart" button to red
+    - [x] Decouple printing selection from logo uploads
+    - [x] Add shared "LOGO" upload button to application row
+    - [x] Implement post-upload placement prompt modal
+    - [x] Apply bulk discounts to all printing additions (+130₽ per area)

@@ -1,0 +1,220 @@
+Õ'{
+    "mcpServers": {
+        "stitch": {
+            "serverUrl": "https://stitch.googleapis.com/mcp",
+            "headers": {
+                "X-Goog-Api-Key": "$STITCH_API_KEY"
+            },
+            "description": "Google Stitch for design-to-UI and design tokens",
+            "enabled": true
+        },
+        "render": {
+            "transport": "sse",
+            "url": "https://mcp.render.com/sse",
+            "headers": {
+                "Authorization": "Bearer rnd_srjSJAwHxONncibH4RQUv0WqC9fi"
+            }
+        },
+        "context7": {
+            "command": "node",
+            "args": [
+                "/Users/user/.gemini/node_modules/@context7/mcp-server/dist/index.js"
+            ],
+            "env": {
+                "CONTEXT7_API_KEY": "$CONTEXT7_API_KEY"
+            },
+            "description": "Documentation lookup for libraries and frameworks",
+            "enabled": true
+        },
+        "magic-ui": {
+            "command": "node",
+            "args": [
+                "/Users/user/.gemini/node_modules/magicui-mcp/dist/index.js"
+            ],
+            "description": "Magic UI component generation",
+            "enabled": true
+        },
+        "magic-21st": {
+            "command": "node",
+            "args": [
+                "/Users/user/.gemini/node_modules/@21st-dev/magic/dist/index.js"
+            ],
+            "env": {
+                "API_KEY": "70657ded7686dd207e26423093c6b2ffd47e6c41e802c1cd9998fc951f0b10bd"
+            },
+            "description": "21st.dev UI component library",
+            "enabled": true
+        },
+        "mcp-playwright": {
+            "command": "node",
+            "args": [
+                "/Users/user/.gemini/node_modules/@playwright/mcp/cli.js"
+            ],
+            "description": "Browser automation for testing Telegram Mini Apps",
+            "enabled": true
+        },
+        "filesystem": {
+            "command": "node",
+            "args": [
+                "/Users/user/.gemini/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+                "/Users/user/.gemini"
+            ],
+            "description": "System-wide file operations within the Antigravity core",
+            "enabled": true
+        },
+        "git": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-git"
+            ],
+            "description": "Git version control operations",
+            "enabled": true
+        },
+        "github": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-github"
+            ],
+            "env": {
+                "GITHUB_PERSONAL_ACCESS_TOKEN": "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"
+            },
+            "description": "GitHub API interaction",
+            "enabled": true
+        },
+        "sequential-thinking": {
+            "command": "node",
+            "args": [
+                "/Users/user/.gemini/node_modules/@modelcontextprotocol/server-sequential-thinking/dist/index.js"
+            ],
+            "description": "Complex reasoning for architecture decisions",
+            "enabled": true
+        },
+        "supabase": {
+            "command": "node",
+            "args": [
+                "/Users/user/.gemini/node_modules/@supabase/mcp-server/dist/index.js",
+                "--access-token",
+                "sbp_a19dbff28764973c81fee0af645fcaf467297c5a"
+            ],
+            "description": "Supabase database operations",
+            "enabled": true
+        },
+        "ton-api": {
+            "command": "node",
+            "args": [
+                "/Users/user/.gemini/node_modules/ton-api-mcp/bin/ton-api-mcp-server.js",
+                "--api-key",
+                "AE65XYOBFLB76BAAAAABVXU6N7NXRCKL7H5DCBR2RYJISJFI5VPM6J6GUQASGLO7ZUOV3CA",
+                "--modules",
+                "blockchain"
+            ],
+            "description": "TON blockchain integration and blockchain operations",
+            "enabled": true
+        },
+        "perplexity": {
+            "command": "node",
+            "args": [
+                "/Users/user/.gemini/node_modules/@perplexity-ai/mcp-server/dist/index.js"
+            ],
+            "env": {
+                "PERPLEXITY_API_KEY": "$PERPLEXITY_API_KEY"
+            },
+            "description": "Real-time web search and research using Perplexity AI",
+            "enabled": true
+        },
+        "telegram-bot": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@google/mcp-server-telegram"
+            ],
+            "env": {
+                "TELEGRAM_BOT_TOKEN": "$TELEGRAM_BOT_TOKEN"
+            },
+            "description": "Direct interaction with Telegram Bot API",
+            "enabled": true
+        }
+    },
+    "serverSettings": {
+        "timeout": 60000,
+        "retryAttempts": 3,
+        "retryDelay": 1000,
+        "circuitBreakerThreshold": 5
+    },
+    "auto_restart": false
+} *cascade08 *cascade08 ! *cascade08!"*cascade08"# *cascade08#%*cascade08%7 *cascade087^*cascade08^a *cascade08ab*cascade08bc *cascade08cwwx *cascade08x€*cascade08€‹ *cascade08‹¶¶™ *cascade08™¬*cascade08¬√ *cascade08√≈*cascade08≈∆ *cascade08∆‡‡· *cascade08·úú¨ *cascade08¨Æ*cascade08ÆØ *cascade08Ø±*cascade08±∂ *cascade08∂∑*cascade08∑… *cascade08…÷*cascade08÷◊ *cascade08◊ö*cascade08ö§ *cascade08§∂*cascade08∂ø *cascade08øô*cascade08ô≠ *cascade08≠ª*cascade08ªı *cascade08ıë*cascade08ëƒ *cascade08ƒ»*cascade08» *cascade08Û*cascade08Ûù *cascade08ù¨*cascade08¨≠ *cascade08≠≤*cascade08≤¥ *cascade08¥µ *cascade08µ∑*cascade08∑∏ *cascade08∏ª*cascade08ªº *cascade08ºΩ*cascade08Ωæ *cascade08æø*cascade08ø… *cascade08…‘*cascade08‘ç *cascade08çê*cascade08ê∫ *cascade08∫€*cascade08€Ç *cascade08Ç∏ *cascade08∏‰ *cascade08‰Â*cascade08ÂÍ *cascade08ÍÙ*cascade08Ùˇ *cascade08ˇõ*cascade08õœ *cascade08œ”*cascade08”∑ *cascade08∑ª*cascade08ªº *cascade08º¬*cascade08¬√ *cascade08√À*cascade08À— *cascade08—ÿ*cascade08ÿè *cascade08èì*cascade08ìö *cascade08öú*cascade08úù *cascade08ùü*cascade08ü† *cascade08†£*cascade08£§ *cascade08§•*cascade08•¶ *cascade08¶®*cascade08®™ *cascade08™´*cascade08´Ø *cascade08Øæ*cascade08æø *cascade08øÃ*cascade08ÃÕ *cascade08Õ–*cascade08–— *cascade08—È*cascade08ÈÍ *cascade08Í˝*cascade08˝˛ *cascade08˛Ä*cascade08ÄÅ *cascade08Åå*cascade08åπ *cascade08πª*cascade08ªº *cascade08ºæ*cascade08æ¿ *cascade08¿«*cascade08«  *cascade08 À*cascade08Àå *cascade08åéé≥ *cascade08≥∂*cascade08∂‡ *cascade08‡Å*cascade08Å± *cascade08±ø*cascade08øò *cascade08
+òÀ ÀŒ*cascade08
+Œ– –”*cascade08
+”Ò ÒÙ*cascade08
+Ùû û´*cascade08
+´¨ ¨≥*cascade08
+≥¥ ¥∏*cascade08
+∏π πª*cascade08
+ªΩ Ω»*cascade08
+»” ”◊*cascade08
+◊ÿ ÿ‹*cascade08
+‹› ›·*cascade08
+·‚ ‚„*cascade08
+„ı ıÅ*cascade08
+ÅÑ ÑÖ*cascade08
+Öó óö*cascade08
+öõ õ√*cascade08
+√— —“*cascade08
+“ ˙*cascade08˙Ä*cascade08
+ÄÇ ÇÑ*cascade08
+Ñã ãå*cascade08
+åø ø¿ *cascade08¿≈*cascade08≈ÿ *cascade08ÿÊ*cascade08ÊÁ *cascade08Á¯¯˘ *cascade08˘˚*cascade08˚˛ *cascade08˛ê*cascade08êë *cascade08ëí *cascade08íî*cascade08îï *cascade08ïñ*cascade08ñò *cascade08ò°*cascade08°£ *cascade08£§*cascade08§• *cascade08•¶ *cascade08¶¨*cascade08¨≠ *cascade08≠Æ *cascade08Æ±*cascade08±≤ *cascade08≤≥ *cascade08≥∏*cascade08∏π *cascade08πª*cascade08ªº *cascade08º√*cascade08√ƒ *cascade08ƒ∆*cascade08∆… *cascade08… *cascade08 Õ *cascade08Õ◊*cascade08◊Ê *cascade08ÊÍ*cascade08ÍÎ *cascade08ÎÌ*cascade08ÌÓ *cascade08ÓÚ*cascade08ÚÛ *cascade08ÛÙ*cascade08Ùı *cascade08ıˆ*cascade08ˆà *cascade08àå*cascade08åç *cascade08çø*cascade08ø¿ *cascade08¿¬*cascade08¬√ *cascade08√„„‰ *cascade08‰Í*cascade08ÍÎ *cascade08ÎÏ*cascade08ÏÌ *cascade08Ì˛*cascade08˛Ä *cascade08Ää*cascade08äò *cascade08òô*cascade08ô∑ *cascade08∑∫*cascade08∫ª *cascade08ª¿*cascade08¿¬ *cascade08¬√*cascade08√∆ *cascade08∆«*cascade08«» *cascade08»…*cascade08…À *cascade08ÀÕ*cascade08ÕŒ *cascade08Œœ*cascade08œ— *cascade08—Î*cascade08Îû  *cascade08û ° *cascade08
+° ¢  ¢ • *cascade08
+• ¶  ¶ ® *cascade08
+® ∆  ∆ … *cascade08
+… Û  Û î!*cascade08
+î!ï! ï!ù!*cascade08
+ù!û! û!ü!*cascade08
+ü!≠! ≠!ª!*cascade08
+ª!Ú! Ú!˙!*cascade08
+˙!˚! ˚!¸!*cascade08
+¸!â" â"ë"*cascade08
+ë"í" í"ì"*cascade08
+ì"»" »" "*cascade08
+ "À" À"Œ"*cascade08
+Œ"œ" œ"—"*cascade08
+—"“" “"◊"*cascade08
+◊"ÿ" ÿ"Ÿ"*cascade08
+Ÿ"⁄" ⁄"›"*cascade08
+›"ﬂ" ﬂ"‡"*cascade08
+‡"‰" ‰"Â"*cascade08
+Â"Ê" Ê"Ì"*cascade08
+Ì"Ó" Ó"Ô"*cascade08
+Ô"" "Ù"*cascade08
+Ù"ˆ" ˆ"¯"*cascade08
+¯"˘" ˘"˙"*cascade08
+˙"˚" ˚"˝"*cascade08
+˝"∞# ∞#±#*cascade08
+±#¥# ¥#ª#*cascade08
+ª#ù$ ù$°$*cascade08
+°$Æ$ Æ$∑$*cascade08
+∑$Ó$ Ó$Ô$*cascade08
+Ô$Ú$ Ú$Ù$*cascade08
+Ù$ı$ ı$ˆ$*cascade08
+ˆ$˜$ ˜$˝$*cascade08
+˝$ˇ$ ˇ$Ä%*cascade08
+Ä%Ö% Ö%Ü%*cascade08
+Ü%â% â%ç%*cascade08
+ç%é% é%ë%*cascade08
+ë%í% í%î%*cascade08
+î%ñ% ñ%ó%*cascade08
+ó%ƒ% ƒ%≈%*cascade08
+≈%∆% ∆%«%*cascade08
+«%…% …% %*cascade08
+ %À% À%Ã%*cascade08
+Ã%Õ% Õ%Œ%*cascade08
+Œ%œ% œ%–%*cascade08
+–%“% “%÷%*cascade08
+÷%◊% ◊%ÿ%*cascade08
+ÿ%Ÿ% Ÿ%€%*cascade08
+€%‹% ‹%›%*cascade08
+›%‡% ‡%Á%*cascade08
+Á%Í% Í%Î%*cascade08
+Î%Ï% Ï%°& *cascade08°&«& *cascade08«&»&*cascade08»&∞' *cascade08∞'À'*cascade08À'Õ' *cascade082+file:///Users/user/.gemini/mcp-servers.json

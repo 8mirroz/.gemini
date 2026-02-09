@@ -1,0 +1,84 @@
+�# ============================================
+# Antigravity System - Environment Variables
+# ============================================
+# Версия: 3.1 (Global Integration)
+# Дата: 6 февраля 2026
+# ============================================
+
+# === AI MODELS ===
+
+# Google Gemini (PRIMARY)
+GEMINI_API_KEY=AIzaSyAoFgzhZt7Gx0xgthJQWtLpf9F2IAoqBgg
+
+# OpenRouter (FREE models: Qwen3-Coder, DeepSeek, Xiaomi)
+OPENROUTER_API_KEY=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
+
+# Perplexity (Research and search)
+PERPLEXITY_API_KEY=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
+
+# OpenAI (GPT-5.2 for planning)
+OPENAI_API_KEY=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
+
+# Moonshot AI (Kimi k2.5)
+MOONSHOT_API_KEY=your_moonshot_key_here
+
+# OpenCode
+OPENCODE_API_KEY=your_opencode_key_here
+
+# Anthropic (Optional)
+ANTHROPIC_API_KEY=optional
+
+# === DESIGN SYSTEM ===
+
+# Google Stitch (PRIMARY for design tokens)
+STITCH_API_KEY=AQ.Ab8RN6LYWKg5BOeZ_KWleH8g6Zm-KgLx3uorIj8U81cPgMK7OA
+
+# === DOCUMENTATION ===
+
+# Context7 (Documentation lookup)
+CONTEXT7_API_KEY=ctx7sk-0ce4fd51-3c1c-417c-b666-184dea1cf6e6
+
+# === HOSTING ===
+
+# Render (Backend auto-deploy)
+RENDER_API_KEY=rnd_srjSJAwHxONncibH4RQUv0WqC9fi
+
+# Vercel (Frontend deploy)
+VERCEL_TOKEN=your_vercel_token_here
+
+# === AUTOMATION ===
+
+# Jules (Manual mode - AI code review on demand)
+JULES_API_KEY=AQ.Ab8RN6IVypnxZ-5AowSMmlkFflWCmWP9BwbSPWWsTx2nUi52AA
+
+# CrewAI (Multi-agent orchestration)
+CREWAI_PAT=pat_M2Sr3RVB3uKPBqE6bocWVPzUvobogUhuZYKb8DZedTg
+
+# === DATABASE ===
+
+# Supabase
+SUPABASE_URL=your_supabase_url_here
+SUPABASE_KEY=your_supabase_anon_key_here
+
+# === ENVIRONMENT ===
+ENVIRONMENT=development
+
+# === GLOBAL PROXY ===
+# US-based SOCKS5 proxy for bypassing regional restrictions
+GLOBAL_PROXY=socks5h://Dh3lUxDFdK4T4Xo:ST80I3aHBQQQM6i@92.113.219.120:56149
+HTTP_PROXY=socks5h://Dh3lUxDFdK4T4Xo:ST80I3aHBQQQM6i@92.113.219.120:56149
+HTTPS_PROXY=socks5h://Dh3lUxDFdK4T4Xo:ST80I3aHBQQQM6i@92.113.219.120:56149
+ALL_PROXY=socks5h://Dh3lUxDFdK4T4Xo:ST80I3aHBQQQM6i@92.113.219.120:56149
+� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�	*cascade08�	�	 *cascade08�	�
+*cascade08�
+�
+ *cascade08�
+�
+*cascade08�
+�
+ *cascade08�
+�
+*cascade08�
+�
+ *cascade08�
+�*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08�� *cascade08��*cascade08�� *cascade08�� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08���� *cascade082file:///Users/user/.gemini/.env

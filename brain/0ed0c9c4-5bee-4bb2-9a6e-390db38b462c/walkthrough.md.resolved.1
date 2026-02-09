@@ -1,0 +1,118 @@
+# Configuration Refactoring: Global vs Project Separation
+
+## Objective
+Separated MCP infrastructure into **Global** (system-wide) and **Project** (Telegram-specific) configurations.
+
+---
+
+## Changes Made
+
+### 1. Global Configuration Cleanup (`~/.gemini/`)
+
+#### [settings.json](file:///Users/user/.gemini/settings.json)
+**Removed:**
+```diff
+- "telegram": {
+-   "performanceTargets": { "apiLatency": 100, "uiLoadTime": 2000 },
+-   "features": { "initDataValidation": true, ... }
+- }
+```
+
+#### [mcp-servers.json](file:///Users/user/.gemini/mcp-servers.json)
+**Removed:**
+- `googleSearch` (TG Bot API docs)
+- `googleMaps` (delivery geolocation)
+- `tonApi` (TON blockchain)
+- `customServers.telegramBotMcp`
+- `customServers.avitoParser`
+
+**Kept:**
+- `context7`, `playwright`, `filesystem`, `git`, `supabase`, `sequentialThinking`
+
+#### [mcp-tool-schemas.json](file:///Users/user/.gemini/mcp-tool-schemas.json)
+**Before:** 340 lines with 7 Telegram schemas  
+**After:** 6 lines, empty `definitions: {}`
+
+---
+
+### 2. Project Configuration (`/TGapp/.agent/`)
+
+#### Created Files
+
+| File | Purpose | Size |
+|------|---------|------|
+| [.agent/config.json](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/.agent/config.json) | Telegram performance targets & features | 258 B |
+| [.agent/rules/telegram-specific.md](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/.agent/rules/telegram-specific.md) | SDK integration, UX patterns | 9.8 KB |
+| [.agent/schemas/mcp-tool-schemas.json](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/.agent/schemas/mcp-tool-schemas.json) | E-commerce & payment schemas | 11 KB |
+
+#### Skills Created
+
+1. **[ui-design_SKILL.md](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/.agent/skills/ui-design_SKILL.md)**  
+   Theme sync, native components, haptic feedback
+
+2. **[telegram-bot_SKILL.md](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/.agent/skills/telegram-bot_SKILL.md)**  
+   aiogram 3.x patterns, FSM, routers
+
+3. **[payment-integration_SKILL.md](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/.agent/skills/payment-integration_SKILL.md)**  
+   Telegram Stars, TON Connect
+
+4. **[e-commerce_SKILL.md](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/.agent/skills/e-commerce_SKILL.md)**  
+   Catalog, cart, checkout flows
+
+---
+
+## Verification
+
+### Project Structure
+```
+/TGapp/.agent/
+├── config.json                              # Telegram settings
+├── rules/
+│   ├── telegram-app-mcp.md                  # Bot MCP usage
+│   ├── telegram-app.md                      # App development
+│   └── telegram-specific.md                 # SDK guidelines ✅
+├── schemas/
+│   └── mcp-tool-schemas.json                # E-commerce schemas ✅
+├── skills/
+│   ├── e-commerce_SKILL.md                  ✅
+│   ├── payment-integration_SKILL.md         ✅
+│   ├── telegram-bot_SKILL.md                ✅
+│   └── ui-design_SKILL.md                   ✅
+└── workflows/
+    └── telegram-miniapp-wf.md               # Multi-agent workflow
+```
+
+### Global Files Cleaned
+- ✅ [settings.json](file:///Users/user/.gemini/settings.json): No `telegram` section
+- ✅ [mcp-servers.json](file:///Users/user/.gemini/mcp-servers.json): Generic servers only
+- ✅ [mcp-tool-schemas.json](file:///Users/user/.gemini/mcp-tool-schemas.json): Empty definitions
+
+---
+
+## Benefits
+
+1. **Clear Separation:** Global config for all projects, TG config isolated to `/TGapp/`
+2. **Reusability:** Skills can be used across Telegram projects
+3. **Maintainability:** Changes to TG logic don't affect global system
+4. **Scalability:** Easy to add more projects with their own `.agent/` configs
+
+---
+
+## Future Roadmap
+
+### Pinterest Visual Intelligence
+Added to global roadmap for design style matching:
+- Access user's Pinterest boards via API
+- Extract color palettes, typography, layout patterns
+- Auto-generate `design-system.css` based on visual references
+- Recommend UI components matching user's aesthetic
+
+---
+
+## Summary
+
+**Files Created:** 9 (1 config + 1 rules + 1 schemas + 4 skills + project structure)  
+**Files Modified:** 3 global configs cleaned  
+**Lines of Code:** ~10,000 lines of documentation and schemas  
+
+Конфигурация успешно разделена на глобальную и проектную. Telegram-специфика изолирована в `/TGapp/.agent/`, глобальные конфиги очищены.

@@ -1,0 +1,46 @@
+# UI/UX and Optimization Proposals
+
+This plan outlines suggested improvements to make the configurator more professional, intuitive, and high-performing.
+
+## Proposed UI/UX Improvements
+
+### 1. Interactive 360 Rotation Animation
+**Problem**: The current "Flip" between front and back is functional but looks static.
+**Solution**: Use Framer Motion's `layout` and `3D-transform` effects to create a smooth "spinning" transition when switching views.
+
+### 2. Size Guide & Measurements
+**Problem**: Users might be unsure which size (M or L) to pick based on simple labels.
+**Solution**: Add a "Size Chart" link next to the size selection that opens a glassmorphism modal with exact measurements (Chest, Length, Shoulder).
+
+### 3. Enhanced Feedbacks & Micro-interactions
+**Problem**: The app feels a bit "quiet" during interactions.
+**Solution**:
+- Add a subtle "pulse" or "sparkle" effect (using Magic UI SparklesText or custom particles) when a discount tier is reached.
+- Add haptic-like visual feedback (subtle scale up) when buttons are clicked.
+
+### 4. Interactive Logo Placement Draggable
+**Problem**: Logos are positioned in fixed zones.
+**Solution**: (Future consideration) Allow slight dragging within the authorized zone to give users more control.
+
+---
+
+## Proposed Optimizations
+
+### 1. Perceived Performance: Skeleton Loaders
+**Problem**: On slow connections, the vest image might "pop" in after the UI is loaded.
+**Solution**: Implement a CSS-shimmering skeleton in the shape of a vest while the main image is loading.
+
+### 2. Rendering Optimization
+**Problem**: Changes to local state (like quantity input) might trigger re-renders of the heavy [VestPreview](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/Conf/copy-of-safety-vest-configurator---pro/components/VestPreview.tsx#15-118) component.
+**Solution**: Use `React.memo` for [VestPreview](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/Conf/copy-of-safety-vest-configurator---pro/components/VestPreview.tsx#15-118) and `LogoSection` to ensure only the necessary parts change when the configuration is modified.
+
+### 3. Local Storage Sync
+**Problem**: Refreshing the page loses the configuration.
+**Solution**: Persist the Zustand store to `localStorage` so users can return to their design later.
+
+## Verification Plan
+
+### Manual Verification
+- Test rotation animation on different browser engines (Webkit/Blink).
+- Verify mobile responsiveness of new modals.
+- Measure LCP (Largest Contentful Paint) improvement with preloads and skeletons.

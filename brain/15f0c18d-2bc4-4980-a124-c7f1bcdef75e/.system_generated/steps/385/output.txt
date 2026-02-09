@@ -1,0 +1,202 @@
+/Users/user/.gemini/skills/fullstack/ui-design.md:
+---
+name: UI Design (Fullstack)
+description: Premium UI patterns for web and Telegram Mini Apps
+---
+
+# UI Design Skill
+
+## Overview
+Design guidelines for creating premium, state-of-the-art interfaces.
+
+## Key Principles
+1. **Theme Sync:** Use CSS variables (Telegram: `var(--tg-theme-...)`)
+2. **Mobile First:** Design for touch screens and safe areas
+3. **Haptic Feedback:** Use for all interactive elements
+4. **Performance:** Lazy load images, optimize LCP
+
+## Premium Design Presets
+
+### 💎 Glassmorphism
+```css
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+}
+```
+
+### 🎨 Color Palettes (HSL)
+- **Primary:** `hsl(210, 100%, 50%)` (Deep Azure)
+- **Accent:** `hsl(340, 100%, 60%)` (Vibrant Rose)
+- **Dark BG:** `hsl(220, 20%, 10%)`
+
+### ✨ Micro-Animations
+```css
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+```
+
+## Design Sources (Priority Order)
+1. **Stitch** (Google) - Primary for design tokens
+2. **21st.dev** - Community components (MCP: magic-21st)
+3. **MagicUI** - Animated components (MCP: magic-ui)
+4. **Pinterest** - Visual inspiration
+
+## Resources
+- [Telegram WebApp Theme Params](https://core.telegram.org/bots/webapps#themeparams)
+- [Material Design 3](https://m3.material.io/)
+
+
+---
+/Users/user/.gemini/skills/telegram/mini-apps.md:
+---
+name: Telegram Mini Apps
+description: TMA development with React and native SDKs
+---
+
+# Telegram Mini Apps Skill
+
+## Overview
+Building premium Mini Apps that feel native to Telegram.
+
+## Initialization (Critical)
+```typescript
+// App.tsx - MUST be first
+import { useEffect } from 'react';
+
+function App() {
+  useEffect(() => {
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+    window.Telegram.WebApp.enableClosingConfirmation();
+  }, []);
+  
+  return <YourApp />;
+}
+```
+
+## Native Components
+
+### MainButton
+```typescript
+useEffect(() => {
+  const webApp = window.Telegram.WebApp;
+  webApp.MainButton.setText('Оформить заказ');
+  webApp.MainButton.show();
+  
+  const handleClick = () => processCheckout();
+  webApp.MainButton.onClick(handleClick);
+  
+  return () => {
+    webApp.MainButton.offClick(handleClick);
+    webApp.MainButton.hide();
+  };
+}, []);
+```
+
+### BackButton
+```typescript
+useEffect(() => {
+  const webApp = window.Telegram.WebApp;
+  webApp.BackButton.show();
+  webApp.BackButton.onClick(() => navigate(-1));
+  return () => webApp.BackButton.hide();
+}, []);
+```
+
+### HapticFeedback
+```typescript
+// Success
+window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+
+// Selection
+window.Telegram.WebApp.HapticFeedback.selectionChanged();
+```
+
+## Theme Sync
+```css
+:root {
+  --bg: var(--tg-theme-bg-color, #ffffff);
+  --text: var(--tg-theme-text-color, #000000);
+  --button: var(--tg-theme-button-color, #3390ec);
+}
+```
+
+## Performance Targets
+- **API Latency:** < 100ms
+- **UI Load:** < 2 seconds
+- **Frame Rate:** 60 FPS
+
+## Resources
+- [Telegram WebApp SDK](https://core.telegram.org/bots/webapps)
+
+
+---
+/Users/user/.gemini/skills/multi-agent/automation-platform.md:
+---
+name: Automation Platform
+description: Multi-agent architecture for scalable Telegram systems
+---
+
+# Automation Platform Skill
+
+## Overview
+Guidelines for building scalable platforms with bots, userbots, and AI agents.
+
+## 🏗️ Core Architecture
+```
+┌─────────────────────────────────────────────────────────┐
+│                    ORCHESTRATOR                         │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐  │
+│  │ Task Engine │  │ Agent       │  │ Context Manager │  │
+│  │ (Redis/RMQ) │  │ Registry    │  │ (PostgreSQL)    │  │
+│  └─────────────┘  └─────────────┘  └─────────────────┘  │
+└───────────────────────┬─────────────────────────────────┘
+                        ▼
+    ┌───────────────────┼───────────────────┐
+    │                   │                   │
+    ▼                   ▼                   ▼
+┌────────┐        ┌──────────┐        ┌──────────┐
+│ Bot    │        │ Userbot  │        │ AI Agent │
+│ Worker │        │ Worker   │        │ (LLM)    │
+└────────┘        └──────────┘        └──────────┘
+```
+
+## 🤖 Agent Roles
+1. **Manager:** Coordinates other agents, handles routing
+2. **Worker:** Executes specific tasks (parsing, posting)
+3. **Persona:** Converses with users (human simulation)
+4. **Chaperone:** Monitors safety and compliance
+
+## 🛠️ Technologies
+- **MTProto:** Telethon/Pyrogram for userbots
+- **Bot API:** aiogram 3.x for standard bots
+- **Workflow:** n8n for rapid integration
+- **LLM:** Multi-provider (Gemini, GPT, Claude)
+
+## 📊 Monitoring Metrics
+- CSAT (Customer Satisfaction)
+- AHT (Average Handle Time)
+- Ban rate and rotation strategy
+- Task queue length (scaling trigger)
+
+## ProductDevelopmentFlow Integration
+```python
+from agents.system import ProductDevelopmentFlow
+
+# Запуск через SmartModelRouter
+flow = ProductDevelopmentFlow()
+result = await flow.kickoff("Создай e-commerce бота")
+```
+
+## Resources
+- [CrewAI Flows](https://crewai.com/)
+- [n8n Workflows](https://n8n.io/)
+

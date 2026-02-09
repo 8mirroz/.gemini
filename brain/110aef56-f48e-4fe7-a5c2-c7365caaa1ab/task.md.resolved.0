@@ -1,0 +1,21 @@
+# Task: Kimi k2.5 & OpenCode Integration Analysis
+
+## Current Phase: PLANNING
+
+## Checklist
+
+### Research & Analysis
+- [/] Analyze previous model responses
+- [ ] Research Kimi k2.5 CLI capabilities in detail
+- [ ] Research OpenCode CLI capabilities in detail  
+- [ ] Identify current Antigravity architecture gaps
+
+### Integration Planning
+- [ ] Define integration options (minimal, standard, deep)
+- [ ] Document risks and mitigations
+- [ ] Document benefits per option
+- [ ] Create cost/benefit analysis
+
+### Deliverable
+- [ ] Create comprehensive implementation plan
+- [ ] Request user review and approval

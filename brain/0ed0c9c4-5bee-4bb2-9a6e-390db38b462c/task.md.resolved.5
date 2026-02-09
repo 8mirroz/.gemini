@@ -1,0 +1,37 @@
+# Task: MCP Infrastructure & Skills System Setup (REVISED)
+
+## Phase 1: Global Infrastructure (`~/.gemini/`) ✅
+- [x] Create [settings.json](file:///Users/user/.gemini/settings.json) (Cleanup telegram specifics)
+- [x] Add [.gemini-version](file:///Users/user/.gemini/.gemini-version)
+- [x] Create [CHANGELOG.md](file:///Users/user/.gemini/CHANGELOG.md)
+- [x] Set up [mcp-servers.json](file:///Users/user/.gemini/mcp-servers.json) (Move TG servers to project)
+- [x] Create [rules/validation-schemas.md](file:///Users/user/.gemini/rules/validation-schemas.md) (Generic only)
+- [x] Add [rules/security-rules.md](file:///Users/user/.gemini/rules/security-rules.md) (Generic only)
+- [x] Create [.agent/workflows/error-handling.md](file:///Users/user/.gemini/.agent/workflows/error-handling.md)
+- [x] Clean [mcp-tool-schemas.json](file:///Users/user/.gemini/mcp-tool-schemas.json) (removed TG definitions)
+
+## Phase 2: Project Workspace Setup (`/TGapp/.agent/`) ✅
+- [x] Create [.agent/config.json](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/.agent/config.json) for project settings
+- [x] Move [telegram-specific.md](file:///Users/user/.gemini/rules/telegram-specific.md) to `.agent/rules/`
+- [x] Move `mcp-tool-schemas.json` (TG parts) to `.agent/schemas/`
+- [x] Create `initData` & `security` rules in `.agent/rules/`
+
+## Phase 3: Skills System (Project Level) ✅
+- [x] Create `.agent/skills/ui-design_SKILL.md`
+- [x] Create `.agent/skills/telegram-bot_SKILL.md`
+- [x] Create `.agent/skills/payment-integration_SKILL.md`
+- [x] Create `.agent/skills/e-commerce_SKILL.md`
+
+## Phase 4: Advanced Infrastructure ✅
+- [x] Create `.agent/hooks/BeforeAgent.js` (date check, .env validation)
+- [x] Create `.agent/hooks/AfterAgent.js` (cleanup, telemetry)
+- [x] Create `.agent/workflows/checkpoints/` directory
+- [x] Create `context/project-context.md` (TG e-com description)
+- [x] Create `context/code-conventions.md` (TypeScript/Python standards)
+- [x] Create `context/telegram-domain.md` (TMA terminology)
+- [x] Create `context/memory/` directory
+- [x] Set up `telemetry/telemetry.json`
+- [x] Update `.gitignore` for new directories
+
+## Future Roadmap (Global)
+- [ ] **Pinterest Visual Intelligence:** API integration for design style matching

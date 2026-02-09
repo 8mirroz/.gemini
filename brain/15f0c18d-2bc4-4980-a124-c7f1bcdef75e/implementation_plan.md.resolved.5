@@ -1,0 +1,26 @@
+# Universal Antigravity Integration Plan (Phase 2)
+
+## Goal
+Transform Antigravity into a general-purpose development engine capable of building any product in any language. Implement a Hybrid Strategy where a light global base (SOLID, algorithms, efficiency) is supplemented by rich, context-aware stack rules.
+
+## User Review Required
+> [!IMPORTANT]
+> - **Philosophy Shift**: We are sticking to **SOLID + Classes for Services** as the primary architectural pattern, rejecting the "functional-only" fanaticism.
+> - **Universal Focus**: Telegram is now treated as a "domain stack" rather than the system's core.
+
+### 2. Model Router Logic
+- [MODIFY] [router.py](file:///Users/user/.gemini/agents/router.py) (if applicable)
+  - Update the [SmartModelRouter](file:///Users/user/.gemini/agents/router.py#102-397) or its provider clients to inject the proxy into `httpx` or `requests` sessions.
+
+### 3. Workflows Update
+- [MODIFY] All [.agent/workflows/](file:///Users/user/.gemini/.agent/workflows/)
+  - Ensure all `curl` or SDK calls within workflows utilize the global proxy setting.
+
+### 4. Verification
+- Test OpenAI connectivity through proxy.
+- Test Jules connectivity through proxy (re-verify).
+- Ensure regular search (Perplexity) still works or also uses proxy if needed.
+
+## User Review Required
+> [!IMPORTANT]
+> I will be applying the proxy to ALL API requests. If any service (like a local database or local MCP server) should NOT use the proxy, please specify.

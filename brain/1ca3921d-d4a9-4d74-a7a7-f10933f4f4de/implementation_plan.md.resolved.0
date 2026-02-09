@@ -1,0 +1,51 @@
+# Goals: Infrastructure & Quality Upgrade
+
+This plan outlines the steps to solidify the project's foundation by filling in missing configuration, materializing agent rules locally for better control, and upgrading development skills for premium output.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **API Keys:** I will prepare the `.env` file structure. You will need to provide the `GOOGLE_API_KEY` (Gemini) and `ADMIN_IDS` if you want features relying on them to work.
+> **Rules Materialization:** I will be creating a `.agent/rules/` directory. This is standard for agentic workflows but please confirm if you have specific preferences for where these should live.
+
+## Proposed Changes
+
+### Configuration & Environment
+
+#### [MODIFY] [.env](file:///Volumes/Macintosh HD - Data/IDE/TGapp/tgshiva/.env)
+- Add placeholders/structure for `GOOGLE_API_KEY`.
+- Add `ADMIN_IDS` for bot management.
+- Ensure `TELEGRAM_BOT_TOKEN` is clearly marked for insertion.
+
+---
+
+### Agent Rules System
+
+#### [NEW] [core-principles.md](file:///Volumes/Macintosh HD - Data/IDE/Antigravity/PRJ/.agent/rules/core-principles.md)
+- Materialize planning, time-check, and Context7 usage rules.
+
+#### [NEW] [engineering-standards.md](file:///Volumes/Macintosh HD - Data/IDE/Antigravity/PRJ/.agent/rules/engineering-standards.md)
+- Materialize code quality, TypeScript, and Three-Tier system rules.
+
+#### [NEW] [ui-ux-orchestrator.md](file:///Volumes/Macintosh HD - Data/IDE/Antigravity/PRJ/.agent/rules/ui-ux-orchestrator.md)
+- Define how design skills should be orchestrated for "Wow" effect.
+
+---
+
+### Skills System Enhancement
+
+#### [MODIFY] [ui-design_SKILL.md](file:///Volumes/Macintosh HD - Data/IDE/Antigravity/PRJ/.agent/skills/ui-design_SKILL.md)
+- Add premium design tokens: Glassmorphism, HSL-based harmonious palettes, and smooth micro-animations.
+
+#### [NEW] [performance-optimization_SKILL.md](file:///Volumes/Macintosh HD - Data/IDE/Antigravity/PRJ/.agent/skills/performance-optimization_SKILL.md)
+- Consolidate multi-agent coordination and performance targets (latency <100ms, UI load <2s).
+
+## Verification Plan
+
+### Automated Tests
+- `npm run lint` in the frontend directory to ensure no regressions in code style.
+
+### Manual Verification
+- **Config Check:** Run a script to verify all required `.env` variables are present (even if empty).
+- **Style Preview:** I will generate a small UI component mockup using the new design skill tokens to demonstrate the "premium" look.
+- **Bot Check:** Verify that the environment correctly identifies the Telegram Bot Token placeholder.

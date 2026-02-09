@@ -1,0 +1,6 @@
+)node_modules
+.env
+dist
+.DS_Store
+*.local
+)*cascade082Cfile:///Volumes/Macintosh%20HD%20-%20Data/IDE/RIVO%20web/.gitignore

@@ -1,0 +1,25 @@
+# 🚀 Апгрейд Antigravity до MDv001 3.0
+
+## Phase 1: Фундамент (High Priority)
+- [/] Создать структуру директорий (`config/`, `agents/`, `design/`, `monitoring/`)
+- [ ] Создать `config/models.py` — Model Registry (20+ моделей)
+- [ ] Создать `agents/router.py` — SmartModelRouter
+- [ ] Обновить [GEMINI.md](file:///Users/user/.gemini/GEMINI.md) — новая Model Router таблица
+- [ ] Обновить [token-optimization.md](file:///Users/user/.gemini/rules/token-optimization.md) — LiteLLM интеграция
+
+## Phase 2: Multi-Agent Orchestration
+- [ ] Создать `agents/system.py` — ProductDevelopmentFlow (CrewAI)
+- [ ] Обновить [multi-agent.md](file:///Users/user/.gemini/rules/multi-agent.md) — CrewAI Flows patterns
+
+## Phase 3: Adaptive Design System
+- [ ] Создать `design/adaptive_system.py` — 4-source design aggregation
+- [ ] Обновить [mcp_config.json](file:///Users/user/.gemini/antigravity/mcp_config.json) — опциональные улучшения
+
+## Phase 4: Infrastructure & Monitoring
+- [ ] Создать `monitoring/cost_dashboard.py` — cost tracking
+- [ ] Создать `.env.template` — API keys template
+
+## Verification
+- [ ] Тест model selection
+- [ ] Тест cost tracking
+- [ ] Тест fallback механизма

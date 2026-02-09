@@ -1,0 +1,46 @@
+∑{
+  "name": "rivo-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "vite",
+    "server": "nodemon server/index.js",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "morgan": "^1.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "nodemon": "^3.1.7",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.10"
+  }
+} *cascade08*cascade08 "*cascade08"% *cascade08%)*cascade08). *cascade08./*cascade08/0 *cascade0801*cascade0812 29 *cascade089>*cascade08>D *cascade08DH*cascade08HL *cascade08LN*cascade08NO *cascade08OQ*cascade08Qi *cascade08ij*cascade08jk *cascade08kl*cascade08lr *cascade08r|*cascade08| *cascade08É*cascade08ÉÑ *cascade08Ñâ*cascade08âä *cascade08äå*cascade08åç *cascade08çè*cascade08èê *cascade08êí*cascade08íì *cascade08ìï*cascade08ïñ *cascade08ñô*cascade08ôõ *cascade08õú*cascade08úû *cascade08û†*cascade08†¢ *cascade08¢•*cascade08•¶ *cascade08¶ß*cascade08ß® *cascade08®≠*cascade08≠Æ *cascade08ÆØ*cascade08
+Ø∞ ∞≤*cascade08
+≤¥ ¥∫*cascade08∫Ω *cascade08
+Ωø ø¿ *cascade08¿ƒ*cascade08
+ƒ≈ ≈À*cascade08
+ÀÃ Ã‘*cascade08
+‘’ ’€*cascade08
+€‹ ‹‡*cascade08
+‡· ·‰ *cascade08‰ÊÊË*cascade08ËÈ *cascade08ÈÍ*cascade08
+ÍÎ ÎÓ*cascade08ÓÚ *cascade08Ú¸*cascade08¸ˇ *cascade08ˇÄÄÅ *cascade08ÅÉ*cascade08ÉÑ *cascade08ÑÜ*cascade08
+Üá áâ*cascade08âä *cascade08äã*cascade08ãè *cascade08èì*cascade08
+ìï ïñ*cascade08
+ñó óõ*cascade08õú *cascade08úù*cascade08
+ùû û†*cascade08†» *cascade08»…*cascade08…› *cascade08›ﬁ*cascade08
+ﬁ‡ ‡‚*cascade08‚ˆ *cascade08ˆ˜*cascade08˜˘ *cascade08˘˙*cascade08
+˙˚ ˚¸*cascade08¸î *cascade08î»*cascade08»Ö *cascade08ÖÜ*cascade08Üá *cascade08áà*cascade08à© *cascade08©™*cascade08™≈ *cascade08≈∆*cascade08
+∆« «»*cascade08»‡ *cascade08‡·*cascade08·˙ *cascade08˙˚*cascade08˚ì *cascade08ìï*cascade08ïò *cascade08òô*cascade08ô™ *cascade08™´*cascade08´¨ *cascade08¨≠*cascade08≠Ø *cascade08Ø∞*cascade08∞∑ *cascade08∑∑*cascade082Efile:///Volumes/Macintosh%20HD%20-%20Data/IDE/RIVO%20web/package.json

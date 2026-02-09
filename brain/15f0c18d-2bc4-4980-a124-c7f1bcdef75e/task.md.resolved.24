@@ -1,0 +1,19 @@
+# Tasks: Ralph Loop Integration
+
+- [x] Initialize Toolkit Structure
+    - [x] Create `toolkit` directory and subdirectories (`utils`, `agents`, `cli`) <!-- id: 0 -->
+    - [x] Create [__init__.py](file:///Users/user/.gemini/design/__init__.py) files <!-- id: 1 -->
+- [x] Implement Core Utilities
+    - [x] [utils/error_handling.py](file:///Users/user/.gemini/antigravity/toolkit/utils/error_handling.py) <!-- id: 2 -->
+    - [x] [utils/token_tracker.py](file:///Users/user/.gemini/antigravity/toolkit/utils/token_tracker.py) <!-- id: 3 -->
+    - [x] [utils/quality_gates.py](file:///Users/user/.gemini/antigravity/toolkit/utils/quality_gates.py) <!-- id: 4 -->
+    - [x] [utils/ralph_loop.py](file:///Users/user/.gemini/antigravity/toolkit/utils/ralph_loop.py) <!-- id: 5 -->
+- [x] Implement Agents & Orchestrator
+    - [x] [agents/orchestrator.py](file:///Users/user/.gemini/antigravity/toolkit/agents/orchestrator.py) <!-- id: 6 -->
+- [x] Implement CLI
+    - [x] [cli/main.py](file:///Users/user/.gemini/antigravity/toolkit/cli/main.py) <!-- id: 7 -->
+- [/] Verification
+    - [x] Install dependencies (`google-generativeai`) <!-- id: 10 -->
+    - [/] Run basic CLI test <!-- id: 8 -->
+    - [ ] Verify [fix](file:///Users/user/.gemini/antigravity/toolkit/cli/main.py#39-69) command <!-- id: 9 -->
+    - [ ] Fix API Key loading <!-- id: 11 -->

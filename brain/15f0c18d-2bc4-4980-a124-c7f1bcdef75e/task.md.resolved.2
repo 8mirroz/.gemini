@@ -1,0 +1,24 @@
+# Глобальная Интеграция Antigravity
+
+## Phase 1: API Keys & Environment
+- [ ] Обновить [.env](file:///Users/user/.gemini/.env) с новыми ключами (Stitch, Render, Context7, OpenAI, Jules)
+- [ ] Добавить Render MCP в [mcp_config.json](file:///Users/user/.gemini/antigravity/mcp_config.json)
+- [ ] Обновить Context7 MCP с API ключом
+
+## Phase 2: Skills Consolidation
+- [ ] Создать `~/.gemini/skills/` структуру
+- [ ] Адаптировать 7 скиллов из IDE
+- [ ] Объединить дубликаты, удалить конфликты
+
+## Phase 3: Design System + Stitch
+- [ ] Интегрировать Stitch API в [design/adaptive_system.py](file:///Users/user/.gemini/design/adaptive_system.py)
+- [ ] Добавить fallback логику (Stitch → 21st.dev → MagicUI)
+
+## Phase 4: Model Registry Update
+- [ ] Добавить OpenAI GPT-5.2 в models.py
+- [ ] Обновить TASK_MODEL_MAPPING
+
+## Verification
+- [ ] Тест Render MCP (list services)
+- [ ] Тест Stitch API (get design tokens)
+- [ ] Тест всех скиллов

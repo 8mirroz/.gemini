@@ -1,0 +1,100 @@
+Commit: '4c6e13fbb6f6d0f15a8499e45d09887e8ee8007a'
+Author: <git.Actor "Deushare <platina.zera@gmail.com>">
+Date: datetime.datetime(2026, 2, 7, 17, 35, 34, tzinfo=<git.objects.util.tzoffset object at 0x10e8c23f0>)
+Message: 'refactor: Relocate design system modules to `antigravity` package and remove obsolete files.\n'
+
+--- PRPLX/Анализ _Петли Ральфа Виггама_ и План Интеграции_От.md
++++ None
+@@ -1,722 +0,0 @@
+-<img src="https://r2cdn.perplexity.ai/pplx-full-logo-primary-dark%402x.png" style="height:64px;margin-right:32px"/>
+-
+-# Анализ "Петли Ральфа Виггама" и План Интеграции
+-
+-Отличный вопрос! Давайте разберем технологию и создадим план интеграции, который органично впишется в философию Antigravity.
+-📊 Анализ Технологии
+-Суть "Петли Ральфа"
+-Это самокорректирующийся цикл с контролируемым feedback loop:
+-Code → Self-Review → Classify Issues → Auto-Fix (if Recoverable) → Validate → Repeat or Exit
+-Ключевые Преимущества
+-Автономность: Агент сам находит и исправляет ошибки
+-Экономичность: Использует дешевые модели для итераций
+-Контролируемость: Жесткие лимиты по токенам/итерациям
+-Классификация: Recoverable vs UserInput vs Fatal
+-Риски
+-Token Burn: Без лимитов может "зациклиться"
+-Quality Degradation: Слишком много итераций → ухудшение кода
+-False Confidence: Агент может "зафиксить" проблему неправильно
+-🎯 Текущая Архитектура Antigravity
+-Из вашей конфигурации я вижу:
+-Three-Tier System (✅ Always / ❓ Ask First / ❌ Never)
+-Model Router с 20+ моделями и fallback-цепочками
+-Error Handling (уже есть Recoverable/UserInput/Fatal)
+-Token Optimization (кеширование, batching, smart routing)
+-💡 Вопросы для Уточнения Плана
+-Прежде чем предложить конкретный план, мне нужно понять:
+-1. Scope \& Triggers
+-Какие типы задач должны автоматически попадать в "петлю"?
+-Только code generation?
+-Или также refactoring, bug fixes, architecture changes?
+-Должна ли петля активироваться автоматически или по явному флагу пользователя?
+-2. Quality Gates
+-Какие критерии успеха для выхода из петли?
+-Build success?
+-Lint/Type checks pass?
+-Tests pass?
+-Architecture compliance (SOLID)?
+-Приоритет: скорость vs качество vs стоимость?
+-3. Integration Points
+-У ва�� уже есть:
+-/ai-studio-integration
+- workflow
+-/model-router
+-/error-handling
+-Вопрос: Должна ли "петля" быть:
+-A) Отдельным workflow (
+-/ralph-loop
+-) для агрессивного использования?
+-B) Встроенной в существующие workflows как опциональный флаг?
+-C) Глобальной настройкой в 
+-GEMINI.md
+- (всегда активна фоново)?
+-4. Cost \& Performance
+-Какой бюджет на одну "петлю"? (например, \$0.10-0.50?)
+-Максимум итераций? (2-3 для IDE, 5-7 для автономного режима?)
+-Должна ли петля "деградировать" модель (Pro → Flash) на каждой итерации?
+-5. User Experience
+-Нужна ли визуализация петли в IDE?
+-"Loop 2/5: Fixing type errors..."
+-Progress bar с cost estimate?
+-Может ли пользователь прервать петл�� вручную?
+-Нужны ли уведомления о каждой итерации или только финальный результат?
+-🏗 Предварительный План (2 варианта)
+-Пока вы обдумываете вопросы, вот два концептуальных подхода:
+-Вариант A: "Легкий Фон" (Passive Loop)
+-yaml
+-Activation: Автоматически для всех code edits
+-Max Iterations: 2
+-Cost Limit: \$0.05
+-Models: Flash → Flash-lite
+-Scope: Только syntax/type errors
+-Exit: При первом успешном build
+-Плюсы: Незаметно, дешево, всегда работает
+-Минусы: Ограниченная глубина проверок
+-Вариант B: "Агрессивный Workflow" (/ralph-loop)
+-yaml
+-Activation: Явная команда пользователя
+-Max Iterations: 7
+-Cost Limit: \$0.50
+-Models: Pro → Flash → Flash-lite (degradation)
+-Scope: Architecture, tests, performance, security
+-Exit: Все quality gates passed
+-Плюсы: Глубокая валидация, автономность
+-Минусы: Дорого, медленно, риск over-engineering
+-🤔 Мои Рекомендации (требуют вашего подтверждения)
+-Я склоняюсь к гибридному подходу:
+-Фоновая петля (всегда активна):
+-1-2 итерации
+-Только для Recoverable errors
+-Flash-модель
+-Автоматический выход при build success
+-Workflow 

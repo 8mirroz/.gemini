@@ -1,0 +1,59 @@
+# Implementation Plan - AROMATAS
+
+## Goal Description
+Create a "Luxury Organic Tech" e-commerce platform for essential oils, featuring a scientifically-grounded "Mood & Lifestyle Archetype" quiz for personalized product recommendations. The system serves as a comprehensive validation of the Universal Antigravity engine.
+
+## User Review Required
+> [!IMPORTANT]
+> **Autonomy Approved:** User has granted full consent to "create, improve, search, and iterate" until the product is ready. No further confirmations are needed for standard architectural choices.
+
+## Proposed Changes
+
+### 1. New Project Initialization
+- **Location:** `/Volumes/Macintosh HD - Data/IDE/AROMATAS`
+- **Stack:**
+    - **Framework:** Next.js 15 (App Router, RSC)
+    - **Language:** TypeScript 5.8+ (Strict)
+    - **Styling:** Tailwind CSS 4.0 + Motion (Framer Motion)
+    - **Components:** 21st.dev style (Aceternity UI / Shadcn / MagicUI)
+    - **State:** Zustand or React Context for Cart/Quiz
+    - **Testing:** Playwright (E2E), Jest (Unit)
+
+### 2. Architecture & Design System ("Organic Tech")
+- **Visuals:** Fluid gradients, glassmorphism, nature-inspired SVGs, smooth scroll animations (Lenis).
+- **Typography:** Serif (Playfair Display/Bon Vivant) + Sans (Inter/Geist) pairing.
+- **Colors:** Deep Forester Green (#1a3c34), Sage, Cream, Gold accents.
+
+### 3. Core Features
+
+#### A. Scientific Mood & Lifestyle Quiz
+- **Logic:** Map user inputs to "Aromatherapy Archetypes".
+    - **Inputs:** Current Mood (Stressed/Tired), Openness (Big Five trait proxy), Scent Preference.
+    - **Processing:** Weighted scoring system.
+    - **Output:** Archetype (e.g., "The Grounded Creator") + Tailored Bundle.
+- **UI:** Full-screen interactive step-by-step wizard with smooth transitions.
+
+#### B. Dynamic Catalog & Product Page
+- **Tech:** Server Components for fetching, Client Components for filtering.
+- **Interactions:** 3D product view (Spline or image sequence), "Add to Cart" micro-animations.
+
+#### C. B2B & Wholesale Portal
+- **Feature:** Bulk ordering form, tiered pricing display (gated or public preview).
+
+### 4. Implementation Steps
+
+#### [NEW] /Volumes/Macintosh HD - Data/IDE/AROMATAS
+- Scaffold Next.js app.
+- Configure `tailwind.config.ts` with custom tokens.
+- Implement `QuizEngine` service (SOLID/Hexagonal).
+- Build `ProductService` with mock data (later flexible for DB).
+
+## Verification Plan
+
+### Automated Tests
+- **Unit:** Test `QuizEngine` logic with various input permutations.
+- **E2E:** Playwright flow: Landing -> Quiz -> Result -> Add Bundle to Cart.
+
+### Manual Verification
+- Visual check of animations (smoothness, mobile responsiveness).
+- "Luxury Feel" audit (spacing, typography hierarchy).

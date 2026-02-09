@@ -1,0 +1,95 @@
+# TGShiva Development Progress
+
+## 📅 Date: 2026-02-05
+
+## ✅ Completed Today
+
+### 1. Environment Configuration
+- [.env](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/tgshiva/.env) file created with Supabase credentials
+- `SUPABASE_URL` and keys configured
+- Project structure fully restored
+
+### 2. Backend (FastAPI)
+- Core application ([main.py](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/tgshiva/bot/main.py)) with CORS for Telegram
+- API routes: `/api/products`, `/api/categories`, `/api/orders`, `/api/cart`, `/api/webhook`
+- Services with mock data matching optoviktools.ru catalog
+- Requirements installed
+
+### 3. Bot (aiogram 3.x)
+- Main entry point with polling
+- Handlers: `/start`, `/catalog`, `/orders`, `/admin`
+- Mini App button integration ready
+
+### 4. Frontend (React + Vite)
+Successfully running at `http://localhost:5173`:
+
+````carousel
+![Home Page Top](/Users/user/.gemini/antigravity/brain/6d1df7e3-eb04-4dac-9e62-3521549e603d/tgshiva_home_top_1770322467585.png)
+<!-- slide -->
+![Home Page Bottom](/Users/user/.gemini/antigravity/brain/6d1df7e3-eb04-4dac-9e62-3521549e603d/tgshiva_home_bottom_1770322475145.png)
+````
+
+**Components Created:**
+- [ProductCard](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/tgshiva/frontend/src/components/ProductCard.tsx#20-83) - Modern card with discount badge, add to cart button
+- [Navbar](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/tgshiva/frontend/src/components/Navbar.tsx#5-36) - Bottom navigation (Home, Catalog, Cart, Profile)
+- [Home](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/tgshiva/frontend/src/pages/Home.tsx#43-100) page - Banner, product grid, category scroll
+
+---
+
+## 🔄 In Progress
+
+### Scraper Issue
+The automated scraper could not find products due to incorrect CSS selectors. We are using mock data for now. Options:
+1. Manually update selectors based on optoviktools.ru structure
+2. Continue with mock data for MVP
+
+---
+
+## ⏭️ Next Steps
+
+1. **Add Bot Token** - Open [.env](file:///Volumes/Macintosh%20HD%20-%20Data/IDE/TGapp/tgshiva/.env) and add `TELEGRAM_BOT_TOKEN=<your_token>`
+2. **Test Bot** - `cd bot && python main.py`
+3. **Add Google API Key** - For AI agent functionality
+4. **Implement Catalog page** - With category filtering
+5. **Implement Cart** - With localStorage persistence
+
+---
+
+## 📁 Project Structure
+
+```
+tgshiva/
+├── .env                 # ✅ Configured
+├── .gitignore           # ✅ Created
+├── README.md            # ✅ Created
+├── backend/
+│   ├── requirements.txt # ✅ Created
+│   └── app/
+│       ├── main.py      # ✅ FastAPI app
+│       ├── core/        # ✅ Config, Database
+│       ├── api/routes/  # ✅ Products, Categories, Orders, Cart, Webhook
+│       └── services/    # ✅ ProductService, CategoryService
+├── bot/
+│   ├── main.py          # ✅ Bot entry
+│   └── handlers/        # ✅ Start, Catalog, Orders, Admin
+├── frontend/
+│   ├── package.json     # ✅ Dependencies installed
+│   ├── vite.config.ts   # ✅ Configured
+│   ├── index.html       # ✅ With TG SDK
+│   └── src/
+│       ├── App.tsx      # ✅ Router + QueryClient
+│       ├── main.tsx     # ✅ Entry point
+│       ├── index.css    # ✅ Global styles
+│       ├── components/  # ✅ ProductCard, Navbar
+│       └── pages/       # ✅ Home
+└── scripts/
+    ├── scraper.py       # ⚠️ Needs selector update
+    ├── schema.sql       # ✅ DB schema
+    └── seed_db.py       # ✅ Seeder
+```
+
+---
+
+## 🎥 Recording
+
+![Frontend Demo](/Users/user/.gemini/antigravity/brain/6d1df7e3-eb04-4dac-9e62-3521549e603d/tgshiva_frontend_demo_1770322398164.webp)

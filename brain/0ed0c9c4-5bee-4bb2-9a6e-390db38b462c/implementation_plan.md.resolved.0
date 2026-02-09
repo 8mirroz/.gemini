@@ -1,0 +1,367 @@
+# MCP Infrastructure & Skills System Implementation
+
+Этот план описывает внедрение улучшенной конфигурации `.gemini/` для разработки Telegram Mini Apps с учетом рекомендаций из анализа Perplexity и данных из NotebookLM "TG e-com".
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Новые MCP серверы:** Некоторые серверы требуют API ключи (Google Search, Maps). Если вы не планируете их использовать сразу, я создам шаблоны в [.env.example](file:///Users/user/.gemini/.env.example).
+
+> [!WARNING]
+> **Изменение структуры:** План предполагает добавление 4 новых директорий (`mcp/`, `context/`, `telemetry/`, `extensions/`). Это повлияет на размер `.gemini/` (~15-20 новых файлов).
+
+> [!NOTE]
+> **Telegram-специфичные правила:** Буду созданы отдельные файлы для aiogram паттернов, Telegram WebApp SDK, и платежных интеграций (Stars/TON).
+
+---
+
+## Proposed Changes
+
+### Core Configuration
+
+#### [NEW] [settings.json](file:///Users/user/.gemini/settings.json)
+
+**Назначение:** Центральная конфигурация для runtime параметров, моделей, безопасности и hooks.
+
+**Ключевые секции:**
+- `modelConfigs`: Gemini Flash как default, Pro как fallback
+- `security`: Защита API ключей, whitelist переменных окружения
+- `hooks`: BeforeAgent/AfterAgent для валидации и логирования
+- `telemetry`: Мониторинг использования токенов
+
+**Интеграция:** Будет использоваться workflows для динамического переключения моделей.
+
+---
+
+#### [NEW] [.gemini-version](file:///Users/user/.gemini/.gemini-version)
+
+**Назначение:** Отслеживание версий конфигурации для rollback и compatibility.
+
+**Формат:**
+```
+v3.0.0
+last_updated: 2026-02-04
+breaking_changes: MCP servers, Telegram context
+```
+
+---
+
+#### [NEW] [CHANGELOG.md](file:///Users/user/.gemini/CHANGELOG.md)
+
+**Назначение:** История изменений для аудита и командной работы.
+
+**Структура:** Semantic Versioning (Added/Changed/Removed).
+
+---
+
+### MCP Servers Configuration
+
+#### [NEW] [mcp/servers.json](file:///Users/user/.gemini/mcp/servers.json)
+
+**Серверы для установки:**
+
+1. **@google/mcp-server-search** → Поиск документации по Telegram Bot API
+2. **@google/mcp-server-maps** → Геолокация для e-commerce (доставка)
+3. **telegram-bot-mcp** (кастомный) → Прямой доступ к Bot API из агента
+4. **ton-api** (уже активен) → Интеграция с TON Blockchain
+
+**Безопасность:** Все ключи через `$VARIABLE` из `.env`.
+
+---
+
+#### [NEW] [mcp/schemas/tool-definitions.json](file:///Users/user/.gemini/mcp/schemas/tool-definitions.json)
+
+**Назначение:** JSON Schema для валидации ответов от MCP серверов.
+
+**Пример:**
+```json
+{
+  "telegram_send_message": {
+    "type": "object",
+    "properties": {
+      "chat_id": {"type": "string"},
+      "text": {"type": "string", "minLength": 1},
+      "parse_mode": {"enum": ["Markdown", "HTML"]}
+    },
+    "required": ["chat_id", "text"]
+  }
+}
+```
+
+---
+
+### Rules Enhancement
+
+#### [NEW] [rules/validation-schemas.md](file:///Users/user/.gemini/rules/validation-schemas.md)
+
+**Назначение:** Structured outputs для API ответов, форм, и данных корзины.
+
+**Примеры схем:**
+- Product catalog response
+- Cart item validation
+- Order checkout schema
+- Telegram initData parsing
+
+**Интеграция:** Использование `responseJsonSchema` в Gemini API.
+
+---
+
+#### [NEW] [rules/security-rules.md](file:///Users/user/.gemini/rules/security-rules.md)
+
+**Политики:**
+- Валидация `initData` через HMAC-SHA256 (из NotebookLM)
+- Whitelisting переменных окружения
+- Rate limiting для MCP API calls
+- Secrets management (токены бота, API ключи)
+
+---
+
+#### [NEW] [rules/telegram-specific.md](file:///Users/user/.gemini/rules/telegram-specific.md)
+
+**Специфика Telegram Mini Apps:**
+
+1. **SDK интеграция:**
+   - `window.Telegram.WebApp.ready()`
+   - MainButton, BackButton, HapticFeedback
+   - Theme synchronization
+
+2. **Производительность:**
+   - API latency < 100ms (из NotebookLM)
+   - UI load < 2s
+   - Async-first подход (aiogram + asyncio)
+
+3. **UX паттерны:**
+   - Infinite scroll для каталога
+   - Bottom sheet для корзины
+   - Inline keyboard для фильтров
+
+---
+
+### Workflows
+
+#### [NEW] [.agent/workflows/error-handling.md](file:///Users/user/.gemini/.agent/workflows/error-handling.md)
+
+**Стратегии:**
+
+1. **Retry с exponential backoff** (1s → 2s → 4s → 8s)
+2. **Circuit Breaker** для MCP серверов
+3. **Fallback модели:** Flash → Pro → Claude
+4. **Checkpoint pattern** для длительных процессов (>10 операций)
+
+**Категории ошибок:**
+- Rate Limit → Wait + Retry
+- Invalid JSON → Schema validation
+- Context Overflow → Token optimization
+- API Timeout → Fallback model
+
+---
+
+#### [MODIFY] [.agent/workflows/telegram-miniapp-wf.md](file:///Users/user/.gemini/.agent/workflows/telegram-miniapp-wf.md)
+
+**Обновления:**
+- Добавление шагов для валидации `initData`
+- Интеграция с MCP telegram-bot server
+- Checkpoint после тяжелых вычислений
+- Playwright тесты в Telegram окружении
+
+---
+
+#### [NEW] [.agent/workflows/checkpoints/](file:///Users/user/.gemini/.agent/workflows/checkpoints/)
+
+**Назначение:** Сохранение состояния для длительных workflow (анализ тендеров, batch обработка).
+
+**Формат:**
+```json
+{
+  "timestamp": 1738699200000,
+  "workflow": "tender-analysis",
+  "state": {"step": 3, "processed": 150, "total": 500},
+  "nextStep": "generate_kp_templates"
+}
+```
+
+---
+
+### Context Files
+
+#### [NEW] [context/project-context.md](file:///Users/user/.gemini/context/project-context.md)
+
+**Описание проекта:**
+- **Название:** TG e-com (Telegram Mini App)
+- **Стек:** React (frontend), aiogram 3.x (bot), FastAPI (backend)
+- **База данных:** PostgreSQL + Redis
+- **Платежи:** Telegram Stars + TON blockchain
+- **Deployment:** Vercel (frontend), Railway/VPS (backend)
+
+---
+
+#### [NEW] [context/code-conventions.md](file:///Users/user/.gemini/context/code-conventions.md)
+
+**Frontend (React):**
+- TypeScript strict mode
+- ESLint: Airbnb config
+- Naming: camelCase (vars), PascalCase (components)
+- Testing: Jest + React Testing Library
+
+**Backend (Python):**
+- Type hints (mypy strict)
+- snake_case (functions/vars), CamelCase (classes)
+- asyncio для всех I/O операций
+- pytest (coverage >80%)
+
+---
+
+#### [NEW] [context/telegram-domain.md](file:///Users/user/.gemini/context/telegram-domain.md)
+
+**Терминология:**
+- **TMA:** Telegram Mini App
+- **initData:** Данные пользователя от Telegram (требуют валидации)
+- **MainButton:** Нативная кнопка Telegram в нижней части экрана
+- **Stars:** Внутренняя валюта Telegram для цифровых товаров
+- **TON:** The Open Network blockchain
+
+**Специфика рынка:**
+- B2B платформы: Avito, Wildberries B2B
+- Платежные условия: отсрочка 14-30 дней
+- CIS markets: Россия, Казахстан, Беларусь
+
+---
+
+### Lifecycle Hooks
+
+#### [NEW] [.agent/hooks/BeforeAgent.js](file:///Users/user/.gemini/.agent/hooks/BeforeAgent.js)
+
+**Функции:**
+- Проверка актуальности даты/времени (из core-principles.md)
+- Валидация наличия `.env` файлов
+- Проверка версии dependencies
+- Логирование начала workflow
+
+---
+
+#### [NEW] [.agent/hooks/AfterAgent.js](file:///Users/user/.gemini/.agent/hooks/AfterAgent.js)
+
+**Функции:**
+- Сохранение checkpoint для длительных задач
+- Генерация summary токенов (telemetry)
+- Cleanup временных файлов
+- Уведомление о завершении через Telegram Bot (опционально)
+
+---
+
+### Extensions & Telemetry
+
+#### [NEW] [extensions/](file:///Users/user/.gemini/extensions/)
+
+**Структура:**
+```
+extensions/
+├── README.md
+├── telegram-bot-mcp/
+│   ├── server.py
+│   └── schemas.json
+└── avito-parser/
+    └── avito-parser.js
+```
+
+**Назначение:** Кастомные MCP серверы для российских платформ.
+
+---
+
+#### [NEW] [telemetry/telemetry.json](file:///Users/user/.gemini/telemetry/telemetry.json)
+
+**Метрики:**
+- Количество API calls (Gemini, Telegram Bot API)
+- Использование токенов (Flash vs Pro)
+- Ошибки и retry attempts
+- Время выполнения workflows
+
+**Privacy:** Логи только локально, без отправки.
+
+---
+
+### Skills System
+
+#### [NEW] [ui-design_SKILL.md](file:///Users/user/.gemini/ui-design_SKILL.md)
+
+**Focus:** Telegram Mini App UI/UX.
+
+**Темы:**
+- Адаптация под Telegram theme colors
+- Использование нативных компонентов (MainButton, BackButton)
+- Плавные анимации и transitions
+- Mobile-first подход
+
+---
+
+#### [NEW] [telegram-bot_SKILL.md](file:///Users/user/.gemini/telegram-bot_SKILL.md)
+
+**Focus:** aiogram 3.x best practices.
+
+**Темы:**
+- Router организация
+- FSM для сложных диалогов
+- Middleware для аутентификации
+- Error handling и retry strategies
+
+**Интеграция:** Context7 → `/aiogram/aiogram` (6751 code snippets).
+
+---
+
+#### [NEW] [payment-integration_SKILL.md](file:///Users/user/.gemini/payment-integration_SKILL.md)
+
+**Focus:** Telegram Stars + TON.
+
+**Темы:**
+- Bot Payments API (физические товары)
+- Telegram Stars (цифровые товары)
+- TON Connect для Web3
+- Webhook обработка платежей
+
+---
+
+#### [NEW] [e-commerce_SKILL.md](file:///Users/user/.gemini/e-commerce_SKILL.md)
+
+**Focus:** Catalog, Cart, Checkout flows.
+
+**Темы:**
+- Бесконечная прокрутка каталога
+- State management для корзины (Redux/Zustand)
+- Оптимизация изображений (WebP, lazy loading)
+- SEO для Mini Apps (meta tags)
+
+---
+
+## Verification Plan
+
+### Automated Tests
+
+```bash
+# Проверка валидности JSON конфигов
+pytest tests/test_mcp_config.py
+
+# Валидация schemas
+node scripts/validate-schemas.js
+
+# Проверка hooks
+node .agent/hooks/BeforeAgent.js --dry-run
+```
+
+### Manual Verification
+
+1. **Context7 Integration:**
+   - Убедиться, что `/aiogram/aiogram` доступен
+   - Протестировать query: "How to implement FSM in aiogram 3.x"
+
+2. **MCP Servers:**
+   - Запустить `npm run mcp:status`
+   - Проверить доступность telegram-bot-mcp
+
+3. **Skills System:**
+   - Открыть любой SKILL.md
+   - Убедиться, что frontmatter корректный (name, description)
+
+4. **Telegram Mini App:**
+   - Развернуть тестовую версию
+   - Проверить валидацию `initData`
+   - Протестировать MainButton интеграцию

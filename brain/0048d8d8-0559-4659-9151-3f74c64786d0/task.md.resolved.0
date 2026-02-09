@@ -1,0 +1,47 @@
+# Оптимизация Antigravity Rules - Task List
+
+## Phase 1: Анализ и подготовка
+- [x] Изучить текущие конфиги (GEMINI.md, global_rules.md, mcp_config.json)
+- [x] Исследовать best practices Antigravity 2026
+- [x] Провести поиск по token optimization strategies
+- [x] Создать implementation plan
+
+## Phase 2: Модуляризация Rules
+- [ ] Создать директорию `.gemini/rules/`
+- [ ] Разбить global_rules.md на модули:
+  - [ ] core-principles.md (~100 строк)
+  - [ ] engineering-standards.md (~100 строк)
+  - [ ] ui-ux-orchestrator.md (~80 строк)
+  - [ ] multi-agent.md (~60 строк)
+  - [ ] accessibility.md (~50 строк)
+  - [ ] token-optimization.md (~40 строк)
+- [ ] Обновить GEMINI.md для импорта модулей
+
+## Phase 3: Security Hardening
+- [ ] Создать .env.example с шаблоном переменных
+- [ ] Мигрировать API ключи из mcp_config.json в env vars:
+  - [ ] GEMINI_API_KEY
+  - [ ] CONTEXT7_API_KEY
+  - [ ] DEEPSEEK_API_KEY
+  - [ ] SUPABASE_ACCESS_TOKEN
+  - [ ] TON_API_KEY
+  - [ ] GITHUB_PAT
+- [ ] Обновить mcp_config.json для использования env vars
+
+## Phase 4: DeepSeek Router Integration
+- [ ] Настроить DeepSeek для routing дешевых задач
+- [ ] Определить criteria для переключения между моделями
+- [ ] Тестировать routing logic
+
+## Phase 5: Token Monitoring & Optimization
+- [ ] Добавить workflow для AI Studio integration
+- [ ] Настроить token usage monitoring
+- [ ] Внедрить prompt compression strategies
+- [ ] Настроить semantic caching (если доступно)
+
+## Phase 6: Verification
+- [ ] Проверить структуру rules (wc -l)
+- [ ] Валидировать JSON конфиги
+- [ ] Тестировать MCP подключения
+- [ ] Измерить token usage до/после
+- [ ] Документировать результаты в walkthrough.md

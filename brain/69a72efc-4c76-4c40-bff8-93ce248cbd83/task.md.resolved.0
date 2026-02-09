@@ -1,0 +1,12 @@
+# Task List: UI/UX & Optimization Enhancements
+
+- [ ] Analyze current UX/UI and identify bottlenecks <!-- id: 0 -->
+- [ ] Create implementation plan with proposed improvements <!-- id: 1 -->
+- [ ] Gather user feedback on the plan <!-- id: 2 -->
+- [ ] Implement approved UI/UX changes <!-- id: 3 -->
+    - [ ] Add smooth 360-turn animation for the vest <!-- id: 4 -->
+    - [ ] Implement Size Guide modal <!-- id: 5 -->
+    - [ ] Enhance micro-interactions (hover, selection feedback) <!-- id: 6 -->
+- [ ] Implement approved optimizations <!-- id: 7 -->
+    - [ ] Add Skeleton Loaders for images <!-- id: 8 -->
+    - [ ] Optimize React re-renders with memoization <!-- id: 9 -->

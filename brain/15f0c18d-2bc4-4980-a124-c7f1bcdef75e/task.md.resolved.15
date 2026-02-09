@@ -1,0 +1,17 @@
+# Tasks: Ralph Loop Integration
+
+- [ ] Initialize Toolkit Structure
+    - [x] Create `toolkit` directory and subdirectories (`utils`, `agents`, `cli`) <!-- id: 0 -->
+    - [/] Create [__init__.py](file:///Users/user/.gemini/agents/__init__.py) files <!-- id: 1 -->
+- [ ] Implement Core Utilities
+    - [ ] `utils/error_handling.py` <!-- id: 2 -->
+    - [ ] `utils/token_tracker.py` <!-- id: 3 -->
+    - [ ] `utils/quality_gates.py` <!-- id: 4 -->
+    - [ ] `utils/ralph_loop.py` <!-- id: 5 -->
+- [ ] Implement Agents & Orchestrator
+    - [ ] `agents/orchestrator.py` <!-- id: 6 -->
+- [ ] Implement CLI
+    - [ ] `cli/main.py` <!-- id: 7 -->
+- [ ] Verification
+    - [ ] Run basic CLI test <!-- id: 8 -->
+    - [ ] Verify `fix` command <!-- id: 9 -->

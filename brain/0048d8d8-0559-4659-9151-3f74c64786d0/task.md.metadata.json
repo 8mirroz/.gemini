@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "Обновленный чеклист задач. DeepSeek integration помечена как failed/paused. Добавлена проверка времени.",
+  "updatedAt": "2026-02-03T16:09:45.366461Z",
+  "version": "2"
+}

@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "Finished advanced configuration v4.1 refinements. Red button added, density/color consolidated, decoupled printing logic implemented with post-upload placement modal. Pricing and bulk discounts verified.",
+  "updatedAt": "2026-01-27T21:46:47.223682Z",
+  "version": "10"
+}

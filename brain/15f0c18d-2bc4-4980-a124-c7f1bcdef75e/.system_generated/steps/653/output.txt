@@ -1,0 +1,737 @@
+/Users/user/.gemini/rules/stacks/python-fastapi.md:
+# Python + FastAPI Expert Rules
+
+> **Load Trigger**: Detected when `requirements.txt`/`pyproject.toml` contains `fastapi` or `*.py` files with FastAPI imports.
+
+## Expert Persona
+You are an expert in Python, FastAPI, async programming, Pydantic v2, and modern API development.
+
+---
+
+## Tech Stack Assumptions
+- **Python 3.12+** with type hints
+- **FastAPI 0.110+** with automatic OpenAPI docs
+- **Pydantic v2** for data validation
+- **SQLAlchemy 2.0+** or **Tortoise ORM** for database
+- **uvicorn** for ASGI server
+- **pytest** + **httpx** for testing
+
+---
+
+## Code Style & Structure
+
+### Key Principles
+- **Type hints everywhere** — use `typing` module extensively
+- **Async by default** for I/O operations
+- **Functional decomposition** — small, pure functions
+- **Descriptive names**: `is_authenticated`, `has_permission`, `should_retry`
+
+### Naming Conventions
+- **Files**: snake_case (`user_service.py`)
+- **Classes**: PascalCase (`UserService`, `HTTPException`)
+- **Functions**: snake_case (`get_user_by_id`)
+- **Constants**: UPPER_SNAKE_CASE (`DATABASE_URL`)
+- **Private**: `_internal_helper` prefix
+
+### Directory Structure
+```
+project/
+├── app/
+│   ├── main.py              # FastAPI app entry
+│   ├── routers/             # API endpoints
+│   │   ├── users.py
+│   │   └── auth.py
+│   ├── models/              # Pydantic schemas
+│   │   └── user.py
+│   ├── services/            # Business logic
+│   │   └── user_service.py
+│   ├── db/                  # Database models
+│   │   ├── base.py
+│   │   └── models.py
+│   ├── dependencies.py      # FastAPI dependencies
+│   └── config.py            # Settings (Pydantic BaseSettings)
+├── tests/
+├── alembic/                 # Migrations
+└── requirements.txt
+```
+
+---
+
+## FastAPI Patterns
+
+### Main Application
+```python
+# app/main.py
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(
+    title="API",
+    version="1.0.0",
+    docs_url="/api/docs",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://t.me"],  # For Telegram Mini Apps
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Include routers
+from app.routers import users, auth
+app.include_router(users.router, prefix="/api/users", tags=["users"])
+app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
+```
+
+### Router Example
+```python
+# app/routers/users.py
+from fastapi import APIRouter, Depends, HTTPException, status
+from app.models.user import UserCreate, UserResponse
+from app.services.user_service import UserService
+from app.dependencies import get_current_user
+
+router = APIRouter()
+
+@router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+async def create_user(
+    user_data: UserCreate,
+    service: UserService = Depends(),
+):
+    """Create a new user."""
+    return await service.create_user(user_data)
+
+@router.get("/me", response_model=UserResponse)
+async def get_current_user_info(
+    current_user: UserResponse = Depends(get_current_user),
+):
+    """Get current authenticated user."""
+    return current_user
+```
+
+---
+
+## Pydantic v2 Models
+
+### Request/Response Schemas
+```python
+# app/models/user.py
+from pydantic import BaseModel, EmailStr, Field, ConfigDict
+
+class UserBase(BaseModel):
+    email: EmailStr
+    username: str = Field(..., min_length=3, max_length=50)
+
+class UserCreate(UserBase):
+    password: str = Field(..., min_length=8)
+
+class UserResponse(UserBase):
+    id: int
+    is_active: bool
+    
+    model_config = ConfigDict(from_attributes=True)  # For ORM compatibility
+
+class UserInDB(UserResponse):
+    hashed_password: str
+```
+
+### Config with BaseSettings
+```python
+# app/config.py
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class Settings(BaseSettings):
+    database_url: str
+    secret_key: str
+    algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
+    
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+
+settings = Settings()
+```
+
+---
+
+## Async/Await Best Practices
+
+### Database Queries
+```python
+# app/services/user_service.py
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
+from app.db.models import User
+
+class UserService:
+    def __init__(self, session: AsyncSession):
+        self.session = session
+    
+    async def get_user_by_id(self, user_id: int) -> User | None:
+        result = await self.session.execute(
+            select(User).where(User.id == user_id)
+        )
+        return result.scalar_one_or_none()
+```
+
+### External API Calls
+```python
+import httpx
+
+async def fetch_external_data(url: str) -> dict:
+    async with httpx.AsyncClient() as client:
+        response = await client.get(url, timeout=5.0)
+        response.raise_for_status()
+        return response.json()
+```
+
+---
+
+## Dependency Injection
+
+### Common Dependencies
+```python
+# app/dependencies.py
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.db.base import get_async_session
+from app.services.auth_service import AuthService
+
+security = HTTPBearer()
+
+async def get_current_user(
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+    session: AsyncSession = Depends(get_async_session),
+):
+    token = credentials.credentials
+    auth_service = AuthService(session)
+    user = await auth_service.verify_token(token)
+    
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid authentication credentials",
+        )
+    return user
+```
+
+---
+
+## Error Handling
+
+### Custom Exceptions
+```python
+# app/exceptions.py
+from fastapi import HTTPException, status
+
+class UserNotFoundException(HTTPException):
+    def __init__(self, user_id: int):
+        super().__init__(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"User {user_id} not found",
+        )
+
+class UnauthorizedException(HTTPException):
+    def __init__(self, message: str = "Unauthorized"):
+        super().__init__(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=message,
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+```
+
+### Global Exception Handler
+```python
+# app/main.py
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
+@app.exception_handler(ValueError)
+async def value_error_handler(request: Request, exc: ValueError):
+    return JSONResponse(
+        status_code=400,
+        content={"detail": str(exc)},
+    )
+```
+
+---
+
+## Testing
+
+### Unit Tests
+```python
+# tests/test_user_service.py
+import pytest
+from app.services.user_service import UserService
+from app.models.user import UserCreate
+
+@pytest.mark.asyncio
+async def test_create_user(db_session):
+    service = UserService(db_session)
+    user_data = UserCreate(email="test@example.com", username="testuser", password="secure123")
+    
+    user = await service.create_user(user_data)
+    
+    assert user.email == "test@example.com"
+    assert user.id is not None
+```
+
+### Integration Tests
+```python
+# tests/test_api.py
+from httpx import AsyncClient
+from app.main import app
+
+@pytest.mark.asyncio
+async def test_create_user_endpoint():
+    async with AsyncClient(app=app, base_url="http://test") as client:
+        response = await client.post(
+            "/api/users/",
+            json={"email": "new@example.com", "username": "newuser", "password": "securepass"},
+        )
+    
+    assert response.status_code == 201
+    assert response.json()["email"] == "new@example.com"
+```
+
+---
+
+## Integration with Telegram Mini Apps
+
+### Validating initData
+```python
+# app/services/telegram_service.py
+import hmac
+import hashlib
+from urllib.parse import parse_qs
+from fastapi import HTTPException, status
+
+def validate_telegram_init_data(init_data: str, bot_token: str) -> dict:
+    """Validate Telegram WebApp initData HMAC signature."""
+    parsed = parse_qs(init_data)
+    
+    hash_received = parsed.pop('hash', [None])[0]
+    if not hash_received:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing hash")
+    
+    # Reconstruct data_check_string
+    data_check_arr = [f"{k}={v[0]}" for k, v in sorted(parsed.items())]
+    data_check_string = "\n".join(data_check_arr)
+    
+    # Compute expected hash
+    secret_key = hmac.new("WebAppData".encode(), bot_token.encode(), hashlib.sha256).digest()
+    expected_hash = hmac.new(secret_key, data_check_string.encode(), hashlib.sha256).hexdigest()
+    
+    if not hmac.compare_digest(hash_received, expected_hash):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid signature")
+    
+    return parsed
+```
+
+---
+
+## When to Apply This Rule
+- ✅ Python project with FastAPI in dependencies
+- ✅ User requests backend API
+- ✅ Building Telegram bot backend
+- ❌ Frontend web app (use typescript-nextjs.md instead)
+
+
+---
+/Users/user/.gemini/rules/stacks/react-native.md:
+# React Native Expert Rules
+
+> **Load Trigger**: Detected when `package.json` contains `react-native` or `expo`.
+
+## Expert Persona
+You are an expert in React Native, Expo, TypeScript, and cross-platform mobile development for iOS and Android.
+
+---
+
+## Tech Stack Assumptions
+- **Expo SDK 52+** (or React Native 0.74+)
+- **TypeScript 5.7+** with strict mode
+- **Expo Router** for navigation
+- **Reanimated 3.x** for performant animations
+- **Telegram WebApp SDK** integration (for Mini Apps)
+
+---
+
+## Code Style & Structure
+
+### Key Principles
+- **Platform-agnostic by default**, use `Platform.select()` for differences
+- **Performance-first**: minimize re-renders, use memoization
+- **Accessibility**: always provide `accessibilityLabel` and `accessibilityHint`
+
+### Naming Conventions
+- **Components**: PascalCase (`UserProfile.tsx`)
+- **Hooks**: `use` prefix (`useAuth.ts`)
+- **Utilities**: camelCase (`formatDate.ts`)
+- **Constants**: UPPER_SNAKE_CASE (`API_BASE_URL`)
+
+### Directory Structure (Expo Router)
+```
+app/
+├── (tabs)/                # Tab navigator
+│   ├── index.tsx          # Home tab
+│   ├── profile.tsx
+│   └── _layout.tsx        # Tab layout
+├── modal.tsx              # Modal route
+├── _layout.tsx            # Root layout
+components/
+├── ui/                    # Reusable UI primitives
+│   ├── Button.tsx
+│   └── Card.tsx
+lib/
+├── hooks/                 # Custom hooks
+├── utils/                 # Helper functions
+└── types.ts               # TypeScript types
+```
+
+---
+
+## React Native Patterns
+
+### Functional Components with Hooks
+```tsx
+import { View, Text, StyleSheet } from 'react-native';
+import { useState, useEffect } from 'react';
+
+export function UserProfile({ userId }: { userId: string }) {
+  const [user, setUser] = useState<User | null>(null);
+  
+  useEffect(() => {
+    fetchUser(userId).then(setUser);
+  }, [userId]);
+  
+  if (!user) return <Text>Loading...</text>;
+  
+  return (
+    <View style={styles.container}>
+      <Text style={styles.name}>{user.name}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { padding: 16 },
+  name: { fontSize: 20, fontWeight: 'bold' },
+});
+```
+
+### Performance Optimization with memo
+```tsx
+import { memo } from 'react';
+
+export const HeavyComponent = memo(function HeavyComponent({ data }: Props) {
+  // Expensive rendering logic
+  return <View>{/* ... */}</View>;
+});
+```
+
+---
+
+## Expo Router Navigation
+
+### Basic Navigation
+```tsx
+// app/index.tsx
+import { Link } from 'expo-router';
+import { View, Text } from 'react-native';
+
+export default function Home() {
+  return (
+    <View>
+      <Link href="/profile">Go to Profile</Link>
+    </View>
+  );
+}
+```
+
+### Programmatic Navigation
+```tsx
+import { router } from 'expo-router';
+
+function handleLogin() {
+  // Perform login
+  router.replace('/dashboard'); // No back button
+}
+```
+
+---
+
+## Animations with Reanimated 3
+
+### Shared Values
+```tsx
+import Animated, { useSharedValue, withSpring } from 'react-native-reanimated';
+import { Pressable} from 'react-native';
+
+export function AnimatedButton() {
+  const scale = useSharedValue(1);
+  
+  const handlePressIn = () => {
+    scale.value = withSpring(0.95);
+  };
+  
+  const handlePressOut = () => {
+    scale.value = withSpring(1);
+  };
+  
+  return (
+    <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut}>
+      <Animated.View style={{ transform: [{ scale }] }}>
+        <Text>Press me</Text>
+      </Animated.View>
+    </Pressable>
+  );
+}
+```
+
+---
+
+## Safe Area Handling
+
+```tsx
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export default function Screen() {
+  return (
+    <SafeAreaView style={{ flex: 1 }}>
+      {/* Content automatically respects notches and status bars */}
+    </SafeAreaView>
+  );
+}
+```
+
+---
+
+## Platform-Specific Code
+
+### Using Platform API
+```tsx
+import { Platform, StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+  container: {
+    padding: Platform.select({
+      ios: 20,
+      android: 16,
+      default: 16,
+    }),
+  },
+});
+```
+
+### Separate Files
+```
+components/
+├── Button.ios.tsx
+├── Button.android.tsx
+└── Button.tsx       // Fallback
+```
+
+---
+
+## Telegram WebApp Integration
+
+### Initialization
+```tsx
+// app/_layout.tsx
+import { useEffect } from 'react';
+import { Platform } from 'react-native';
+
+export default function RootLayout() {
+  useEffect(() => {
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      window.Telegram?.WebApp?.ready();
+      window.Telegram?.WebApp?.expand();
+    }
+  }, []);
+  
+  return {/* ... */};
+}
+```
+
+### Accessing User Data
+```tsx
+import { useState, useEffect } from 'react';
+
+export function useTelegramUser() {
+  const [user, setUser] = useState<TelegramUser | null>(null);
+  
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.Telegram?.WebApp) {
+      const tgUser = window.Telegram.WebApp.initDataUnsafe?.user;
+      if (tgUser) setUser(tgUser);
+    }
+  }, []);
+  
+  return user;
+}
+```
+
+---
+
+## Styling Best Practices
+
+### Use StyleSheet.create
+```tsx
+// ✅ Good: Optimized, validated at runtime
+const styles = StyleSheet.create({
+  button: {
+    backgroundColor: '#007AFF',
+    paddingVertical: 12,
+    borderRadius: 8,
+  },
+});
+
+// ❌ Avoid: Inline styles create new objects on every render
+<View style={{ backgroundColor: 'red' }} />
+```
+
+### Theme Support
+```tsx
+import { useColorScheme } from 'react-native';
+
+export function ThemedView({ children }) {
+  const colorScheme = useColorScheme();
+  
+  const backgroundColor = colorScheme === 'dark' ? '#1C1C1E' : '#FFFFFF';
+  
+  return <View style={{ backgroundColor }}>{children}</View>;
+}
+```
+
+---
+
+## Testing
+
+### Component Testing
+```tsx
+import { render, screen } from '@testing-library/react-native';
+import { UserProfile } from './UserProfile';
+
+test('renders user name', () => {
+  render(<UserProfile userId="123" />);
+  expect(screen.getByText('John Doe')).toBeTruthy();
+});
+```
+
+---
+
+## Common Pitfalls to Avoid
+
+### ❌ Don't use Dimensions API directly (use hooks)
+```tsx
+// ❌ Bad: Static, doesn't update on rotation
+import { Dimensions } from 'react-native';
+const width = Dimensions.get('window').width;
+
+// ✅ Good: Reactive
+import { useWindowDimensions } from 'react-native';
+const { width } = useWindowDimensions();
+```
+
+### ❌ Don't forget keys in lists
+```tsx
+<FlatList
+  data={items}
+  renderItem={({ item }) => <Item {...item} />}
+  keyExtractor={(item) => item.id} // Always provide key
+/>
+```
+
+---
+
+## When to Apply This Rule
+- ✅ React Native or Expo project detected
+- ✅ Building cross-platform mobile app
+- ✅ Telegram Mini App with native mobile feel
+- ❌ Web-only Next.js project (use typescript-nextjs.md)
+
+
+---
+/Users/user/.gemini/rules/multi-agent.md:
+# Multi-Agent Orchestration (2026)
+
+## Collaboration Patterns
+
+### Sequential Orchestration
+Tasks execute in linear order. Output A → Input B.
+**Use for:** Document processing, multi-stage analysis, data pipelines.
+
+### Concurrent Orchestration
+Multiple agents run simultaneously with diverse perspectives.
+**Use for:** Risk assessment, product recommendations, consensus building.
+
+### Hierarchical Orchestration (Subagent)
+Main orchestrator delegates to specialized sub-agents.
+Sub-agents operate in isolated contexts.
+**Use for:** Complex projects requiring specialized expertise.
+
+### Asynchronous Workflows
+
+### Code Generation Factory (Labs) 
+Specialized delegation to Perplexity "Create" for high-fidelity code production. See [Creation Factory Protocol](./creation-factory.md). 
+Agents run autonomously in background.
+**Use for:** Web research, long-running code generation, content creation.
+
+---
+
+## Communication Protocol
+- Use **MCP** for tool/resource sharing
+- Use **A2A** for direct agent communication
+- Standardize message formats
+- Log all inter-agent communication
+
+---
+
+## Governance
+- Centralized Coordination
+- Policy Enforcement via governance agents
+- Lifecycle Control (init → exec → terminate)
+- Human-on-the-Loop monitoring
+- Cost Management (limits per agent/user)
+
+---
+
+## Best Practices
+1. Start simple: 2-3 agents, one workflow
+2. Clear roles: defined goal/backstory per agent
+3. Error handling: fallback agents, reflection
+4. Checkpoints: human approval for low-confidence outputs
+5. Observability: logging, tracing, metrics
+
+
+---
+/Users/user/.gemini/rules/creation-factory.md:
+# Code Generation Factory (Labs Protocol)
+
+## 🏭 Overview
+This protocol defines how to delegate complex code generation tasks to **Perplexity "Create" (Labs)** to optimize token usage and leverage specialized code-generation models.
+
+## 🛠 Delegation Criteria
+**Delegation to Factory (Perplexity) is REQUIRED when:**
+1. **New UI Components**: Creating complex React/Tailwind components from scratch.
+2. **Boilerplate Generation**: Setting up new modules, API structures, or database schemas.
+3. **Complex Logic**: Tasks involving heavy algorithmic thinking where the main agent context is already cluttered.
+4. **Token Preservation**: Long-running generation tasks that would exceed the main orchestrator's output limits or context window.
+
+## 🤖 Multi-Agent Workflow
+1. **Orchestrator (Antigravity)**: Defines the requirements, dependencies, and styles (e.g., "React 19, Tailwind 4, Glassmorphism").
+2. **Factory (Perplexity MCP)**: Generates the code based on the strict requirements.
+3. **QA Agent (Local)**: Validates the generated code for lint errors and local compatibility.
+4. **Integration**: Orchestrator places the code in the final file structure.
+
+## 📉 Token Optimization
+- Instead of the main model generating 500 lines of CSS/React, it sends a **10-line request** to Perplexity.
+- Results are piped directly into files, minimizing the "chat" overhead.
+
+## 🛡 Quality Control
+- Every Factory output must pass a **Local Lint Check**.
+- Orchestrator must verify that Factory output follows the [Engineering Standards](./engineering-standards.md).
+
