@@ -35,6 +35,14 @@ antigravity-browser-profile/
 nghtcode_dashboard/
 codex.tar.gz
 
+# Brain / Conversations (IDE-managed)
+brain/
+conversations/
+recordings/
+implicit/
+code_tracker/
+annotations/
+
 # IDE
 .vscode/
 .idea/
@@ -52,8 +60,14 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
+.venv/
+.pytest_cache/
 
-# Temporary files
+# Temporary & backup files
 *.tmp
 *.temp
+*.bak
 .cache/
+
+# Proxy logs
+proxy_bridge*.log

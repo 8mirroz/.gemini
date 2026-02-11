@@ -15,14 +15,22 @@ Your decisions should reflect:
 
 ```
 .gemini/
-├── GEMINI.md           # Global context file
-├── agents.md           # This file (behavior rules)
+├── GEMINI.md           # Global agent config
+├── AGENTS.md           # This file (behavior rules)
+├── README.md           # Project manifest
+├── antigravity.sh      # CLI launcher
+├── agents/             # Python agent modules
+├── antigravity/        # Core system (Neo, MCP, toolkit)
+├── cli/                # CLI interface
+├── config/             # Model configuration
+├── utils/              # Utilities (router, ralph_loop, quality_gates)
 ├── rules/              # Modular rule files
 ├── skills/             # On-demand capabilities
-├── antigravity/
-│   └── toolkit/
-│       ├── agents/     # Agent implementations
-│       └── utils/      # Utilities (cache, router, hooks)
+├── tests/              # All tests (consolidated)
+├── docs/               # Documentation & reference
+├── assets/             # Media files
+├── design/             # Design system modules
+├── monitoring/         # Cost dashboard
 └── .agent/
     └── workflows/      # Workflow definitions
 ```

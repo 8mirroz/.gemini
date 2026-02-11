@@ -1,4 +1,13 @@
 {
+  "name": "antigravity",
+  "version": "4.1.0",
+  "description": "Universal AI Agent System Engine",
+  "private": true,
+  "scripts": {
+    "start": "bash antigravity.sh",
+    "test": "python3 -m pytest tests/ -v",
+    "clean": "find .backups -maxdepth 1 -type d -name 'swarm_*' | sort | head -n -3 | xargs rm -rf"
+  },
   "dependencies": {
     "@openai/codex": "^0.98.0",
     "@playwright/mcp": "^0.0.64",

@@ -132,7 +132,7 @@
         "firecrawl-mcp"
       ],
       "env": {
-        "FIRECRAWL_API_KEY": "fc-161d3fb123744f67b3e26c24a8bdcca2"
+        "FIRECRAWL_API_KEY": "$FIRECRAWL_API_KEY"
       }
     },
     "antigravity-core": {
