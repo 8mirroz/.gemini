@@ -12,6 +12,10 @@ Generate a premium, multi-platform design system with automatic fallback logic.
 ## Steps
 
 // turbo
+0. **Pinterest Context Check**:
+   - If `~/.gemini/knowledge/pinterest/user_preferences.json` exists → load preferences
+   - Extract relevant tokens for `product_type` (e.g., "ecommerce" → Color + Modern boards)
+   - Inject into Stitch/21st.dev calls as `style_reference`
 1. **Initialize Stitch**: Request design tokens from [Google Stitch](https://stitch.withgoogle.com/) using `product_type` and `style`.
 2. **Check Quota**: Monitor Stitch API usage.
    - If quota < 80%: Switch source to **21st.dev** (magic-21st MCP).

@@ -5,6 +5,6 @@ remote-management:
   allow-remote: false
   secret-key: "$2a$10$RhA.S8z/4A5Pf2Xc86SDsOfmicvQoFo9fJWG68Q/efLoKbUalrBc."
 # Authentication directory (supports ~ for home directory)
-auth-dir: "~/.cli-proxy-api"
+auth-dir: "/Users/user/.cli-proxy-api"
 api-keys:
-  - "sk-x0fb61lvqwdl6r8333ruo"
+  - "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"

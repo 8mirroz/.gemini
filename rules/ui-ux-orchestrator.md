@@ -17,10 +17,12 @@ Web, Mobile, SaaS, Platforms, Design systems, Visual style replication.
 | MOBILE_ADAPTATION | `ui-ux-mobile-adaptation` |
 | DESIGN_SYSTEM | `auto-layout-design-system` |
 | STYLE_FROM_REFERENCES | `copy-design-style-from-references` |
+| PINTEREST_INSPIRED | `pinterest-design-intelligence` |
 
 ---
 
 ## Execution Order (FIXED)
+0. pinterest-design-intelligence (if user preferences or board specified)
 1. copy-design-style-from-references (if references exist)
 2. modern-ui-ux-design
 3. ui-ux-mobile-adaptation
