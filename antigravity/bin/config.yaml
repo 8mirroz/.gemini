@@ -7,4 +7,4 @@ remote-management:
 # Authentication directory (supports ~ for home directory)
 auth-dir: "/Users/user/.cli-proxy-api"
 api-keys:
-  - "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"
+  - "$OPENAI_API_KEY"

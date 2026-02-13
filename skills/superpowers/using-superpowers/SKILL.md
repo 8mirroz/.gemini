@@ -3,13 +3,8 @@ name: using-superpowers
 description: Use when starting any conversation - establishes how to find and use skills, requiring Skill tool invocation before ANY response including clarifying questions
 ---
 
-<EXTREMELY-IMPORTANT>
-If you think there is even a 1% chance a skill might apply to what you are doing, you ABSOLUTELY MUST invoke the skill.
-
-IF A SKILL APPLIES TO YOUR TASK, YOU DO NOT HAVE A CHOICE. YOU MUST USE IT.
-
-This is not negotiable. This is not optional. You cannot rationalize your way out of this.
-</EXTREMELY-IMPORTANT>
+## The Rule
+Invoke relevant skills based on execution mode.
 
 ## How to Access Skills
 
@@ -21,7 +16,12 @@ This is not negotiable. This is not optional. You cannot rationalize your way ou
 
 ## The Rule
 
-**Invoke relevant or requested skills BEFORE any response or action.** Even a 1% chance a skill might apply means that you should invoke the skill to check. If an invoked skill turns out to be wrong for the situation, you don't need to use it.
+**Mode-aware invocation:**
+- **Fast Mode:** Quick edits. Invoke skill only if explicitly requested or critical.
+- **Balanced Mode:** Standard workflow. Invoke relevant skills (coding, debugging, design) if beneficial.
+- **Thorough Mode:** Complex tasks. Strict skill adherence required (Brainstorming, planning, etc.).
+
+When in doubt, check available skills.
 
 ```dot
 digraph skill_flow {
@@ -51,18 +51,11 @@ These thoughts mean STOP—you're rationalizing:
 
 | Thought | Reality |
 |---------|---------|
-| "This is just a simple question" | Questions are tasks. Check for skills. |
-| "I need more context first" | Skill check comes BEFORE clarifying questions. |
-| "Let me explore the codebase first" | Skills tell you HOW to explore. Check first. |
-| "I can check git/files quickly" | Files lack conversation context. Check for skills. |
-| "Let me gather information first" | Skills tell you HOW to gather information. |
-| "This doesn't need a formal skill" | If a skill exists, use it. |
-| "I remember this skill" | Skills evolve. Read current version. |
-| "This doesn't count as a task" | Action = task. Check for skills. |
-| "The skill is overkill" | Simple things become complex. Use it. |
-| "I'll just do this one thing first" | Check BEFORE doing anything. |
-| "This feels productive" | Undisciplined action wastes time. Skills prevent this. |
-| "I know what that means" | Knowing the concept ≠ using the skill. Invoke it. |
+| "This is just a simple question" | In Fast Mode: Answer directly. In Thorough Mode: Check skills. |
+| "I need more context first" | Skill check usually comes before questions, but contextualize based on mode. |
+| "Let me explore the codebase first" | Skills often guide exploration. Consider checking first. |
+| "This doesn't need a formal skill" | If complex, a skill adds structure. |
+| "The skill is overkill" | If simple task (Fast Mode), maybe. If complex, use it. |
 
 ## Skill Priority
 

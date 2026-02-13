@@ -1,7 +1,7 @@
 # Token Optimization Strategies
 
 ## Prompt Compression (~30% savings)
-- System prompts < 200 tokens
+## Prompt Compression (~30% savings)
 - Remove filler words and redundant context
 - Use JSON over natural language for structured data
 - Abbreviated keys in structured data
@@ -26,13 +26,16 @@
 ### Task-to-Model Mapping
 | Task Type | Primary | Fallback 1 | Fallback 2 |
 |-----------|---------|------------|------------|
-| Quick edits | Gemini Flash | Qwen3-Coder | — |
-| Coding | Qwen3-Coder-480b | GPT-4o-mini | Devstral-2 |
-| Planning | Gemini Pro | GPT-5.2 | Claude Opus |
-| Design | Gemini Flash | — | — |
-| Research | Xiaomi-MiMo-v2 | Gemini Pro | — |
-| Testing | Gemini Flash | Devstral-2 | — |
-| Security | Claude Opus | Gemini Pro | — |
+| Quick edits | Gemini Flash (MCP) | Qwen3-Coder-Next | GLM-4.7 (Kilo Code) |
+| Coding | Qwen3-Coder-Next | GPT-5.3-Codex (Codex CLI) | DeepSeek V4 |
+| Coding (FREE) | GLM-4.7 (Kilo Code) | MiniMax (Kilo Code) | Ollama local |
+| Planning | GPT-5.2 | Gemini 2.5 Pro | Claude Opus 4.6 |
+| Design | Kimi k2.5 (OpenCode) | Gemini 3 Flash | ui-ux-pro-max skill |
+| Orchestration | Kimi k2.5 Agent | o3 (Codex CLI) | Gemini 2.5 Pro |
+| Reasoning | o3 (Codex CLI) | o4-mini (Codex CLI) | Claude Opus 4.6 |
+| Research | Perplexity Sonar Pro | Kimi k2.5 | Gemini Pro |
+| Testing | o4-mini (Codex CLI) | Gemini Flash | DeepSeek V4 |
+| Security | Claude Opus 4.6 | GPT-5.3-Codex | Gemini Pro |
 
 ### Circuit Breaker
 - 3 consecutive failures → provider marked unhealthy

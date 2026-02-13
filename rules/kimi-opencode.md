@@ -17,18 +17,19 @@ Optimize token usage and enhance design capabilities by offloading specialized t
 - **Model**: `opencode-agent`
 - **Focus**: Logic implementation, multi-step code generation, local script execution.
 - **Workflow**:
-  - Uses `opencode` CLI with specialized agents (`--agent`).
-  - Optimized for token efficiency in iterative development.
+  - Uses `kimi term` or OpenCode CLI (`opencode agent start`).
+  - Supports `Swarm Mode` (up to 100 agents) for complex decompositions.
+  - Backup: Gemini 3 Flash -> Claude Sonnet 4.7.
 
 ## ⚙️ Integration Schema
 
 ### Orchestrator Switch (Model Router)
 | Task Type | Preferred Tool | Fallback |
 |-----------|----------------|----------|
-| UI / Styling | Kimi k2.5 | Gemini 2.0 Flash |
-| Complex Logic | OpenCode | Gemini 2.0 Pro |
-| Research | Perplexity | Kimi k2.5 |
-| Self-Healing | Ralph Loop | OpenCode |
+| UI / Styling | Kimi k2.5 | Gemini 3 Flash / Sonnet 4.7 |
+| Complex Logic | OpenCode (Agent) | o4-mini / GPT-5.3 |
+| Research | Perplexity Sonar Pro | Kimi k2.5 (Thinking) |
+| Architecture | o3 (Codex) | Kimi k2.5 (Swarm) |
 
 ## 🛠️ Commands
 - `codez gen --mode=designer "..."` -> Routes to Kimi.

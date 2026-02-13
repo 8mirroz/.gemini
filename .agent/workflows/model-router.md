@@ -37,11 +37,22 @@ Use for:
 ### DeepSeek (Fallback)
 *Use for efficient coding tasks via OpenRouter.*
 
-### Context7 (Documentation)
+### Kimi k2.5 (Design & UI)
 Use for:
-- Library docs lookup
-- API reference queries
-- Framework patterns
+- "ui", "design", "css", "tailwind" keywords
+- Vision-to-Code tasks
+- Frontend component architecture
+
+### Codex CLI (Reasoning & Refactoring)
+Use for:
+- "refactor", "architect", "complex"
+- **o3**: Architecture planning
+- **o4-mini**: Test generation and reviews
+
+### Kilo Code (Free Tier Augmentation)
+Use for:
+- Local development
+- Quick logic generation (GLM-4.7)
 
 ---
 
@@ -59,12 +70,14 @@ Use for:
 
 ## Cost Comparison
 
-| Model | Cost/1M tokens | Speed |
-|-------|----------------|-------|
-| Flash | ~$0.075 | Fast |
-| Sonar Pro | ~$1.00 | Search-speed |
-| Pro | ~$1.25 | Medium |
-| GPT-5.2 | ~$1.75 | Reasoning |
+| Model | Cost/1M tokens | Application |
+|-------|----------------|-------------|
+| **FREE TIER** | $0 | GLM-4.7, MiniMax, Ollama, Qwen3-Next |
+| Gemini Flash 3 | ~$0.10 | Defaults, Fast Edits |
+| o4-mini | ~$0.50 | Fast Reasoning, Testing |
+| Kimi k2.5 | ~$1.50 | UI/UX, Vision-to-Code |
+| o3 / GPT-5.3 | ~$2.00 | Deep Reasoning, Refactoring |
+| Claude Opus 4.6 | ~$2.50 | Security, Audit |
 
 ---
 

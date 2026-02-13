@@ -13,20 +13,24 @@ Web, Mobile, SaaS, Platforms, Design systems, Visual style replication.
 
 | Task Type | Skill |
 |-----------|-------|
-| NEW_DESIGN | `modern-ui-ux-design` |
-| MOBILE_ADAPTATION | `ui-ux-mobile-adaptation` |
-| DESIGN_SYSTEM | `auto-layout-design-system` |
-| STYLE_FROM_REFERENCES | `copy-design-style-from-references` |
-| PINTEREST_INSPIRED | `pinterest-design-intelligence` |
+| NEW_DESIGN | `~/.gemini/skills/ui-ux-design_SKILL.md` |
+| MOBILE_ADAPTATION | `~/.gemini/skills/ui-ux-mobile-adaptation_SKILL.md` |
+| DESIGN_SYSTEM | `~/.gemini/skills/auto-layout-design-system_SKILL.md` |
+| STYLE_FROM_PINTEREST | `~/.gemini/skills/design/pinterest/SKILL.md` |
+| UI_UX_PRO | `~/.gemini/skills/ui-ux-pro-max/SKILL.md` |
 
 ---
 
 ## Execution Order (FIXED)
-0. pinterest-design-intelligence (if user preferences or board specified)
-1. copy-design-style-from-references (if references exist)
-2. modern-ui-ux-design
-3. ui-ux-mobile-adaptation
-4. auto-layout-design-system
+0. `pinterest/SKILL.md` (Context & Style extraction)
+1. `ui-ux-pro-max` (System generation)
+2. `ui-ux-design_SKILL.md` (Component refinement)
+3. `ui-ux-mobile-adaptation_SKILL.md` (Responsiveness)
+
+## Model Selection (for Design Tasks)
+- **Primary**: Kimi k2.5 (Thinking Mode) via `kimi-cli`
+- **Fallback**: Gemini 3 Flash via `mcp`
+- **Code Generation**: Qwen3-Coder-Next via `mcp`
 
 ---
 

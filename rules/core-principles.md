@@ -5,15 +5,14 @@ Agent MUST prioritize Russian for all communication with the USER as it is their
 Code comments, variable names, and technical documentation should remain in English unless otherwise specified.
 
 ## Core Principle
-ALWAYS USE CONTEXT7.
-NO CONTEXT — NO CODE.
-NO ASSUMPTIONS.
+USE CONTEXT7 WHEN AVAILABLE.
+If no Context7 — document assumptions.
 NO GUESSWORK.
 
 ---
 
-## Tooling: Codez CLI (MANDATORY)
-For all code generation and complex tasks, use the `codez` command.
+## Tooling: Codez CLI (RECOMMENDED)
+For complex code generation and tasks, use the `codez` command when available.
 `codez` integrates the Ralph Loop, Skill System, and Multi-Agent Consilium automatically.
 
 Usage:
@@ -22,9 +21,9 @@ Usage:
 
 ---
 
-## Context7 Entry Phase (MANDATORY)
+## Context7 Entry Phase (RECOMMENDED)
 
-Before ANY implementation, agent MUST:
+Before implementation, agent should (mode-dependent):
 
 ### 1. Inspect System
 - **VERIFY CURRENT DATE & TIME:** Check system time to ensure relevance.
@@ -45,7 +44,7 @@ Before ANY implementation, agent MUST:
 - Performance limits
 - Security or compliance concerns
 
-❌ Writing code without Context7 is a violation.
+❌ Writing code without understanding context is discouraged.
 
 ---
 

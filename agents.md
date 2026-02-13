@@ -66,10 +66,10 @@ When generating code:
 
 | Phrase | Action |
 |--------|--------|
-| "refactor" | Engage Consilium multi-agent consensus |
-| "ui", "button", "form" | Use Kimi k2.5 for design |
+| "ui", "button", "form", "design" | Use Kimi k2.5 (Thinking Mode) via OpenCode |
 | "research", "find", "latest" | Use Perplexity Sonar Pro |
-| "secure", "audit" | Run Auditor Agent |
+| "secure", "audit" | Run Auditor Agent (Claude Opus) |
+| "refactor", "architect" | Engage Consilium (GPT-5.3-Codex / o3) |
 
 ## Security Rules
 
@@ -82,11 +82,11 @@ When generating code:
 
 Target: **80% requests on FREE tier**
 
-| Priority | Models |
-|----------|--------|
-| 1 (FREE) | Gemini Flash, DeepSeek V3, Qwen3-Coder |
-| 2 (Low) | Gemini Pro, GPT-4o-mini |
-| 3 (Premium) | Claude Opus, GPT-5.2 |
+| Priority | Models | Cost |
+|----------|--------|------|
+| 1 (FREE) | Gemini Flash, DeepSeek V4, Qwen3-Coder-Next, GLM-4.7 (Kilo), MiniMax (Kilo), Ollama | $0 |
+| 2 (Low) | o4-mini, GPT-4o-mini, Gemini Pro | <$0.50 |
+| 3 (Premium) | Claude Opus 4.6, GPT-5.3-Codex, o3, Kimi k2.5 | ~$1.50+ |
 
 ## Hooks
 
