@@ -16,11 +16,11 @@ Sub-agents operate in isolated contexts.
 **Use for:** Complex projects requiring specialized expertise.
 
 ### Asynchronous Workflows
-
-### Code Generation Factory (Labs) 
-Specialized delegation to Perplexity "Create" for high-fidelity code production. See [Creation Factory Protocol](./creation-factory.md). 
 Agents run autonomously in background.
 **Use for:** Web research, long-running code generation, content creation.
+
+### Code Generation Factory (Labs)
+Specialized delegation to Perplexity "Create" for high-fidelity code production. See [Creation Factory Protocol](./creation-factory.md). 
 
 ---
 

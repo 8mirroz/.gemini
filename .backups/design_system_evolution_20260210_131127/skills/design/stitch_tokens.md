@@ -13,7 +13,7 @@ Google Stitch provides a standardized way to define and consume design tokens (c
     - Always prefer CSS variables provided by the Stitch MCP server.
     - If a token is missing, define it in `index.css` following the Stitch naming convention.
 
-3. **Multi-Platform Adapation**:
+3. **Multi-Platform Adaptation**:
     - Stitch tokens should be used to ensure UI consistency between Web, Telegram Mini App, and Mobile views.
 
 4. **Dynamic Scaling**:

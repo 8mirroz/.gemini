@@ -1,56 +1,54 @@
 {
   "mcpServers": {
-    "stitch": {
+    "Stitch": {
       "serverUrl": "https://stitch.googleapis.com/mcp",
       "headers": {
-        "X-Goog-Api-Key": "$STITCH_API_KEY"
+        "X-Goog-Api-Key": "AQ.Ab8RN6LYWKg5BOeZ_KWleH8g6Zm-KgLx3uorIj8U81cPgMK7OA"
       }
     },
-    "render": {
+    "Render": {
       "serverUrl": "https://mcp.render.com/mcp",
       "headers": {
-        "Authorization": "Bearer $RENDER_API_KEY"
+        "Authorization": "Bearer rnd_srjSJAwHxONncibH4RQUv0WqC9fi"
       },
       "disabled": true
     },
-    "context7": {
-      "command": "npx",
+    "Context7": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "@upstash/context7-mcp"
       ],
       "env": {
-        "CONTEXT7_API_KEY": "$CONTEXT7_API_KEY"
+        "CONTEXT7_API_KEY": "ctx7sk-0ce4fd51-3c1c-417c-b666-184dea1cf6e6"
       }
     },
-    "magic-ui": {
-      "command": "npx",
+    "Magic UI": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "magicui-mcp@latest"
       ]
     },
-    "magic-21st": {
-      "command": "npx",
+    "Magic 21st": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "@21st-dev/magic@latest"
       ],
       "env": {
-        "API_KEY": "$MAGIC_21ST_API_KEY"
+        "API_KEY": "70657ded7686dd207e26423093c6b2ffd47e6c41e802c1cd9998fc951f0b10bd"
       }
     },
-    "mcp-playwright": {
-      "command": "node",
+    "Playwright": {
+      "command": "/usr/local/bin/node",
       "args": [
-        "/Users/user/.gemini/node_modules/@playwright/mcp/cli.js",
-        "--proxy-server",
-        "$GLOBAL_HTTP_PROXY"
+        "/Users/user/.gemini/node_modules/@playwright/mcp/cli.js"
       ],
       "disabled": true
     },
-    "filesystem": {
-      "command": "npx",
+    "Filesystem": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "@modelcontextprotocol/server-filesystem",
@@ -58,85 +56,85 @@
       ],
       "disabled": false
     },
-    "git": {
-      "command": "npx",
+    "Git": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "@mseep/git-mcp-server"
       ],
-      "disabled": true
+      "disabled": false
     },
-    "github": {
-      "command": "npx",
+    "GitHub": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "@modelcontextprotocol/server-github"
       ],
       "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "$GITHUB_PAT"
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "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"
       },
-      "disabled": true
+      "disabled": false
     },
-    "sequential-thinking": {
-      "command": "npx",
+    "Sequential Thinking": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "@modelcontextprotocol/server-sequential-thinking"
       ]
     },
-    "supabase": {
-      "command": "npx",
+    "Supabase": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "@supabase/mcp-server-supabase@latest",
         "--access-token",
-        "$SUPABASE_ACCESS_TOKEN"
+        "sbp_a19dbff28764973c81fee0af645fcaf467297c5a"
       ],
       "disabled": true
     },
-    "ton-api": {
-      "command": "npx",
+    "TON API": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "ton-api-mcp"
       ],
       "env": {
-        "TON_API_KEY": "$TON_API_KEY"
+        "TON_API_KEY": "AE65XYOBFLB76BAAAAABVXU6N7NXRCKL7H5DCBR2RYJISJFI5VPM6J6GUQASGLO7ZUOV3CA"
       },
       "disabled": true
     },
-    "perplexity": {
-      "command": "npx",
+    "Perplexity": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "@perplexity-ai/mcp-server"
       ],
       "env": {
-        "PERPLEXITY_API_KEY": "$PERPLEXITY_API_KEY"
+        "PERPLEXITY_API_KEY": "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"
       }
     },
-    "telegram-bot": {
-      "command": "npx",
+    "Telegram": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "@chaindead/telegram-mcp"
       ],
       "env": {
-        "TELEGRAM_BOT_TOKEN": "$TELEGRAM_BOT_TOKEN"
+        "TELEGRAM_BOT_TOKEN": "8409513133:AAFgjUwdRCh9KtYn2u8L1qCX9lRPbGb--Lk"
       }
     },
-    "firecrawl-mcp": {
-      "command": "npx",
+    "Firecrawl": {
+      "command": "/usr/local/bin/npx",
       "args": [
         "-y",
         "firecrawl-mcp"
       ],
       "env": {
-        "FIRECRAWL_API_KEY": "$FIRECRAWL_API_KEY"
+        "FIRECRAWL_API_KEY": "fc-161d3fb123744f67b3e26c24a8bdcca2"
       }
     },
-    "antigravity-core": {
-      "command": "python3",
+    "Antigravity Core": {
+      "command": "/usr/local/bin/python3",
       "args": [
         "/Users/user/.gemini/antigravity/toolkit/mcp_server.py"
       ]
@@ -148,5 +146,5 @@
     "retryDelay": 1000,
     "circuitBreakerThreshold": 5
   },
-  "auto_restart": false
+  "auto_restart": true
 }
